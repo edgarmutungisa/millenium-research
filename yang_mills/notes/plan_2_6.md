@@ -91,7 +91,7 @@ with no `sorry` and `#print axioms` showing only the three standard axioms.
 | D4 | Zero covariance for disjoint plaquette sets | E–M | |
 | D5 | Abelian discrete Stokes theorem for a rectangle | M | **Done 2026-12-09** (`prod_plaq2_eq_wilson2`), for the loop around the whole rectangle |
 | D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | **Done in general form 2026-12-09** (`integral_char_wilson2`): any compact abelian group, any continuous character. The U(1) instance itself is not yet written |
-| D7 | \|w\| < 1 for finite β, so σ > 0 | M | |
+| D7 | \|w\| < 1 for finite β, so σ > 0 | M | **Done 2026-12-09** (`norm_integral_char_lt_one`, `area_law_abelian`) |
 
 ## 4. Honest time assessment
 
@@ -183,9 +183,39 @@ expectation of χ(W) equals w^(L·T), with w = ∫ χ dν_β the single-plaquett
 χ(e^{iθ}) = e^{iθ}, f = cos θ, this is the classical result E[W] = (I₁(β)/I₀(β))^Area.
 
 What is **not** yet proved, and must not be assumed:
-- that |w| < 1 (lemma D7). Without it we cannot say the Wilson loop decays, so "area law" is the
-  exact formula, not yet the confinement statement σ > 0;
+- (D7 has since been proved; see Section 10);
 - the U(1) instance with Mathlib's `Circle` and the identification of w with a Bessel ratio;
 - the non-abelian case.
 
 `#print axioms`: both theorems depend only on `[propext, Classical.choice, Quot.sound]`.
+
+## 10. Statement review of the area law (rule 2)
+
+**`norm_integral_char_lt_one`.** If χ is a continuous homomorphism from G to the unit circle that
+is not identically 1, then the single-plaquette average w = ∫ χ dν_β has |w| < 1, for every real β
+and every continuous f. Proof idea: if |w| = 1, then Re(conj(w) χ) = 1 almost everywhere for ν_β;
+since ν_β has a strictly positive density with respect to Haar measure, and Haar measure gives
+positive mass to every non-empty open set, this forces χ ≡ 1.
+
+**`area_law_abelian`.** Under the same hypotheses there is one number q with 0 ≤ q < 1 such that,
+for every L and T, |E[χ(W_{L×T})]| = q^(L·T). That is the area law, with string tension
+σ = −ln q > 0 (σ = +∞ when q = 0, which happens at β = 0).
+
+Checks:
+- *Unitarity hypothesis* `‖χ g‖ = 1`. For compact G every continuous character has this property,
+  but we assume it instead of proving it. This makes the theorem slightly less general on paper,
+  but not weaker for U(1), where χ is the inclusion into ℂ.
+- *Nontriviality* `∃ g, χ g ≠ 1` is needed: for χ ≡ 1 the Wilson loop is identically 1.
+- *Scope.* Two dimensions, free boundary, abelian G, loop around the whole rectangle. It says
+  nothing about four dimensions, about non-abelian groups, or about the continuum limit.
+
+`#print axioms`: both depend only on `[propext, Classical.choice, Quot.sound]`.
+
+## 11. Where Prompt 2.6 stands (honest summary)
+
+Done in one long session (9 December 2026): warm-ups W1 to W4 and the abelian 2D target D0 to D7,
+all machine-checked. This was faster than the "one to two months" estimate in Section 4, mainly
+because the chain lemma made the change of variables much simpler than the row-by-row plan. The
+estimate for the hard targets (non-abelian 2D, strong coupling in d ≥ 3) is not changed by this:
+those need new mathematics in Lean (characters of compact groups; cluster expansions), not more
+of the same.

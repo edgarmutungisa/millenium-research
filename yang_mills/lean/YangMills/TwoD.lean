@@ -387,6 +387,92 @@ theorem integral_char_wilson2 (β : ℝ) {f : G → ℝ} (hf : Continuous f) (χ
         rw [Finset.prod_const, Finset.prod_const, Finset.card_univ, Finset.card_univ,
           Fintype.card_fin, Fintype.card_fin, ← pow_mul]
 
+omit [IsTopologicalGroup G] [SecondCountableTopology G] in
+/-- **Strict bound on the one-plaquette average (lemma D7).** If `χ` is a continuous unitary
+character of `G` that is not identically `1`, then `‖∫ χ dν_β‖ < 1` for every real `β`. -/
+theorem norm_integral_char_lt_one (β : ℝ) {f : G → ℝ} (hf : Continuous f)
+    (χ : G →* ℂ) (hχ : Continuous χ) (hn : ∀ g, ‖χ g‖ = 1) (hne : ∃ g, χ g ≠ 1) :
+    ‖∫ g, χ g ∂(plaqDist μ β f)‖ < 1 := by
+  have := plaqDist_isProbability (μ := μ) β hf
+  set ν := plaqDist μ β f with hν
+  have hint : Integrable (fun g => χ g) ν :=
+    hχ.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  set w := ∫ g, χ g ∂ν with hw
+  have hle : ‖w‖ ≤ 1 := by
+    have := norm_integral_le_of_norm_le_const (μ := ν) (C := 1)
+      (ae_of_all _ fun g => (hn g).le)
+    simpa using this
+  refine lt_of_le_of_ne hle fun heq => ?_
+  set c := (starRingEnd ℂ) w with hc
+  have hcn : ‖c‖ = 1 := by rw [hc, Complex.norm_conj, heq]
+  have hcw : c * w = 1 := by
+    rw [hc, Complex.conj_mul', heq]; simp
+  -- the function `φ = 1 - Re(c χ)` is non-negative with integral zero
+  set φ : G → ℝ := fun g => 1 - (c * χ g).re with hφ
+  have hφc : Continuous φ :=
+    continuous_const.sub (Complex.continuous_re.comp (continuous_const.mul hχ))
+  have hφ0 : 0 ≤ φ := fun g => by
+    have h1 : (c * χ g).re ≤ ‖c * χ g‖ := Complex.re_le_norm _
+    rw [norm_mul, hcn, hn, one_mul] at h1
+    simp only [Pi.zero_apply, hφ]; linarith
+  have hcint : Integrable (fun g => c * χ g) ν := hint.const_mul c
+  have hφint : Integrable φ ν :=
+    hφc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hre_int : ∫ g, (c * χ g).re ∂ν = (∫ g, c * χ g ∂ν).re := by
+    have := integral_re hcint
+    simpa using this
+  have hreI : Integrable (fun g => (c * χ g).re) ν := hcint.re
+  have hφI : ∫ g, φ g ∂ν = 0 := by
+    show ∫ g, (1 - (c * χ g).re) ∂ν = 0
+    rw [integral_sub (integrable_const 1) hreI, integral_const, hre_int, integral_const_mul,
+      ← hw, hcw]
+    simp
+  have hae : φ =ᵐ[ν] 0 := (integral_eq_zero_iff_of_nonneg hφ0 hφint).mp hφI
+  -- the open set where `φ > 0` is null for `ν`, hence for Haar measure, hence empty
+  set S := {g | φ g ≠ 0} with hS
+  have hSopen : IsOpen S := isOpen_ne_fun hφc continuous_const
+  have hνS : ν S = 0 := by
+    have := ae_iff.mp hae
+    simpa [hS] using this
+  have hμS : μ S = 0 := by
+    rw [hν, plaqDist, smul_apply, smul_eq_mul, mul_eq_zero] at hνS
+    rcases hνS with h | h
+    · exact absurd h (ENNReal.inv_ne_zero.mpr (lintegral_wt_ne_top β hf))
+    · rw [withDensity_apply_eq_zero' (measurable_wt β hf).aemeasurable] at h
+      have hwt : {x | wt β f x ≠ 0} = univ := by
+        ext x; simp [wt, Real.exp_pos]
+      rwa [hwt, univ_inter] at h
+  have hSe : S = ∅ := (hSopen.measure_eq_zero_iff μ).mp hμS
+  have hall : ∀ g, c * χ g = 1 := by
+    intro g
+    have hg : φ g = 0 := by
+      by_contra h
+      have : g ∈ S := h
+      rw [hSe] at this; exact this
+    have hre : (c * χ g).re = 1 := by simp only [hφ] at hg; linarith
+    have hnorm : ‖c * χ g‖ = 1 := by rw [norm_mul, hcn, hn, one_mul]
+    apply Complex.ext
+    · simpa using hre
+    · have h2 := Complex.sq_norm (c * χ g)
+      rw [hnorm, Complex.normSq_apply, hre] at h2
+      have : (c * χ g).im * (c * χ g).im = 0 := by linarith
+      simpa using mul_self_eq_zero.mp this
+  have hc1 : c = 1 := by simpa using hall 1
+  obtain ⟨g, hg⟩ := hne
+  exact hg (by simpa [hc1] using hall g)
+
+/-- **Area law in two dimensions (abelian gauge group, free boundary).** For a continuous
+unitary character `χ` that is not identically `1`, there is a number `0 ≤ q < 1`, independent of
+the lattice size, such that `‖E[χ(W)]‖ = q ^ (L T)` for the Wilson loop around every `L × T`
+rectangle. Equivalently, the string tension `σ = -log q` is strictly positive (possibly `+∞`). -/
+theorem area_law_abelian (β : ℝ) {f : G → ℝ} (hf : Continuous f)
+    (χ : G →* ℂ) (hχ : Continuous χ) (hn : ∀ g, ‖χ g‖ = 1) (hne : ∃ g, χ g ≠ 1) :
+    ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∀ L T : ℕ,
+      ‖∫ U, χ (wilson2 U) ∂(ym2 μ β f L T)‖ = q ^ (L * T) :=
+  ⟨‖∫ g, χ g ∂(plaqDist μ β f)‖, norm_nonneg _,
+    norm_integral_char_lt_one μ β hf χ hχ hn hne,
+    fun L T => by rw [integral_char_wilson2 μ β hf χ hχ L T, norm_pow]⟩
+
 end Abelian
 
 end YangMills
