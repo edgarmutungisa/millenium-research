@@ -30,6 +30,11 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/SUN.lean` | SU(N), the normalised real trace, the SU(N) Wilson action and its basic properties |
 | `YangMills/Compact.lean` | SU(N) is a compact topological group (missing from Mathlib) |
 | `YangMills/Measure.lean` | Haar measure on SU(N), the lattice Yang-Mills measure, proof that it is a probability measure |
+| `YangMills/Haar.lean` | Haar measure on a compact group is right-invariant and inversion-invariant |
+| `YangMills/Gauge.lean` | Gauge invariance of the Yang-Mills measure; Elitzur's theorem for one link |
+| `YangMills/ProductDensity.lean` | Product densities on finite products of probability spaces |
+| `YangMills/TwoD.lean` | Exact 2D solution with free boundary: independent plaquettes, abelian Stokes theorem, exact Wilson loop, area law |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
-Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md`.
+Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and
+`../notes/plan_2_6.md`.

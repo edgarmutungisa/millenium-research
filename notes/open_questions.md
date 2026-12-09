@@ -22,14 +22,21 @@ Things we do not yet understand, newest first. Move an item to the progress log 
   confirmed); Clay cites the 1975 Erice lectures instead.
 - What does Novickis (Zenodo 2026, Lean proof for U(1) strong coupling) actually prove? Read
   before Prompt 2.6.
-- In Shen–Zhu–Zhu (2022), how is "mass gap" defined: decay of correlations for which observables,
-  and does it give a transfer-matrix spectral gap? Which steps rely on Mathlib content that may not
-  exist (Riemannian geometry on SU(N), Langevin SDEs)?
+- PARTLY ANSWERED 2026-12-09: in Shen–Zhu–Zhu (2022) "mass gap" (Corollary 1.6) means exponential
+  decay of covariances of smooth cylinder functions with disjoint supports, in the unique
+  infinite-volume measure. It relies on Riemannian geometry, Langevin SDEs and Bakry–Émery, none in
+  Mathlib. Still open: does it give a transfer-matrix spectral gap?
 - What is the original journal reference for Migdal (1975)?
 - ANSWERED 2026-12-09: Mathlib has SU(N) as a group and general Haar measure, but not compactness of
   SU(N); we proved it ourselves (`YangMills/Compact.lean`).
-- To prove in Lean: right invariance of Haar measure on SU(N) (compact groups are unimodular), and
-  then gauge invariance of the lattice Yang-Mills measure.
+- ANSWERED 2026-12-09: right invariance of Haar on compact groups and gauge invariance of the
+  lattice measure are now proved in Lean (`Haar.lean`, `Gauge.lean`).
+- Has the Dobrushin uniqueness method been applied to lattice Yang-Mills in the literature?
+  Shen–Zhu–Zhu (2022, p. 6) say it has not been "carried out in detail". If true, a careful
+  version could be a genuine (small) contribution. Needs a literature check first.
+- Is there a clean Lean route to Schur orthogonality of characters on compact groups (needed for
+  the non-abelian 2D Wilson loop)? Mathlib has it for finite groups only.
+- Elitzur at L = 1: does E[U_e] = 0 still hold on a one-site torus for β ≠ 0? Our proof needs L ≥ 2.
 
 - IDEA to check: the small negative plaquette correlation (≈ −3 × 10⁻⁵) on the 2D torus comes from
   the global constraint Σθ_p = 2πQ. Can we derive its exact size?

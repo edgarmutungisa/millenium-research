@@ -4,6 +4,37 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09 (overnight): Prompt 2.6, first known theorems formalised
+
+**What we did**
+- Read Shen, Zhu and Zhu (arXiv:2204.12737). Their mass gap (Corollary 1.6) relies on Riemannian
+  geometry, SDEs on Lie groups and the Bakry–Émery criterion, none of which Mathlib has. Chose
+  instead: warm-ups, then the exact solution of 2D lattice gauge theory (KNOWN: Gross and Witten
+  1980; Drouffe and Zuber 1983). Plan, informal proof, lemma table and timeline are in
+  `yang_mills/notes/plan_2_6.md`.
+- OURS AND VERIFIED (Lean, `#print axioms` clean, no `sorry`):
+  - Haar measure on any compact group is right-invariant and inversion-invariant (`Haar.lean`);
+  - gauge transformations preserve the lattice Yang-Mills measure, and **Elitzur's theorem** for a
+    single link: E[U_e] = 0 for SU(N), N ≥ 2, L ≥ 2, every β (`Gauge.lean`);
+  - **Theorem D**: on the open 2D rectangle, the plaquette variables are independent with law
+    z⁻¹ exp(β f(g)) dg, for any compact second countable group, any continuous f, any β
+    (`TwoD.lean`, `ym2_map_plaq2`; SU(N) instance `ym2SU_map_plaq2`);
+  - discrete Stokes theorem for abelian groups and the exact Wilson loop E[χ(W)] = w^(L·T);
+  - **area law**: for a non-trivial unitary character, |w| < 1 at every β, so
+    |E[χ(W)]| = q^(L·T) with q < 1 (`area_law_abelian`).
+- Recorded one unchecked idea (Dobrushin route to a strong-coupling mass gap in d ≥ 3).
+
+**What we learned**
+- Choosing the right change of variables matters more than Lean skill: triangularising along each
+  row of vertical links (a one-dimensional chain) instead of across rows cut the hardest lemma to a
+  single induction.
+- These are 2D results. They say nothing new about four dimensions or about the Clay problem.
+
+**Next step:** user's choice. Options: (a) the U(1) instance with Mathlib's `Circle` and the Bessel
+ratio; (b) non-abelian 2D Wilson loops (needs characters of compact groups); (c) read Seiler (1982)
+and write a full paper proof of the strong-coupling cluster expansion; (d) check the Dobrushin idea
+against the literature.
+
 ## 2026-12-09: Stage 2, first Lean formalisation (Prompt 2.5)
 
 **What we did**
