@@ -20,8 +20,9 @@ Things we do not yet understand, newest first. Move an item to the progress log 
   read Balaban.
 - ANSWERED 2026-12-09: Wilson's action is in Phys. Rev. D 10 (1974) 2445–2459 (Crossref
   confirmed); Clay cites the 1975 Erice lectures instead.
-- What does Novickis (Zenodo 2026, Lean proof for U(1) strong coupling) actually prove? Read
-  before Prompt 2.6.
+- What does Novickis (Zenodo 2026, Lean proof for U(1) strong coupling) actually prove? Still
+  unread: zenodo.org is not on this environment's allowed hosts, and adding it needs your approval.
+  Our 2D results do not depend on it.
 - PARTLY ANSWERED 2026-12-09: in Shen–Zhu–Zhu (2022) "mass gap" (Corollary 1.6) means exponential
   decay of covariances of smooth cylinder functions with disjoint supports, in the unique
   infinite-volume measure. It relies on Riemannian geometry, Langevin SDEs and Bakry–Émery, none in
