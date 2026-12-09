@@ -81,9 +81,9 @@ with no `sorry` and `#print axioms` showing only the three standard axioms.
 | # | Lemma | Difficulty | Status |
 |---|---|---|---|
 | W1 | Normalised Haar on a compact group is right-invariant and inversion-invariant | M | **Done 2026-12-09** (`Haar.lean`) |
-| W2 | Gauge transformations preserve the product Haar measure on links | M | Next |
-| W3 | Gauge invariance of the lattice Yang-Mills measure | M | |
-| W4 | Elitzur: E[U_e] = 0 for SU(N), N ≥ 2 (use the centre element ω·I, ω = e^{2πi/N}) | M | |
+| W2 | Gauge transformations preserve the product Haar measure on links | M | **Done 2026-12-09** (`Gauge.lean`) |
+| W3 | Gauge invariance of the lattice Yang-Mills measure | M | **Done 2026-12-09** |
+| W4 | Elitzur: E[U_e] = 0 for SU(N), N ≥ 2 (use the centre element ω·I, ω = e^{2πi/N}) | M | **Done 2026-12-09**, needs L ≥ 2 (see Section 7) |
 | D0 | Open 2D rectangle: links, plaquettes, tree/free split | E | |
 | D1 | One row: g ↦ a g⁻¹ b preserves Haar | E | |
 | D2 | Triangular change of variables preserves product Haar (induction on rows, skew product) | H | Main technical lemma |
@@ -129,3 +129,15 @@ dimensions three and four. None of these is the Clay problem, which needs the co
   It would be discrete, finite-volume measure theory with no Riemannian geometry, so it may be the
   most Lean-friendly route to a genuine d ≥ 3 strong-coupling mass gap. Status: unchecked idea. It
   needs a literature check (it may exist in a form SZZ did not cite) and a careful paper proof first.
+
+## 7. Statement review of the lemmas proved so far (rule 2)
+
+| Lean theorem | Plain English | Weaker than intended? |
+|---|---|---|
+| `isMulRightInvariant_of_compact` | On any compact topological group, a left-invariant Haar measure with total mass 1 is also right-invariant | No |
+| `isInvInvariant_of_compact` | The same measure is unchanged by g ↦ g⁻¹ | No |
+| `linkMeasure_gaugeTransform` | Every gauge transformation maps the product Haar measure on links to itself | No |
+| `yangMillsMeasure_gaugeTransform` | Every gauge transformation maps the lattice Yang-Mills measure (periodic lattice, any d, L ≥ 1, N, real β) to itself | No |
+| `integral_link_entry_eq_zero` | **Elitzur's theorem for one link:** if N ≥ 2 and L ≥ 2, every matrix entry of a link variable U_μ(x) has mean zero under the Yang-Mills measure, at every β | Slightly narrower than Elitzur's full theorem, which covers every non-gauge-invariant local observable and the infinite-volume limit. L ≥ 2 is genuinely needed: for L = 1 the link is a loop from x to itself, the transformation only conjugates it, and the trace has non-zero mean. N ≥ 2 is needed too: SU(1) is trivial |
+
+`#print axioms` (9 December 2026): all five depend only on `[propext, Classical.choice, Quot.sound]`.
