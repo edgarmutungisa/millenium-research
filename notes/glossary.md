@@ -239,3 +239,25 @@ largest eigenvalues is the lattice mass gap.
 
 **Wilson loop.** The trace of the product of link variables around a closed loop on the lattice. It
 is gauge invariant, and its expectation measures the force between static charges.
+
+## Linear algebra terms (added with Prompt 2.3, 2026-12-09)
+
+**Adjoint (conjugate transpose, A* or A†).** Transpose a matrix, then take the complex conjugate of
+each entry. It satisfies ⟨Au, v⟩ = ⟨u, A*v⟩. Read more: Axler, *Linear Algebra Done Right*, Ch. 7.
+
+**Complex conjugate (z̄).** For z = x + iy, z̄ = x − iy, and |z|² = z z̄.
+
+**Determinant.** A number attached to a square matrix, equal to the product of its eigenvalues. A
+matrix is invertible exactly when its determinant is not zero.
+
+**Eigenvalue / eigenvector.** A number λ and a non-zero vector v with Av = λv: a direction that the
+matrix only stretches.
+
+**Inner product (complex).** ⟨u, v⟩ = Σ ūᵢvᵢ. It gives lengths and angles in ℂⁿ.
+
+**Trace (Tr).** The sum of the diagonal entries of a square matrix, equal to the sum of its
+eigenvalues. Key property: Tr(AB) = Tr(BA), so Tr(gMg⁻¹) = Tr(M). This is the reason Wilson's
+lattice action is gauge invariant.
+
+**Unitary matrix.** A matrix with U*U = I. It preserves lengths and angles, and its eigenvalues lie
+on the unit circle.

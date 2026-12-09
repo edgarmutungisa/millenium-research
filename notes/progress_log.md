@@ -4,6 +4,26 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09: Stage 2, learning path and Lesson 1 (Prompt 2.3)
+
+**What we did**
+- Wrote `yang_mills/notes/learning_path.md`: 11 topics in order, from linear algebra to functional
+  inequalities, each with one standard source (all 15 books checked in Crossref, including
+  edition and publisher) and a time estimate. Two tracks: foundations (about 2.5–3 years at
+  10 h/week) and a fast track to formal work that runs alongside.
+- Wrote Lesson 1 (`yang_mills/notes/lessons/01_linear_algebra.md`): complex inner products,
+  unitary matrices, SU(N), the trace and gauge invariance, eigenvalues of unitary matrices; three
+  exercises.
+
+**What we learned**
+- The single fact Tr(AB) = Tr(BA) is the reason the Wilson action is gauge invariant. It will be
+  the first real theorem we formalise (Prompt 2.5).
+- One Crossref query matched the wrong book (a different "Understanding ... Analysis"). Automatic
+  matches must always be read by a human, not just accepted.
+
+**Next step:** Mutungisa Edgar sends answers to the Lesson 1 exercises; then Prompt 2.4
+(lattice simulations).
+
 ## 2026-12-09: Stage 2, Yang-Mills literature map (Prompt 2.2)
 
 **What we did**
