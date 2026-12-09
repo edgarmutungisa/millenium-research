@@ -84,10 +84,10 @@ with no `sorry` and `#print axioms` showing only the three standard axioms.
 | W2 | Gauge transformations preserve the product Haar measure on links | M | **Done 2026-12-09** (`Gauge.lean`) |
 | W3 | Gauge invariance of the lattice Yang-Mills measure | M | **Done 2026-12-09** |
 | W4 | Elitzur: E[U_e] = 0 for SU(N), N ≥ 2 (use the centre element ω·I, ω = e^{2πi/N}) | M | **Done 2026-12-09**, needs L ≥ 2 (see Section 7) |
-| D0 | Open 2D rectangle: links, plaquettes, tree/free split | E | |
-| D1 | One row: g ↦ a g⁻¹ b preserves Haar | E | |
-| D2 | Triangular change of variables preserves product Haar (induction on rows, skew product) | H | Main technical lemma |
-| D3 | Law of the plaquette field = ∏ ν_β | M | |
+| D0 | Open 2D rectangle: links, plaquettes, tree/free split | E | **Done 2026-12-09** (`TwoD.lean`: `Field2`, `plaq2`) |
+| D1 | One row: g ↦ a g⁻¹ b preserves Haar | E | **Done** (`measurePreserving_sandwich`) |
+| D2 | Triangular change of variables preserves product Haar (induction on rows, skew product) | H | **Done 2026-12-09** (`chainMap_measurePreserving`, `plaq2_measurePreserving`). Took one session, faster than estimated, because we triangularised along each row of vertical links instead of across rows |
+| D3 | Law of the plaquette field = ∏ ν_β | M | **Done 2026-12-09** (`ym2_map_plaq2`, `ym2SU_map_plaq2`) |
 | D4 | Zero covariance for disjoint plaquette sets | E–M | |
 | D5 | Abelian discrete Stokes theorem for a rectangle | M | |
 | D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | |
@@ -141,3 +141,28 @@ dimensions three and four. None of these is the Clay problem, which needs the co
 | `integral_link_entry_eq_zero` | **Elitzur's theorem for one link:** if N ≥ 2 and L ≥ 2, every matrix entry of a link variable U_μ(x) has mean zero under the Yang-Mills measure, at every β | Slightly narrower than Elitzur's full theorem, which covers every non-gauge-invariant local observable and the infinite-volume limit. The proof needs L ≥ 2: for L = 1 the link runs from x back to x, so the transformation only conjugates it and the argument fails. We have not checked whether the conclusion still holds at L = 1 (at β = 0 it does, because Haar averages of matrix entries vanish). N ≥ 2 is needed too: SU(1) is trivial |
 
 `#print axioms` (9 December 2026): all five depend only on `[propext, Classical.choice, Quot.sound]`.
+
+## 8. Statement review of Theorem D (rule 2)
+
+**`ym2_map_plaq2`.** Plain English: let G be any compact, second countable topological group with
+normalised Haar measure, f : G → ℝ any continuous function and β any real number. On the open
+L × T rectangle, put the measure Z⁻¹ ∏_p exp(β f(U_p)) ∏_links dU. Then the joint law of the L·T
+plaquette variables equals the product of L·T copies of z⁻¹ exp(β f(g)) dg. In words: **the
+plaquettes are independent and each has the one-plaquette law.**
+
+Checks against what we intended:
+- *Weight convention.* We use exp(β f(U_p)) instead of exp(−β(1 − f(U_p))). The two differ by the
+  constant exp(−β · #plaquettes), which cancels against Z, so the normalised measure is the same as
+  the Wilson measure. Not weaker.
+- *Boundary.* The theorem is for the open rectangle (free boundary). It says nothing about the
+  torus, where it would be false. This is what Section 5 said we would prove.
+- *f.* Any continuous f is allowed; we do not even need f to be a class function. This is more
+  general than the Wilson case, not less. `ym2SU_map_plaq2` confirms that SU(N) with
+  f = Re tr/N satisfies every hypothesis.
+- *What it does not yet say.* It is stated as an equality of measures (the joint law of the
+  plaquettes). We have not yet restated it in Mathlib's `iIndepFun` language, derived the zero
+  covariance corollary D4, or proved the area law D5 to D7. A reader should not assume those are done.
+
+`#print axioms` (9 December 2026): `chainMap_measurePreserving`, `pi_withDensity_prod`,
+`plaq2_measurePreserving`, `ym2_map_plaq2` and `ym2SU_map_plaq2` each depend only on
+`[propext, Classical.choice, Quot.sound]`.

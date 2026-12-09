@@ -30,3 +30,7 @@ import YangMills.TwoD
 #print axioms YangMills.yangMillsMeasure_gaugeTransform
 #print axioms YangMills.integral_link_entry_eq_zero
 #print axioms YangMills.chainMap_measurePreserving
+#print axioms YangMills.pi_withDensity_prod
+#print axioms YangMills.plaq2_measurePreserving
+#print axioms YangMills.ym2_map_plaq2
+#print axioms YangMills.ym2SU_map_plaq2

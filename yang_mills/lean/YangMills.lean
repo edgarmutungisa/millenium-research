@@ -5,5 +5,6 @@ import YangMills.Compact
 import YangMills.Measure
 import YangMills.Haar
 import YangMills.Gauge
+import YangMills.ProductDensity
 import YangMills.TwoD
 import YangMills.Audit

@@ -23,6 +23,7 @@ This is the measure-theoretic heart of the exact solution of two-dimensional lat
 theory (Gross and Witten, Phys. Rev. D 21 (1980) 446; Drouffe and Zuber, Phys. Rep. 102 (1983)).
 -/
 import YangMills.Haar
+import YangMills.ProductDensity
 
 namespace YangMills
 
@@ -100,5 +101,196 @@ theorem chainMap_measurePreserving :
     · simp [chainMap, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.tail]
 
 end Chain
+
+section Plaquettes
+
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+  (μ : Measure G) [IsHaarMeasure μ] [IsProbabilityMeasure μ]
+
+variable (G) in
+/-- Gauge fields on the open `L × T` rectangle: horizontal links `H t x` and vertical links
+`V t x`. -/
+abbrev Field2 (L T : ℕ) : Type _ := (Fin (T + 1) → Fin L → G) × (Fin T → Fin (L + 1) → G)
+
+/-- Independent Haar-distributed links on the rectangle. -/
+noncomputable def linkMeasure2 (L T : ℕ) : Measure (Field2 G L T) :=
+  (Measure.pi fun _ => Measure.pi fun _ => μ).prod (Measure.pi fun _ => Measure.pi fun _ => μ)
+
+/-- The plaquette with lower left corner `(x, t)`:
+`H t x · V t (x+1) · (H (t+1) x)⁻¹ · (V t x)⁻¹`. -/
+def plaq2 {L T : ℕ} (U : Field2 G L T) (t : Fin T) (x : Fin L) : G :=
+  U.1 t.castSucc x * U.2 t x.succ * (U.1 t.succ x)⁻¹ * (U.2 t x.castSucc)⁻¹
+
+/-- **Plaquettes are independent and Haar distributed** (two dimensions, free boundary,
+no Boltzmann weight). If all links are independent and Haar distributed, then the `L × T`
+plaquette variables are independent and Haar distributed. -/
+theorem plaq2_measurePreserving (L T : ℕ) :
+    MeasurePreserving (plaq2 (G := G) (L := L) (T := T)) (linkMeasure2 μ L T)
+      (Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L => μ) := by
+  -- for fixed horizontal links, each row of vertical links is a chain
+  set a : (Fin (T + 1) → Fin L → G) → Fin T → Fin L → G := fun H t x => H t.castSucc x
+  set c : (Fin (T + 1) → Fin L → G) → Fin T → Fin L → G := fun H t x => (H t.succ x)⁻¹
+  have hrow : ∀ H, MeasurePreserving (fun (V : Fin T → Fin (L + 1) → G) t =>
+      chainMap L (a H t) (c H t) (V t)) (Measure.pi fun _ => Measure.pi fun _ => μ)
+      (Measure.pi fun _ => μ.prod (Measure.pi fun _ => μ)) := fun H =>
+    measurePreserving_pi _ _ fun t => chainMap_measurePreserving μ L (a H t) (c H t)
+  have hskew : MeasurePreserving
+      (fun U : Field2 G L T => (U.1, fun t => chainMap L (a U.1 t) (c U.1 t) (U.2 t)))
+      (linkMeasure2 μ L T) ((Measure.pi fun _ => Measure.pi fun _ => μ).prod
+        (Measure.pi fun _ => μ.prod (Measure.pi fun _ => μ))) := by
+    refine (MeasurePreserving.id _).skew_product
+      (g := fun H (V : Fin T → Fin (L + 1) → G) t => chainMap L (a H t) (c H t) (V t)) ?_ (ae_of_all _ fun H => (hrow H).map_eq)
+    refine measurable_pi_iff.mpr fun t => ?_
+    simp only [chainMap, a, c]
+    refine Measurable.prodMk ?_ (measurable_pi_iff.mpr fun k => ?_)
+    · exact (measurable_pi_apply 0).comp ((measurable_pi_apply t).comp measurable_snd)
+    · have h1 : Measurable fun p : (Fin (T + 1) → Fin L → G) × (Fin T → Fin (L + 1) → G) =>
+          p.1 t.castSucc k := (measurable_pi_apply k).comp
+            ((measurable_pi_apply _).comp measurable_fst)
+      have h2 : Measurable fun p : (Fin (T + 1) → Fin L → G) × (Fin T → Fin (L + 1) → G) =>
+          p.2 t k.succ := (measurable_pi_apply _).comp ((measurable_pi_apply t).comp measurable_snd)
+      have h3 : Measurable fun p : (Fin (T + 1) → Fin L → G) × (Fin T → Fin (L + 1) → G) =>
+          p.1 t.succ k := (measurable_pi_apply k).comp
+            ((measurable_pi_apply _).comp measurable_fst)
+      have h4 : Measurable fun p : (Fin (T + 1) → Fin L → G) × (Fin T → Fin (L + 1) → G) =>
+          p.2 t k.castSucc := (measurable_pi_apply _).comp
+            ((measurable_pi_apply t).comp measurable_snd)
+      exact ((h1.mul h2).mul h3.inv).mul h4.inv
+  -- forget the horizontal links and the first vertical link of each row
+  have hproj : MeasurePreserving
+      (fun p : (Fin (T + 1) → Fin L → G) × (Fin T → G × (Fin L → G)) => fun t => (p.2 t).2)
+      ((Measure.pi fun _ => Measure.pi fun _ => μ).prod
+        (Measure.pi fun _ => μ.prod (Measure.pi fun _ => μ)))
+      (Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L => μ) :=
+    (measurePreserving_pi _ _ fun _ => measurePreserving_snd).comp measurePreserving_snd
+  exact hproj.comp hskew
+
+end Plaquettes
+
+section Weights
+
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+  (μ : Measure G) [IsHaarMeasure μ] [IsProbabilityMeasure μ]
+
+open scoped ENNReal
+
+/-- The one-plaquette Boltzmann weight `exp(β f(g))`. -/
+noncomputable def wt (β : ℝ) (f : G → ℝ) (g : G) : ℝ≥0∞ := ENNReal.ofReal (Real.exp (β * f g))
+
+/-- The one-plaquette distribution `z⁻¹ exp(β f(g)) dg`, with `z = ∫ exp(β f) dg`. -/
+noncomputable def plaqDist (β : ℝ) (f : G → ℝ) : Measure G :=
+  (∫⁻ g, wt β f g ∂μ)⁻¹ • μ.withDensity (wt β f)
+
+/-- The Boltzmann weight of a field on the open rectangle: `∏ₚ exp(β f(Uₚ))`. -/
+noncomputable def weight2 (β : ℝ) (f : G → ℝ) {L T : ℕ} (U : Field2 G L T) : ℝ≥0∞ :=
+  ∏ t, ∏ x, wt β f (plaq2 U t x)
+
+/-- The partition function on the open rectangle. -/
+noncomputable def partition2 (β : ℝ) (f : G → ℝ) (L T : ℕ) : ℝ≥0∞ :=
+  ∫⁻ U, weight2 β f U ∂linkMeasure2 μ L T
+
+/-- **The two-dimensional lattice gauge theory measure with free boundary.** -/
+noncomputable def ym2 (β : ℝ) (f : G → ℝ) (L T : ℕ) : Measure (Field2 G L T) :=
+  (partition2 μ β f L T)⁻¹ • (linkMeasure2 μ L T).withDensity (weight2 β f)
+
+variable {μ}
+
+omit [Group G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] in
+theorem measurable_wt (β : ℝ) {f : G → ℝ} (hf : Continuous f) : Measurable (wt β f) :=
+  (Real.continuous_exp.comp (continuous_const.mul hf)).measurable.ennreal_ofReal
+
+omit [IsTopologicalGroup G] [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure] in
+theorem lintegral_wt_ne_top (β : ℝ) {f : G → ℝ} (hf : Continuous f) :
+    ∫⁻ g, wt β f g ∂μ ≠ ∞ := by
+  have hc : Continuous fun g => Real.exp (β * f g) :=
+    Real.continuous_exp.comp (continuous_const.mul hf)
+  obtain ⟨g₀, -, hg₀⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hc.continuousOn
+  refine ne_top_of_le_ne_top (b := ∫⁻ _, ENNReal.ofReal (Real.exp (β * f g₀)) ∂μ) ?_ ?_
+  · simp [lintegral_const]
+  · exact lintegral_mono fun g => ENNReal.ofReal_le_ofReal (hg₀ (mem_univ g))
+
+omit [IsTopologicalGroup G] [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure] in
+theorem lintegral_wt_ne_zero (β : ℝ) {f : G → ℝ} (hf : Continuous f) :
+    ∫⁻ g, wt β f g ∂μ ≠ 0 := by
+  have hc : Continuous fun g => Real.exp (β * f g) :=
+    Real.continuous_exp.comp (continuous_const.mul hf)
+  obtain ⟨g₁, -, hg₁⟩ := isCompact_univ.exists_isMinOn univ_nonempty hc.continuousOn
+  refine (lt_of_lt_of_le ?_ (lintegral_mono fun g =>
+    ENNReal.ofReal_le_ofReal (hg₁ (mem_univ g)))).ne'
+  simp [lintegral_const, Real.exp_pos]
+
+/-- **Theorem D (exact solution of 2D lattice gauge theory, free boundary).** Under the
+two-dimensional lattice gauge theory measure on the open `L × T` rectangle, the plaquette
+variables are independent, and each has the one-plaquette law `z⁻¹ exp(β f(g)) dg`. This holds
+for every real `β`, every continuous `f`, and every compact second countable group `G`. -/
+theorem ym2_map_plaq2 (β : ℝ) {f : G → ℝ} (hf : Continuous f) (L T : ℕ) :
+    (ym2 μ β f L T).map plaq2 = Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L =>
+      plaqDist μ β f := by
+  have hwt := measurable_wt (G := G) β hf
+  set z := ∫⁻ g, wt β f g ∂μ with hz
+  have hz0 : z ≠ 0 := lintegral_wt_ne_zero β hf
+  have hzt : z ≠ ∞ := lintegral_wt_ne_top β hf
+  have : IsFiniteMeasure (μ.withDensity (wt β f)) := isFiniteMeasure_withDensity hzt
+  set ρ : (Fin T → Fin L → G) → ℝ≥0∞ := fun P => ∏ t, ∏ x, wt β f (P t x) with hρdef
+  have hrowm : Measurable fun p : Fin L → G => ∏ x, wt β f (p x) :=
+    Finset.measurable_prod _ fun x _ => hwt.comp (measurable_pi_apply x)
+  have hρ : Measurable ρ :=
+    Finset.measurable_prod _ fun t _ => hrowm.comp (measurable_pi_apply t)
+  have hplaq := plaq2_measurePreserving μ L T
+  -- the product density on plaquette configurations factorises
+  have hinner : (Measure.pi fun _ : Fin L => μ).withDensity (fun p => ∏ x, wt β f (p x)) =
+      Measure.pi fun _ : Fin L => μ.withDensity (wt β f) :=
+    pi_withDensity_prod (fun _ => μ) (fun _ => wt β f) (fun _ => hwt) (fun _ => hzt)
+  have hrowfin : ∫⁻ p, ∏ x, wt β f (p x) ∂(Measure.pi fun _ : Fin L => μ) ≠ ∞ := by
+    have := congrArg (fun ν : Measure (Fin L → G) => ν univ) hinner
+    simp only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at this
+    rw [this, ← Set.pi_univ, pi_pi]
+    simp only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+    exact ENNReal.prod_ne_top fun _ _ => hzt
+  have houter : (Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L => μ).withDensity ρ =
+      Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L => μ.withDensity (wt β f) := by
+    rw [← hinner]
+    exact pi_withDensity_prod (fun _ => Measure.pi fun _ : Fin L => μ)
+      (fun _ p => ∏ x, wt β f (p x)) (fun _ => hrowm) (fun _ => hrowfin)
+  -- the partition function is `z ^ (L T)`
+  have hZ : partition2 μ β f L T = (z ^ L) ^ T := by
+    have h1 : partition2 μ β f L T = ∫⁻ P, ρ P ∂(Measure.pi fun _ : Fin T =>
+        Measure.pi fun _ : Fin L => μ) := (hplaq.lintegral_comp hρ)
+    have h2 := congrArg (fun ν : Measure (Fin T → Fin L → G) => ν univ) houter
+    simp only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at h2
+    rw [h1, h2, Measure.pi_univ, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+      Measure.pi_univ, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+      withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+  -- push the measure forward
+  have hmap : (ym2 μ β f L T).map plaq2 =
+      ((z ^ L) ^ T)⁻¹ • Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L =>
+        μ.withDensity (wt β f) := by
+    rw [ym2, Measure.map_smul, hZ]
+    congr 1
+    rw [show weight2 β f = ρ ∘ plaq2 from rfl, map_withDensity_comp _ hplaq.measurable hρ,
+      hplaq.map_eq, houter]
+    exact hplaq.measurable.aemeasurable
+  -- pull the scalars out of the products
+  set c : NNReal := z⁻¹.toNNReal
+  have hc : (c : ℝ≥0∞) = z⁻¹ := ENNReal.coe_toNNReal (ENNReal.inv_ne_top.mpr hz0)
+  have hrow : Measure.pi (fun _ : Fin L => plaqDist μ β f) =
+      (c ^ L : NNReal) • Measure.pi fun _ : Fin L => μ.withDensity (wt β f) := by
+    have hpd : ∀ _ : Fin L, plaqDist μ β f = c • μ.withDensity (wt β f) := fun _ => by
+      rw [plaqDist, ← hz, ← hc, ENNReal.smul_def]
+    rw [funext hpd, pi_smul_const, Fintype.card_fin, ENNReal.smul_def, ENNReal.coe_pow]
+  rw [hmap, funext fun _ : Fin T => hrow, pi_smul_const, Fintype.card_fin]
+  congr 1
+  push_cast
+  rw [hc, ENNReal.inv_pow, ENNReal.inv_pow]
+
+/-- Theorem D for the gauge group `SU(N)` with the Wilson weight `exp(β Re tr(Uₚ)/N)`. -/
+theorem ym2SU_map_plaq2 (N : ℕ) (β : ℝ) (L T : ℕ) :
+    (ym2 (haarSU N) β (reTr N) L T).map plaq2 =
+      Measure.pi fun _ : Fin T => Measure.pi fun _ : Fin L => plaqDist (haarSU N) β (reTr N) :=
+  ym2_map_plaq2 β continuous_reTr L T
+
+end Weights
 
 end YangMills
