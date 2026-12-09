@@ -4,6 +4,32 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09: Stage 2, Yang-Mills literature map (Prompt 2.2)
+
+**What we did**
+- Built the literature map in `notes/reading_list.md`: six threads (constructive QFT, lattice
+  gauge theory, Balaban's programme, strong-coupling mass gaps, 2D Yang-Mills, recent probabilistic
+  work), 45 references, each with authors, year, main result and what it leaves open.
+- Checked every reference against arXiv (20 papers) or Crossref (25 queries) with a new script,
+  `tools/check_refs.py`. All matched. One detail is UNVERIFIED: the original 1975 journal of
+  Migdal's paper (Crossref has only a 1996 reprint).
+- Added arxiv.org, export.arxiv.org and api.crossref.org to the cloud environment for this.
+- Added 14 glossary terms.
+
+**What we learned**
+- The frontier: lattice Yang-Mills in any dimension has a proved mass gap only at strong coupling
+  (Osterwalder–Seiler 1978; Shen–Zhu–Zhu 2022 for SU(N) with |β| < 1/(16(d−1))). Even the lattice
+  mass gap at large β in 3D/4D is open (Shen, arXiv Nov 2026).
+- Clay needs weak coupling, infinite volume, and a volume-uniform gap: the opposite corner.
+- General databases are full of unrefereed "solutions" (mostly Zenodo, 2025–26). We will not
+  cite them.
+- An unrefereed Zenodo document (Novickis 2026) claims a Lean proof of a strong-coupling mass gap
+  for U(1). We must read it before Prompt 2.6 to avoid duplication.
+- Shen–Zhu–Zhu (2022) is a strong candidate to formalise in Prompt 2.6: a short (47-page) paper,
+  modern methods, a clean statement.
+
+**Next step:** Prompt 2.3, the learning path.
+
 ## 2026-12-09: Stage 2, official Yang-Mills problem statement (Prompt 2.1)
 
 **What we did**

@@ -185,3 +185,57 @@ of link variables around the smallest squares (plaquettes) of the lattice. Read 
 
 **Yang-Mills theory.** The generalisation of Maxwell's electromagnetism to a non-abelian gauge
 group, introduced by Yang and Mills in 1954. Its quantum version is the subject of the Clay problem.
+
+## Literature map terms (added with Prompt 2.2, 2026-12-09)
+
+**Area law.** A Wilson loop's expectation decays like exp(−σ × area enclosed). This is Wilson's
+criterion for confinement. Compare the perimeter law, decay like exp(−c × perimeter), which means
+no confinement.
+
+**Bakry–Émery criterion.** A curvature-type condition on a probability measure that guarantees a
+log-Sobolev inequality. Shen, Zhu and Zhu (2022) verify it for lattice Yang-Mills at strong
+coupling, and that gives the mass gap.
+
+**Centre symmetry.** A symmetry of lattice gauge theory coming from the centre of the gauge group
+(the elements that commute with everything, e.g. ±I in SU(2)). Chatterjee (2021) proved that if it
+is unbroken, the theory confines.
+
+**Cluster expansion (polymer expansion).** A way of writing a partition function or correlation as
+a sum over connected pieces ("clusters" or "polymers") that converges when the interaction between
+distant pieces is weak. The classical tool for strong-coupling results.
+
+**Coupling constant (g) and inverse coupling (β).** The number measuring how strongly the field
+interacts with itself. On the lattice one uses β ∝ 1/g². **Strong coupling** means g large, β small:
+a coarse lattice, where rigorous proofs work. **Weak coupling** means g small, β large: the regime
+the continuum limit needs.
+
+**Gibbs measure.** A probability measure on configurations with weight proportional to exp(−action).
+The lattice Yang-Mills measure is one. An "infinite-volume Gibbs measure" is its limit on the whole
+infinite lattice.
+
+**Langevin dynamics / stochastic quantisation.** Constructing a measure as the long-time
+equilibrium of a random dynamical system (gradient flow of the action plus noise). Proposed by
+Parisi and Wu. Recent work uses it to build 2D Yang-Mills and to study lattice Yang-Mills.
+
+**Large N limit ('t Hooft scaling).** Studying SU(N) or SO(N) gauge theory as N → ∞ with βN or
+g²N held fixed. The theory simplifies in this limit and is expected to relate to string theory.
+
+**Log-Sobolev inequality / Poincaré inequality.** Functional inequalities bounding how much a
+function can vary relative to its "energy". For a lattice measure, a Poincaré inequality uniform in
+volume implies exponential decay of correlations, which is one form of the mass gap.
+
+**Plaquette.** The smallest square of a lattice, made of four links. The Wilson action is a sum
+over plaquettes.
+
+**String tension (σ).** The constant in the area law. Physically, the energy per unit length of the
+"string" of field binding a quark to an antiquark.
+
+**Transfer matrix.** On a lattice, the operator that moves the system forward by one step in
+(Euclidean) time. Reflection positivity makes it a positive operator, and the gap between its two
+largest eigenvalues is the lattice mass gap.
+
+**Triviality.** A would-be interacting theory whose continuum limit turns out to be free
+(Gaussian). φ⁴ in 4D is trivial (Aizenman–Duminil-Copin 2021).
+
+**Wilson loop.** The trace of the product of link variables around a closed loop on the lattice. It
+is gauge invariant, and its expectation measures the force between static charges.
