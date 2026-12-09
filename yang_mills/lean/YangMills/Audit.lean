@@ -8,6 +8,7 @@ An acceptable result lists only `propext`, `Classical.choice` and `Quot.sound`.
 import YangMills.Measure
 import YangMills.Haar
 import YangMills.Gauge
+import YangMills.TwoD
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -28,3 +29,4 @@ import YangMills.Gauge
 #print axioms YangMills.linkMeasure_gaugeTransform
 #print axioms YangMills.yangMillsMeasure_gaugeTransform
 #print axioms YangMills.integral_link_entry_eq_zero
+#print axioms YangMills.chainMap_measurePreserving
