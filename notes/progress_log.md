@@ -4,6 +4,29 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09: Stage 2, lattice simulations (Prompt 2.4) and Lesson 1 marked
+
+**What we did**
+- Wrote a lattice gauge theory simulator (`yang_mills/experiments/lattice.py`): U(1) and SU(2),
+  any dimension, Wilson action, exact heat bath. Checked: gauge invariance to 10⁻¹⁶; Haar measure at β = 0.
+- 2D runs against exact results: plaquette scans, Wilson loops (exact area law), string tension
+  from Creutz ratios (U(1): 0.1470 ± 0.0014 against exact 0.1467; SU(2): 0.1988 ± 0.0009 against
+  0.1994), and the energy gap from Polyakov loop correlators (U(1): 0.587 ± 0.007 against 0.5869).
+- 4D SU(2) plaquette scan on 8⁴: it follows strong coupling for β ≲ 1 and leaves it sharply between
+  β ≈ 1.5 and 2.5.
+- Figures 1 and 2 with captions; write-up in `yang_mills/experiments/README.md`.
+- Marked the Lesson 1 exercises: all correct (feedback in `yang_mills/notes/lessons/01_feedback.md`).
+
+**What we learned**
+- A mass gap appears in data as exponential decay of correlators; the decay rate is the gap.
+- In 2D the "gap" is the energy of a wound flux loop (σL); plaquettes are uncorrelated, so 2D has
+  no glueballs. It is a code check, not a model of the 4D problem.
+- **Pitfall found and fixed:** U(1) at β = 12 from a random start froze in topological sector Q = −3
+  and gave a result 9.8σ off; a cold start fixed it. Precise-looking numbers can be wrong.
+- Error bars at large β may be about 1.5 times too small (SU(2) χ² = 21.9 over 10 points).
+
+**Next step:** Prompt 2.5, formalising lattice gauge theory in Lean (gauge invariance of the Wilson action).
+
 ## 2026-12-09: Stage 2, learning path and Lesson 1 (Prompt 2.3)
 
 **What we did**

@@ -261,3 +261,32 @@ lattice action is gauge invariant.
 
 **Unitary matrix.** A matrix with U*U = I. It preserves lengths and angles, and its eigenvalues lie
 on the unit circle.
+
+## Simulation terms (added with Prompt 2.4, 2026-12-09)
+
+**Autocorrelation.** Successive configurations in a Markov chain are not independent. Error bars
+must allow for this, for example by binning.
+
+**Creutz ratio χ(R,T).** −ln[W(R,T) W(R−1,T−1) / (W(R,T−1) W(R−1,T))], a combination of four
+Wilson loops that cancels perimeter and corner terms and estimates the string tension.
+
+**Effective mass.** ln[C(t)/C(t+1)] for a correlator C(t). A plateau at a positive value is the
+numerical signature of an energy gap.
+
+**Haar measure.** The unique "uniform" probability distribution on a compact group: it is unchanged
+when every element is multiplied by a fixed group element. Read more: Hall, *Lie Groups*, and
+Prompt 2.5.
+
+**Heat bath.** A Monte Carlo update that replaces one variable by an exact sample from its
+conditional distribution given all the others.
+
+**Markov chain Monte Carlo (MCMC).** Generating samples from a complicated probability distribution
+by running a random process whose long-run distribution is the target.
+
+**Polyakov loop.** A Wilson line that winds once around a periodic direction of the lattice.
+
+**Thermalisation (equilibration).** The initial sweeps discarded so that the chain has forgotten its
+starting configuration.
+
+**Topological charge (Q).** For 2D U(1) on a torus, the integer Q with Σ_p θ_p = 2πQ. At weak coupling
+local updates almost never change Q ("topological freezing").

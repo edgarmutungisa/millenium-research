@@ -29,6 +29,13 @@ Things we do not yet understand, newest first. Move an item to the progress log 
 - Does Mathlib have the special unitary group SU(N) and Haar measure on compact groups in a form
   we can use? (Prompt 2.5)
 
+- IDEA to check: the small negative plaquette correlation (≈ −3 × 10⁻⁵) on the 2D torus comes from
+  the global constraint Σθ_p = 2πQ. Can we derive its exact size?
+- Simulation error bars at large β: run a proper autocorrelation analysis (integrated
+  autocorrelation time) before using any simulation number in a paper.
+- Where exactly does 4D SU(2) leave the strong-coupling regime, and how does that compare with the
+  coupling range |β| < 1/48 of Shen–Zhu–Zhu (2022) in d = 4 (their β uses 't Hooft scaling)?
+
 ## P versus NP
 
 ## Tools and method

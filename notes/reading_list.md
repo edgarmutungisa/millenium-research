@@ -74,6 +74,8 @@ the natural 4D candidate.
 | 1980 | M. Creutz, Monte Carlo study of quantized SU(2) gauge theory, Phys. Rev. D 21 (1980) 2308–2315, doi:10.1103/PhysRevD.21.2308 | First large Monte Carlo study of SU(2) lattice gauge theory: numerical evidence for confinement continuing to weak coupling. The heat-bath method we will use in Prompt 2.4 | KNOWN (cited by Clay [8]) |
 | 1982 | E. Seiler, *Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics*, Lecture Notes in Physics 159, Springer (doi prefix 10.1007/3-540-11559-5) | A full monograph on rigorous lattice gauge theory | KNOWN (existence); year 1982 is the standard citation, not shown by Crossref |
 
+| 1985 | A. D. Kennedy and B. J. Pendleton, Improved heatbath method for Monte Carlo calculations in lattice gauge theories, Phys. Lett. B 156 (1985) 393–399, doi:10.1016/0370-2693(85)91632-6 | The SU(2) heat-bath algorithm used in our simulations | KNOWN |
+
 **Leaves open:** these give rigorous results only at strong coupling (coarse lattice). The
 continuum limit needs the opposite regime.
 
