@@ -4,6 +4,25 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09: Stage 2, first Lean formalisation (Prompt 2.5)
+
+**What we did**
+- Checked Mathlib: it has SU(N) as a group, the trace identity, unitary entry bounds, Haar measure
+  and product measures; it lacks compactness and the topological-group structure of SU(N), and has
+  no lattice gauge theory.
+- Formalised (OURS AND VERIFIED, 14 main theorems, `#print axioms` clean, no `sorry`): periodic lattice,
+  gauge fields, plaquettes, gauge transformations, the Wilson action and its gauge invariance; SU(N)
+  facts; **SU(N) is a compact topological group**; Haar probability measure on SU(N); the lattice
+  Yang-Mills measure and **proof that it is a probability measure for every real β**.
+- Plain-English review of every statement: `yang_mills/notes/formalisation_2_5.md`.
+
+**What we learned**
+- Real formalisation spends time on infrastructure (topology, measurability instances, API names)
+  that a paper would skip in one line ("SU(N) is compact").
+- Not yet proved: gauge invariance of the measure (needs right invariance of Haar measure).
+
+**Next step:** Prompt 2.6, choosing and planning the first known theorem to formalise.
+
 ## 2026-12-09: Stage 2, lattice simulations (Prompt 2.4) and Lesson 1 marked
 
 **What we did**

@@ -26,8 +26,10 @@ Things we do not yet understand, newest first. Move an item to the progress log 
   and does it give a transfer-matrix spectral gap? Which steps rely on Mathlib content that may not
   exist (Riemannian geometry on SU(N), Langevin SDEs)?
 - What is the original journal reference for Migdal (1975)?
-- Does Mathlib have the special unitary group SU(N) and Haar measure on compact groups in a form
-  we can use? (Prompt 2.5)
+- ANSWERED 2026-12-09: Mathlib has SU(N) as a group and general Haar measure, but not compactness of
+  SU(N); we proved it ourselves (`YangMills/Compact.lean`).
+- To prove in Lean: right invariance of Haar measure on SU(N) (compact groups are unimodular), and
+  then gauge invariance of the lattice Yang-Mills measure.
 
 - IDEA to check: the small negative plaquette correlation (≈ −3 × 10⁻⁵) on the 2D torus comes from
   the global constraint Σθ_p = 2πQ. Can we derive its exact size?

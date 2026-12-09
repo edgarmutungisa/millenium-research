@@ -20,3 +20,16 @@ lake build
 
 A clean build ends with `Build completed successfully`. Every main theorem is followed by
 `#print axioms`; an acceptable result lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Contents
+
+| File | What it contains |
+|---|---|
+| `YangMills/Basic.lean` | Setup test theorems |
+| `YangMills/Lattice.lean` | Periodic lattice, gauge fields, plaquettes, gauge transformations, Wilson action; gauge invariance |
+| `YangMills/SUN.lean` | SU(N), the normalised real trace, the SU(N) Wilson action and its basic properties |
+| `YangMills/Compact.lean` | SU(N) is a compact topological group (missing from Mathlib) |
+| `YangMills/Measure.lean` | Haar measure on SU(N), the lattice Yang-Mills measure, proof that it is a probability measure |
+| `YangMills/Audit.lean` | `#print axioms` for every main theorem |
+
+Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md`.
