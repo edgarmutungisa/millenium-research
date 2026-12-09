@@ -6,6 +6,7 @@ Axiom audit: every main theorem of the project, with the axioms it depends on.
 An acceptable result lists only `propext`, `Classical.choice` and `Quot.sound`.
 -/
 import YangMills.Measure
+import YangMills.Haar
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -21,3 +22,5 @@ import YangMills.Measure
 #print axioms YangMills.partitionFunction_pos
 #print axioms YangMills.partitionFunction_ne_top
 #print axioms YangMills.yangMillsMeasure_isProbability
+#print axioms YangMills.isMulRightInvariant_of_compact
+#print axioms YangMills.isInvInvariant_of_compact

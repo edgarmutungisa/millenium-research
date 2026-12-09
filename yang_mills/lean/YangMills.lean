@@ -3,4 +3,5 @@ import YangMills.Lattice
 import YangMills.SUN
 import YangMills.Compact
 import YangMills.Measure
+import YangMills.Haar
 import YangMills.Audit
