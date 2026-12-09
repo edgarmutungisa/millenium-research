@@ -30,8 +30,10 @@ Dated entries, newest first: what we did and what we learned.
   single induction.
 - These are 2D results. They say nothing new about four dimensions or about the Clay problem.
 
-**Next step:** user's choice. Options: (a) the U(1) instance with Mathlib's `Circle` and the Bessel
-ratio; (b) non-abelian 2D Wilson loops (needs characters of compact groups); (c) read Seiler (1982)
+- Also proved the concrete case: `u1_area_law` for U(1) (Mathlib's `Circle`). 29 theorems audited,
+  all clean.
+
+**Next step:** user's choice. Options: (a) identify q with the Bessel ratio I₁(β)/I₀(β); (b) non-abelian 2D Wilson loops (needs characters of compact groups); (c) read Seiler (1982)
 and write a full paper proof of the strong-coupling cluster expansion; (d) check the Dobrushin idea
 against the literature.
 

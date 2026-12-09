@@ -90,7 +90,7 @@ with no `sorry` and `#print axioms` showing only the three standard axioms.
 | D3 | Law of the plaquette field = ∏ ν_β | M | **Done 2026-12-09** (`ym2_map_plaq2`, `ym2SU_map_plaq2`) |
 | D4 | Zero covariance for disjoint plaquette sets | E–M | |
 | D5 | Abelian discrete Stokes theorem for a rectangle | M | **Done 2026-12-09** (`prod_plaq2_eq_wilson2`), for the loop around the whole rectangle |
-| D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | **Done in general form 2026-12-09** (`integral_char_wilson2`): any compact abelian group, any continuous character. The U(1) instance itself is not yet written |
+| D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | **Done 2026-12-09** (`integral_char_wilson2` in general; `u1_area_law` for U(1) = Mathlib `Circle`). The identification w = I₁(β)/I₀(β) is not formalised |
 | D7 | \|w\| < 1 for finite β, so σ > 0 | M | **Done 2026-12-09** (`norm_integral_char_lt_one`, `area_law_abelian`) |
 
 ## 4. Honest time assessment
@@ -183,8 +183,8 @@ expectation of χ(W) equals w^(L·T), with w = ∫ χ dν_β the single-plaquett
 χ(e^{iθ}) = e^{iθ}, f = cos θ, this is the classical result E[W] = (I₁(β)/I₀(β))^Area.
 
 What is **not** yet proved, and must not be assumed:
-- (D7 has since been proved; see Section 10);
-- the U(1) instance with Mathlib's `Circle` and the identification of w with a Bessel ratio;
+- (D7 and the U(1) instance have since been proved; see Sections 10 and 12);
+- the identification of w with the Bessel ratio I₁(β)/I₀(β);
 - the non-abelian case.
 
 `#print axioms`: both theorems depend only on `[propext, Classical.choice, Quot.sound]`.
@@ -219,3 +219,21 @@ because the chain lemma made the change of variables much simpler than the row-b
 estimate for the hard targets (non-abelian 2D, strong coupling in d ≥ 3) is not changed by this:
 those need new mathematics in Lean (characters of compact groups; cluster expansions), not more
 of the same.
+
+## 12. Statement review of `u1_area_law` (rule 2)
+
+Plain English: take U(1) (Mathlib's `Circle`, the unit complex numbers) with its normalised Haar
+measure, the weight exp(β Re U_p) on each plaquette, and free boundary on the L × T rectangle. For
+every real β there is a number q with 0 ≤ q < 1 such that, for every L and T, the absolute value
+of the expected Wilson loop around the rectangle is exactly q^(L·T).
+
+Checks: the group, weight and observable are the standard ones for 2D compact U(1) lattice gauge
+theory. The constant q is not identified with I₁(β)/I₀(β) in Lean (we know it classically, and
+our Prompt 2.4 simulation agreed with it to 0.2 %). The loop is the boundary of the whole
+lattice, not a small loop inside a large lattice (Section 9).
+
+`#print axioms YangMills.u1_area_law`: `[propext, Classical.choice, Quot.sound]`.
+
+**Audit, end of session (9 December 2026):** 29 theorems in `Audit.lean`, every one depending only
+on `[propext, Classical.choice, Quot.sound]`; full `lake build` succeeds; no `sorry`, `admit` or
+`axiom` in the project.

@@ -34,6 +34,7 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/Gauge.lean` | Gauge invariance of the Yang-Mills measure; Elitzur's theorem for one link |
 | `YangMills/ProductDensity.lean` | Product densities on finite products of probability spaces |
 | `YangMills/TwoD.lean` | Exact 2D solution with free boundary: independent plaquettes, abelian Stokes theorem, exact Wilson loop, area law |
+| `YangMills/U1.lean` | The area law for 2D U(1) lattice gauge theory with free boundary |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and
