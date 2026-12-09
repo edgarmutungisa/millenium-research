@@ -4,6 +4,29 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-09: Stage 2, official Yang-Mills problem statement (Prompt 2.1)
+
+**What we did**
+- Read the official Clay description by Jaffe and Witten in full, from claymath.org (the host was
+  added to the cloud environment for this).
+- Wrote `yang_mills/notes/problem_statement.md`: the official statement word for word, a plain
+  English version, a precise breakdown of "existence" into five parts (E1 to E5) and of "mass gap",
+  an eight-point checklist of what a full solution must deliver, and seven reasons the problem is hard.
+- Added 45 terms to the glossary and the official sources to the reading list.
+
+**What we learned**
+- The prize asks for two things at once: *build* four-dimensional quantum Yang-Mills as a rigorous
+  theory satisfying the Wightman or Osterwalder–Schrader axioms, with the right short-distance
+  behaviour (asymptotic freedom), and *prove* a mass gap. It must hold for every compact simple
+  gauge group, on all of R⁴.
+- Weak existence by compactness is explicitly excluded (footnote 2).
+- Jaffe and Witten themselves write that no current ideas point to a mass gap that is uniform in
+  the volume. No interacting relativistic quantum field theory has ever been built in four dimensions.
+- The only rigorous gap results are for lattice gauge theory at strong coupling, the wrong regime
+  for the continuum limit. That is where our formal work should start (Prompts 2.5 and 2.6).
+
+**Next step:** Prompt 2.2, the literature map, which also checks each reference independently.
+
 ## 2026-12-09: Stage 1, workspace set up (Prompt 1.1)
 
 **What we did**
