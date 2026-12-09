@@ -285,6 +285,14 @@ theorem ym2_map_plaq2 (β : ℝ) {f : G → ℝ} (hf : Continuous f) (L T : ℕ)
   push_cast
   rw [hc, ENNReal.inv_pow, ENNReal.inv_pow]
 
+omit [IsTopologicalGroup G] [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure] in
+theorem plaqDist_isProbability (β : ℝ) {f : G → ℝ} (hf : Continuous f) :
+    IsProbabilityMeasure (plaqDist μ β f) := by
+  constructor
+  rw [plaqDist, smul_apply, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    smul_eq_mul]
+  exact ENNReal.inv_mul_cancel (lintegral_wt_ne_zero β hf) (lintegral_wt_ne_top β hf)
+
 /-- Theorem D for the gauge group `SU(N)` with the Wilson weight `exp(β Re tr(Uₚ)/N)`. -/
 theorem ym2SU_map_plaq2 (N : ℕ) (β : ℝ) (L T : ℕ) :
     (ym2 (haarSU N) β (reTr N) L T).map plaq2 =
@@ -292,5 +300,93 @@ theorem ym2SU_map_plaq2 (N : ℕ) (β : ℝ) (L T : ℕ) :
   ym2_map_plaq2 β continuous_reTr L T
 
 end Weights
+
+section Abelian
+
+/-! ### Abelian groups: discrete Stokes theorem and the exact Wilson loop -/
+
+variable {G : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+  (μ : Measure G) [IsHaarMeasure μ] [IsProbabilityMeasure μ]
+
+omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
+  [MeasurableSpace G] [BorelSpace G] in
+/-- Telescoping along a row: `∏ₖ g(k+1) · (∏ₖ g(k))⁻¹ = g(n) · g(0)⁻¹`. -/
+theorem prod_succ_div_prod_castSucc {n : ℕ} (g : Fin (n + 1) → G) :
+    (∏ k : Fin n, g k.succ) * (∏ k : Fin n, g k.castSucc)⁻¹ = g (Fin.last n) * (g 0)⁻¹ := by
+  have h1 := Fin.prod_univ_succ g
+  have h2 := Fin.prod_univ_castSucc g
+  have e1 : ∏ k : Fin n, g k.succ = (g 0)⁻¹ * ∏ k, g k := by rw [h1]; group
+  have e2 : ∏ k : Fin n, g k.castSucc = (∏ k, g k) * (g (Fin.last n))⁻¹ := by rw [h2]; group
+  rw [e1, e2]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_inv]
+  abel
+
+/-- The Wilson loop around the whole `L × T` rectangle, traversed bottom, right side, top
+(backwards), left side (backwards). In an abelian group the order of factors does not matter. -/
+def wilson2 {L T : ℕ} (U : Field2 G L T) : G :=
+  (∏ x, U.1 0 x) * (∏ t, U.2 t (Fin.last L)) * (∏ x, U.1 (Fin.last T) x)⁻¹ * (∏ t, U.2 t 0)⁻¹
+
+omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
+  [MeasurableSpace G] [BorelSpace G] in
+/-- **Discrete Stokes theorem.** In an abelian group, the Wilson loop around the rectangle is
+the product of all the plaquette variables inside it. -/
+theorem prod_plaq2_eq_wilson2 {L T : ℕ} (U : Field2 G L T) :
+    ∏ t, ∏ x, plaq2 U t x = wilson2 U := by
+  have hrow : ∀ t : Fin T, ∏ x, plaq2 U t x =
+      ((∏ x, U.1 t.castSucc x) * (∏ x, U.1 t.succ x)⁻¹) *
+        (U.2 t (Fin.last L) * (U.2 t 0)⁻¹) := by
+    intro t
+    rw [← prod_succ_div_prod_castSucc (U.2 t)]
+    simp only [plaq2, Finset.prod_mul_distrib, Finset.prod_inv_distrib]
+    simp only [mul_assoc, mul_comm, mul_left_comm]
+  have e1 : ∏ t : Fin T, ∏ x, U.1 t.succ x =
+      (∏ x, U.1 0 x)⁻¹ * ∏ s : Fin (T + 1), ∏ x, U.1 s x := by
+    rw [Fin.prod_univ_succ (fun s => ∏ x, U.1 s x)]; group
+  have e2 : ∏ t : Fin T, ∏ x, U.1 t.castSucc x =
+      (∏ s : Fin (T + 1), ∏ x, U.1 s x) * (∏ x, U.1 (Fin.last T) x)⁻¹ := by
+    rw [Fin.prod_univ_castSucc (fun s => ∏ x, U.1 s x)]; group
+  simp only [hrow, Finset.prod_mul_distrib, Finset.prod_inv_distrib]
+  rw [e1, e2, wilson2]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_inv]
+  abel
+
+/-- **Exact Wilson loop in two dimensions (abelian gauge group).** For every continuous character
+`χ : G → ℂ`, the expectation of `χ(W)` for the Wilson loop `W` around the `L × T` rectangle is
+`w ^ (L T)`, where `w = ∫ χ dν_β` is the one-plaquette expectation. This is the exact area law. -/
+theorem integral_char_wilson2 (β : ℝ) {f : G → ℝ} (hf : Continuous f) (χ : G →* ℂ)
+    (hχ : Continuous χ) (L T : ℕ) :
+    ∫ U, χ (wilson2 U) ∂(ym2 μ β f L T) = (∫ g, χ g ∂(plaqDist μ β f)) ^ (L * T) := by
+  have := plaqDist_isProbability (μ := μ) β hf
+  have hχm : Measurable χ := hχ.measurable
+  have hF : Measurable fun P : Fin T → Fin L → G => ∏ t, ∏ x, χ (P t x) :=
+    Finset.measurable_prod _ fun t _ => Finset.measurable_prod _ fun x _ =>
+      hχm.comp ((measurable_pi_apply x).comp (measurable_pi_apply t))
+  have hmeas : Measurable (plaq2 (G := G) (L := L) (T := T)) :=
+    (plaq2_measurePreserving μ L T).measurable
+  calc ∫ U, χ (wilson2 U) ∂(ym2 μ β f L T)
+      = ∫ U, (fun P : Fin T → Fin L → G => ∏ t, ∏ x, χ (P t x)) (plaq2 U) ∂(ym2 μ β f L T) := by
+        refine integral_congr_ae (ae_of_all _ fun U => ?_)
+        show χ (wilson2 U) = ∏ t, ∏ x, χ (plaq2 U t x)
+        rw [← prod_plaq2_eq_wilson2, map_prod]
+        simp only [map_prod]
+    _ = ∫ P, ∏ t, ∏ x, χ (P t x) ∂((ym2 μ β f L T).map plaq2) :=
+        (integral_map hmeas.aemeasurable hF.aestronglyMeasurable).symm
+    _ = ∏ t : Fin T, ∫ p : Fin L → G, ∏ x, χ (p x) ∂(Measure.pi fun _ => plaqDist μ β f) := by
+        have hD := ym2_map_plaq2 (μ := μ) β hf L T
+        rw [hD]
+        exact integral_fintype_prod_eq_prod (𝕜 := ℂ) (ι := Fin T) (E := fun _ => Fin L → G)
+          (fun _ p => ∏ x, χ (p x)) (μ := fun _ => Measure.pi fun _ => plaqDist μ β f)
+    _ = ∏ _t : Fin T, ∏ _x : Fin L, ∫ g, χ g ∂(plaqDist μ β f) := by
+        exact Finset.prod_congr rfl fun t _ =>
+          integral_fintype_prod_eq_prod (𝕜 := ℂ) (ι := Fin L) (E := fun _ => G)
+            (fun _ g => χ g) (μ := fun _ => plaqDist μ β f)
+    _ = _ := by
+        rw [Finset.prod_const, Finset.prod_const, Finset.card_univ, Finset.card_univ,
+          Fintype.card_fin, Fintype.card_fin, ← pow_mul]
+
+end Abelian
 
 end YangMills

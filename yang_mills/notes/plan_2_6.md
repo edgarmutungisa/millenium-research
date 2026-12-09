@@ -89,8 +89,8 @@ with no `sorry` and `#print axioms` showing only the three standard axioms.
 | D2 | Triangular change of variables preserves product Haar (induction on rows, skew product) | H | **Done 2026-12-09** (`chainMap_measurePreserving`, `plaq2_measurePreserving`). Took one session, faster than estimated, because we triangularised along each row of vertical links instead of across rows |
 | D3 | Law of the plaquette field = ∏ ν_β | M | **Done 2026-12-09** (`ym2_map_plaq2`, `ym2SU_map_plaq2`) |
 | D4 | Zero covariance for disjoint plaquette sets | E–M | |
-| D5 | Abelian discrete Stokes theorem for a rectangle | M | |
-| D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | |
+| D5 | Abelian discrete Stokes theorem for a rectangle | M | **Done 2026-12-09** (`prod_plaq2_eq_wilson2`), for the loop around the whole rectangle |
+| D6 | U(1) as a compact group (Mathlib `Circle`), E[W_R] = w^{\|R\|} | M | **Done in general form 2026-12-09** (`integral_char_wilson2`): any compact abelian group, any continuous character. The U(1) instance itself is not yet written |
 | D7 | \|w\| < 1 for finite β, so σ > 0 | M | |
 
 ## 4. Honest time assessment
@@ -166,3 +166,26 @@ Checks against what we intended:
 `#print axioms` (9 December 2026): `chainMap_measurePreserving`, `pi_withDensity_prod`,
 `plaq2_measurePreserving`, `ym2_map_plaq2` and `ym2SU_map_plaq2` each depend only on
 `[propext, Classical.choice, Quot.sound]`.
+
+## 9. Statement review of the abelian results (rule 2)
+
+**`prod_plaq2_eq_wilson2` (discrete Stokes theorem).** In an abelian group G, for every field U on
+the open L × T rectangle, the product of all L·T plaquette variables equals the Wilson loop around
+the boundary of the rectangle (bottom row, right column, top row inverted, left column inverted).
+Not weaker than intended for the full rectangle. **Narrower than the general statement:** it covers
+only the loop around the whole rectangle, not an arbitrary sub-rectangle. (By shrinking L and T the
+loop can be any rectangle with a corner at the origin of a smaller lattice, but that is a different
+lattice, so this is a real gap.)
+
+**`integral_char_wilson2` (exact Wilson loop).** For a compact, second countable abelian group G,
+any continuous f, any real β, and any continuous homomorphism χ : G → (ℂ, ·), the Yang-Mills
+expectation of χ(W) equals w^(L·T), with w = ∫ χ dν_β the single-plaquette average. For U(1) and
+χ(e^{iθ}) = e^{iθ}, f = cos θ, this is the classical result E[W] = (I₁(β)/I₀(β))^Area.
+
+What is **not** yet proved, and must not be assumed:
+- that |w| < 1 (lemma D7). Without it we cannot say the Wilson loop decays, so "area law" is the
+  exact formula, not yet the confinement statement σ > 0;
+- the U(1) instance with Mathlib's `Circle` and the identification of w with a Bessel ratio;
+- the non-abelian case.
+
+`#print axioms`: both theorems depend only on `[propext, Classical.choice, Quot.sound]`.

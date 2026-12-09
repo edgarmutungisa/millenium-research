@@ -34,3 +34,5 @@ import YangMills.TwoD
 #print axioms YangMills.plaq2_measurePreserving
 #print axioms YangMills.ym2_map_plaq2
 #print axioms YangMills.ym2SU_map_plaq2
+#print axioms YangMills.prod_plaq2_eq_wilson2
+#print axioms YangMills.integral_char_wilson2
