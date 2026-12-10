@@ -20,6 +20,7 @@ import YangMills.SubLoop
 import YangMills.StrongCoupling
 import YangMills.StrongCouplingTorus
 import YangMills.Twist
+import YangMills.Cluster
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -83,3 +84,6 @@ import YangMills.Twist
 #print axioms YangMills.twist_measurePreserving
 #print axioms YangMills.integral_eq_zero_of_twist
 #print axioms YangMills.integral_mul_of_local
+#print axioms YangMills.clusterLinks_closed
+#print axioms YangMills.integral_term_factor
+#print axioms YangMills.integral_term_eq_zero_of_twist

@@ -48,6 +48,7 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/StrongCoupling.lean` | Dimension-free strong-coupling expansion: one-link vanishing, subset sums, counting |
 | `YangMills/StrongCouplingTorus.lean` | Wilson-loop bound on the d-dimensional periodic lattice; the 4D case |
 | `YangMills/Twist.lean` | Centre twists preserve Haar measure; twist vanishing; independence of disjoint link sets |
+| `YangMills/Cluster.lean` | Cluster of a Wilson loop; factorisation of expansion terms; cluster twist vanishing |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and

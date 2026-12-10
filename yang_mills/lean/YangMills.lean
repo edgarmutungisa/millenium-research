@@ -21,4 +21,5 @@ import YangMills.SubLoop
 import YangMills.StrongCoupling
 import YangMills.StrongCouplingTorus
 import YangMills.Twist
+import YangMills.Cluster
 import YangMills.Audit

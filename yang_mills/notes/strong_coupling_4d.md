@@ -122,8 +122,13 @@ Any idea offered for it must be labelled CONJECTURE / IDEA until proved.
 - `integral_mul_of_local`: functions of disjoint sets of links are independent under product Haar
   measure. This is what lets plaquette clusters that are not connected to the loop cancel.
 
+- `clusterLinks_closed`, `integral_term_factor`: the cluster of the loop, and the factorisation of
+  every expansion term into the cluster part times the rest.
+- `integral_term_eq_zero_of_twist`: a term vanishes if some centre twist multiplies the loop by
+  c ≠ 1 and leaves every active plaquette in the loop's cluster unchanged.
+
 **Still to build, in order:**
-1. *Cluster of the loop.* Define the smallest set of links that contains the loop and is closed
+1. *(DONE 2026-12-10, `Cluster.lean`.) Cluster of the loop.* Define the smallest set of links that contains the loop and is closed
    under "a plaquette of S touches it, so add its four links". Factorise the integrand into the
    cluster part and the rest (uses `integral_mul_of_local`).
 2. *Cut geometry on (ℤ/L)⁴.* For a planar a × b rectangle, column i, an inside row y and an
