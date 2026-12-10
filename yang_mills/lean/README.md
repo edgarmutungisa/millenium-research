@@ -35,7 +35,15 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/ProductDensity.lean` | Product densities on finite products of probability spaces |
 | `YangMills/TwoD.lean` | Exact 2D solution with free boundary: independent plaquettes, abelian Stokes theorem, exact Wilson loop, area law |
 | `YangMills/U1.lean` | The area law for 2D U(1) lattice gauge theory with free boundary |
+| `YangMills/Commutant.lean` | A matrix commuting with all of SU(N) is a scalar multiple of the identity |
+| `YangMills/Mean.lean` | A conjugation-invariant law on SU(N) has mean matrix `(E[tr U]/N)·1`; applied to the one-plaquette law |
+| `YangMills/Update.lean` | Resampling one coordinate of a product measure preserves it |
+| `YangMills/Word.lean` | Integrating independent SU(N) variables out of the trace of a word, each variable used once |
+| `YangMills/Joint.lean` | Joint law of horizontal links, first vertical links and plaquettes in 2D |
+| `YangMills/Loop.lean` | Group algebra: the Wilson loop on a rectangle as a word in the plaquettes |
+| `YangMills/Curry.lean` | Flat and nested finite products of a probability measure agree |
+| `YangMills/NonAbelian2D.lean` | Exact SU(N) Wilson loop in 2D with free boundary: `E[tr W] = N·w^(T·L)` |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and
-`../notes/plan_2_6.md`.
+`../notes/plan_2_6.md` and `../notes/nonabelian_2d.md`.

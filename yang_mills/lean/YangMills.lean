@@ -13,4 +13,7 @@ import YangMills.Mean
 import YangMills.Update
 import YangMills.Word
 import YangMills.Joint
+import YangMills.Loop
+import YangMills.Curry
+import YangMills.NonAbelian2D
 import YangMills.Audit

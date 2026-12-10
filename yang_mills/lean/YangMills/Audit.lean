@@ -14,6 +14,7 @@ import YangMills.Commutant
 import YangMills.Mean
 import YangMills.Word
 import YangMills.Joint
+import YangMills.NonAbelian2D
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -50,3 +51,10 @@ import YangMills.Joint
 #print axioms YangMills.measurePreserving_update
 #print axioms YangMills.integral_trace_evalW
 #print axioms YangMills.ym2_map_skew2
+#print axioms YangMills.row_identity
+#print axioms YangMills.telescope
+#print axioms YangMills.measurePreserving_curry_pi
+#print axioms YangMills.nodup_varsG_wordG
+#print axioms YangMills.length_varsG_wordG
+#print axioms YangMills.wilsonNA_eq_evalG
+#print axioms YangMills.integral_trace_wilsonNA
