@@ -33,12 +33,12 @@ the area T·L, where w is the average of tr(U)/N for a single plaquette under th
 
 ## 3. How it is weaker than, or different from, the textbook result
 
-- **Rectangular loops only.** Since 2026-12-10 (section 7) any rectangle inside the lattice is
+- **Rectangular loops only.** Since 2026-12-10 (section 6) any rectangle inside the lattice is
   covered, not only the outer boundary. Loops of other shapes (non-rectangular, self-crossing)
   are not covered.
 - **Free boundary only.** On a torus the plaquettes are not independent and the formula changes.
 - **Fundamental representation only.** We compute E[tr W], not other characters of W.
-- **Area law.** Proved on 2026-12-10 for N ≥ 2 (section 7). For N = 1 the group is trivial and
+- **Area law.** Proved on 2026-12-10 for N ≥ 2 (section 6). For N = 1 the group is trivial and
   there is no decay, so the hypothesis N ≥ 2 is necessary.
 - **N ≠ 0** is assumed; for N = 0 both sides are trivial anyway.
 - **Two dimensions.** This says nothing about four dimensions, the continuum limit or a mass gap.
