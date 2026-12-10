@@ -11,6 +11,7 @@ import YangMills.Gauge
 import YangMills.TwoD
 import YangMills.U1
 import YangMills.Commutant
+import YangMills.Mean
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -42,3 +43,5 @@ import YangMills.Commutant
 #print axioms YangMills.area_law_abelian
 #print axioms YangMills.u1_area_law
 #print axioms YangMills.commute_SU_eq_smul_one
+#print axioms YangMills.meanMat_eq_smul_one
+#print axioms YangMills.meanMat_plaqDist
