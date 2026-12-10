@@ -12,4 +12,5 @@ import YangMills.Commutant
 import YangMills.Mean
 import YangMills.Update
 import YangMills.Word
+import YangMills.Joint
 import YangMills.Audit
