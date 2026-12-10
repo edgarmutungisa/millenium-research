@@ -17,6 +17,8 @@ import YangMills.Joint
 import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
 import YangMills.SubLoop
+import YangMills.StrongCoupling
+import YangMills.StrongCouplingTorus
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -68,3 +70,12 @@ import YangMills.SubLoop
 #print axioms YangMills.ym2_map_skewAt
 #print axioms YangMills.integral_trace_wilsonSub
 #print axioms YangMills.area_law_SU_sub
+#print axioms YangMills.meanMat_haarSU_eq_zero
+#print axioms YangMills.integral_obs_mul_eq_zero
+#print axioms YangMills.strong_coupling_bound
+#print axioms YangMills.sum_choices_le
+#print axioms YangMills.card_plaq_containing_le
+#print axioms YangMills.exp_neg_action_eq
+#print axioms YangMills.integral_yangMills_eq
+#print axioms YangMills.wilson_loop_strong_coupling
+#print axioms YangMills.wilson_loop_strong_coupling_4D

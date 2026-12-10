@@ -18,4 +18,6 @@ import YangMills.Curry
 import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
 import YangMills.SubLoop
+import YangMills.StrongCoupling
+import YangMills.StrongCouplingTorus
 import YangMills.Audit
