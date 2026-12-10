@@ -218,12 +218,29 @@ KNOWN (Osterwalder and Seiler, Ann. Phys. 110 (1978) 440–471, doi:10.1016/0003
 
 No `sorry`, no `admit`, no new axioms.
 
-### Is this the first machine-checked 4D area law?
+### Prior formalisations (search of 2026-12-10)
 
-We do not know yet. We have not found a prior formalisation, but we have not run a systematic
-search. Until we do, we make no priority claim (open question).
+A first search (alphaXiv, web, Lean Reservoir) found two relevant pieces of work:
 
-### Next: Stage C (mass gap at strong coupling)
+- **`lgt` (M. R. Douglas and contributors), Lean 4, github.com/mrdouglasny/lgt.** It covers U(n)
+  Wilson lattice gauge theory on (ℤ/Nℤ)^d, d ≥ 2, with a **strong-coupling mass gap** proved by
+  the Dobrushin uniqueness method. That is exponential decay of plaquette–plaquette correlations
+  for β < 1/(32n(d−1)), and the README reports a clean axiom audit. We cloned it and searched
+  it: it contains **no Wilson-loop area law**. So our planned Stage C is already done there, by a
+  different method.
+- **arXiv 2611.38488 (2026), "Area law for three-dimensional U(1) lattice gauge theory with the
+  Wilson action at every coupling".** It claims a Lean-checked area law for the *abelian* group
+  U(1) in *three* dimensions. We have not read or verified it. It is a different group and
+  dimension from ours.
+
+Conclusion, stated carefully: we found no earlier machine-checked area law for a non-abelian
+group in four dimensions. The search was not exhaustive, so this is not a priority claim.
+
+### Next: Stage C (mass gap at strong coupling), now reconsidered
+
+`lgt` already has a Lean-checked strong-coupling mass gap (see above). Repeating it would add
+little. The cluster-expansion route sketched below would still be a different proof, with
+different constants and SU(N) instead of U(n), but it is lower priority.
 
 `growSum_le` is the counting half of a cluster expansion. The mass gap needs, in addition, the
 decay of correlations between two distant gauge-invariant observables. The same twist and

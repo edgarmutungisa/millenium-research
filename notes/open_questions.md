@@ -54,6 +54,10 @@ Things we do not yet understand, newest first. Move an item to the progress log 
 - Stage B is done for planar rectangles (2026-12-10). Open: general loops (minimal spanning
   surface); a larger β-range (better constants in `growSum_le`); a systematic search for earlier
   formalisations of lattice gauge area laws, before any claim to be first.
+- Prior work found 2026-12-10: the Lean project `lgt` (strong-coupling mass gap for U(n), any
+  d ≥ 2, Dobrushin method, no area law) and arXiv 2611.38488 (claimed Lean-checked 3D U(1) area
+  law, not yet read). What should our next stage be, given that Stage C is already formalised
+  elsewhere?
 - Stage C: the normalised two-point function is a ratio. Do we need the full logarithm-of-Z
   cluster expansion, or does a direct "connected polymer joins both observables" argument suffice
   for exponential decay?

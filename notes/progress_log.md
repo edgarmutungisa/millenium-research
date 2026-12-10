@@ -28,9 +28,12 @@ Dated entries, newest first: what we did and what we learned.
 - The torus has two surfaces bounded by the loop, so the true exponent is a·min(b, L − b), not
   a·b. That is correct physics, not a defect.
 
-**Next step:** Stage C, the strong-coupling mass gap (decay of correlations), reusing the twist,
-cluster and counting tools. Also: a literature search for earlier formalisations before any claim
-of priority.
+**Literature check (same day).** The Lean project `lgt` (github.com/mrdouglasny/lgt) already
+proves a strong-coupling mass gap for U(n) in every dimension d ≥ 2, by Dobrushin uniqueness. It
+has no area law. arXiv 2611.38488 claims a Lean-checked 3D U(1) area law (not yet read). We found
+no earlier machine-checked non-abelian 4D area law, but the search was not exhaustive.
+
+**Next step:** decide the next stage with Edgar. Stage C as planned would duplicate `lgt`.
 
 ## 2026-12-10 (later): First four-dimensional theorem (strong coupling)
 
