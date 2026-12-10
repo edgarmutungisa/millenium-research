@@ -19,6 +19,7 @@ import YangMills.AreaLawSU
 import YangMills.SubLoop
 import YangMills.StrongCoupling
 import YangMills.StrongCouplingTorus
+import YangMills.Twist
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -79,3 +80,6 @@ import YangMills.StrongCouplingTorus
 #print axioms YangMills.integral_yangMills_eq
 #print axioms YangMills.wilson_loop_strong_coupling
 #print axioms YangMills.wilson_loop_strong_coupling_4D
+#print axioms YangMills.twist_measurePreserving
+#print axioms YangMills.integral_eq_zero_of_twist
+#print axioms YangMills.integral_mul_of_local

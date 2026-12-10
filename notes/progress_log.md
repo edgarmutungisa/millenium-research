@@ -21,8 +21,11 @@ Dated entries, newest first: what we did and what we learned.
 - This is a perimeter law at very small β. It is weaker than the known area law and is not a mass
   gap. The continuum problem is untouched.
 
-**Next step:** Stage B, the strong-coupling area law in 4D, then Stage C, the mass gap by cluster
-expansion.
+**Later:** started Stage B. Verified the centre-twist vanishing lemma and the independence of
+disjoint link sets (`Twist.lean`). Remaining pieces are listed in `strong_coupling_4d.md` §8.
+
+**Next step:** loop cluster and factorisation, then cut geometry on the 4D torus, then lattice
+animal counting.
 
 ## 2026-12-10: Non-abelian Wilson loop in 2D (SU(N))
 

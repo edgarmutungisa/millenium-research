@@ -110,3 +110,34 @@ to the torus.
 Stages A to D are KNOWN mathematics that has never been machine-checked. Formalising them is
 real, publishable work, but it does not solve the Millennium problem. Stage E is the open problem.
 Any idea offered for it must be labelled CONJECTURE / IDEA until proved.
+
+## 8. Stage B in progress: the 4D area law (2026-12-10)
+
+**Done (OURS AND VERIFIED, `Twist.lean`, audit clean):**
+- `twist_measurePreserving`: multiplying any set of links by a fixed SU(N) element preserves
+  product Haar measure.
+- `integral_eq_zero_of_twist`: if a twist multiplies the integrand by a constant c ≠ 1, the
+  integral is 0. With a centre element this is the "every surviving surface must cross the cut"
+  mechanism.
+- `integral_mul_of_local`: functions of disjoint sets of links are independent under product Haar
+  measure. This is what lets plaquette clusters that are not connected to the loop cancel.
+
+**Still to build, in order:**
+1. *Cluster of the loop.* Define the smallest set of links that contains the loop and is closed
+   under "a plaquette of S touches it, so add its four links". Factorise the integrand into the
+   cluster part and the rest (uses `integral_mul_of_local`).
+2. *Cut geometry on (ℤ/L)⁴.* For a planar a × b rectangle, column i, an inside row y and an
+   outside row y′, twist the direction-0 links in column i with second coordinate in the cyclic
+   interval (y, y′], at all (z, w). The loop picks up ω^(−1); only the (0,1)-plaquettes in rows y
+   and y′ of column i change. So every surviving cluster has, in each column, either all b
+   inside rows or all L − b outside rows. That gives size at least a · min(b, L − b).
+3. *Lattice animals.* The number of connected plaquette sets of size n touching the loop is at
+   most |W| · C^n for an explicit C. This needs a spanning-tree encoding. It is the hardest piece
+   to formalise, and it is also needed for the mass gap (Stage C).
+4. *Assembly.* |E[tr W]| ≤ N · |W| · Σ_{n ≥ a·min(b, L−b)} (C q)^n, which is uniform in L when
+   C q < 1. This is the strong-coupling area law of Osterwalder and Seiler (1978).
+
+**Honest assessment.** Items 1, 2 and 4 are routine but long. Item 3 is a real formalisation
+project. All of this reproduces KNOWN results. Beating the literature would mean, for example, a
+better β-range or a new regime. That is a separate research question and is marked CONJECTURE /
+IDEA until something is proved.
