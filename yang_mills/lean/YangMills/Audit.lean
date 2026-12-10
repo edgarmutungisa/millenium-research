@@ -12,6 +12,7 @@ import YangMills.TwoD
 import YangMills.U1
 import YangMills.Commutant
 import YangMills.Mean
+import YangMills.Word
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -45,3 +46,5 @@ import YangMills.Mean
 #print axioms YangMills.commute_SU_eq_smul_one
 #print axioms YangMills.meanMat_eq_smul_one
 #print axioms YangMills.meanMat_plaqDist
+#print axioms YangMills.measurePreserving_update
+#print axioms YangMills.integral_trace_evalW

@@ -10,4 +10,6 @@ import YangMills.TwoD
 import YangMills.U1
 import YangMills.Commutant
 import YangMills.Mean
+import YangMills.Update
+import YangMills.Word
 import YangMills.Audit
