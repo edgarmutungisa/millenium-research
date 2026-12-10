@@ -20,6 +20,9 @@ Dated entries, newest first: what we did and what we learned.
   created: pushing the tag was refused by the session's git proxy (HTTP 403) and creating the
   release through the API was refused by the session's permission rules. Release notes are in
   `yang_mills/paper/RELEASE_NOTES_v1.0.0.md`.
+- Later the same day, with Edgar's permission and his Zenodo token, published version 1.0.0 on
+  Zenodo: doi:10.5281/zenodo.25051281 (record https://zenodo.org/records/25051281), with the PDF,
+  the LaTeX source and the Lean archive at commit 856cd0a. Paper CC BY 4.0, code Apache 2.0.
 
 **What we learned**
 - Our honest novelty claim is narrow: the first machine-checked area laws for pure SU(N), and

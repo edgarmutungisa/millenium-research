@@ -23,3 +23,10 @@ OURS AND VERIFIED (machine-checked in Lean 4 with no `sorry` and no extra axioms
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
+
+## Published version
+
+Version 1.0.0 of the Wilson loop paper and its Lean formalisation is archived on Zenodo:
+Mutungisa Edgar (2026), *Machine-checked Wilson loop theorems for SU(N) lattice gauge theory*,
+doi:[10.5281/zenodo.25051281](https://doi.org/10.5281/zenodo.25051281). Preprint, not yet peer
+reviewed.
