@@ -4,6 +4,29 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (morning): Tomar's work read; version 1.0 released
+
+**What we did**
+- Read the abstract, introduction and Lean description of Tomar, arXiv 2611.38488, and its
+  Zenodo record doi:10.5281/zenodo.23480809. KNOWN: an area law for 3D U(1) with the Wilson action
+  at every coupling, and for closed G ⊆ U(n) containing all scalars, formalised in Lean 4 with
+  standard axioms only (about 221,000 lines, 887 files). This is much larger and deeper than our
+  work. It does not cover pure SU(N), whose centre is finite, or dimension four. The paper's
+  related-work paragraph and novelty table now say this accurately.
+- Confirmed the GitHub Actions workflow runs and passes on GitHub (runs 48534616155 and
+  48534626965 succeeded).
+- Added LICENSE (Apache 2.0, the Mathlib licence) and CITATION.cff, and tested an arXiv source
+  package that compiles on its own (13 pages). Tagged and released version 1.0.0 on GitHub with
+  the PDF, the arXiv source and the Lean archive.
+
+**What we learned**
+- Our honest novelty claim is narrow: the first machine-checked area laws for pure SU(N), and
+  the first in dimension four, as far as a non-exhaustive search shows. The mathematics is from
+  1978.
+
+**Next step (needs Edgar):** submit to arXiv from his own account (math-ph; first submissions
+need an endorser), link the repository to Zenodo for a DOI, and choose a journal.
+
 ## 2026-12-10 (after midnight): Response to the detailed review; the loop is now proved closed
 
 **What we did**

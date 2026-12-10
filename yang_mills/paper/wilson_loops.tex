@@ -82,10 +82,17 @@ Euclidean scalar field in four dimensions and the Osterwalder--Schrader (Glimm--
 for it. A public Lean repository, \texttt{lgt} \cite{lgtRepo}, formalises $U(n)$ Wilson lattice gauge
 theory on $(\Z/N\Z)^d$ and proves exponential decay of plaquette correlations at strong coupling
 by the Dobrushin uniqueness method. We did not find a Wilson loop area law in that repository.
-A recent preprint \cite{Tomar2026} announces a Lean-checked area law for the abelian group
-$U(1)$ in three dimensions at every coupling. We have not examined that work. To our knowledge,
-which rests on a search that was not exhaustive, the results below are the first machine-checked
-Wilson loop theorems for a non-abelian group in four dimensions.
+Tomar \cite{Tomar2026} proves an area law for three-dimensional $U(1)$ lattice gauge theory
+with the Wilson action at every coupling, and, through Fr\"ohlich's comparison, for every closed
+subgroup $G\subseteq U(n)$ that contains all scalars $z\mathbf 1$, $|z|=1$. The main theorem and
+its corollaries are formalised in Lean~4 with Mathlib, using only the standard axioms, in a
+library of about $2.2\times10^5$ lines \cite{TomarLean2026}. That work is far larger and
+deeper than ours: it holds at weak coupling, where the physics is hard, whereas ours holds only
+at strong coupling. It is restricted to three dimensions, and its groups contain the full circle
+of scalars, which $\SU(N)$ does not. Its corollary for $\SU(2)$ concerns a model with an adjoint
+Higgs field at infinite coupling, which reduces to $U(1)$. To our knowledge, based on a search
+that was not exhaustive, the results below are the first machine-checked area laws for pure
+$\SU(N)$ lattice gauge theory, and the first in dimension four for any gauge group.
 
 \paragraph{What is new.}
 Every mathematical statement proved here was known before. The contribution is of three kinds.
@@ -113,6 +120,7 @@ Perimeter bound, any $D$ (Thm.~\ref{thm:perim}) & Known type of bound \cite{Oste
 Polymer counting (Prop.~\ref{prop:count}) & Known type \cite{KoteckyPreiss1986} & None found & Tree-free formulation for link-grown polymers; formal proof\\
 Area law from a cut condition (Prop.~\ref{prop:abstract}) & Known method \cite{OsterwalderSeiler1978} & None found & Abstract statement on any lattice; formal proof\\
 4D area law for rectangles (Thm.~\ref{thm:area}) & Known \cite{OsterwalderSeiler1978} & None found for non-abelian groups in 4D & Formal proof, explicit constants, uniform in $L$\\
+3D area law at every coupling, $U(1)$ and $G\supseteq U(1)\mathbf 1$ & Known \cite{Tomar2026} & Yes \cite{TomarLean2026} & Not treated here; does not cover $\SU(N)$ or $D=4$\\
 Strong-coupling mass gap & Known \cite{OsterwalderSeiler1978} & Yes, for $U(n)$ \cite{lgtRepo} & Not treated here\\
 \bottomrule
 \end{tabular}
@@ -782,6 +790,11 @@ Ann.\ Phys.\ 110 (1978) 440--471, doi:10.1016/0003-4916(78)90039-8.
 T.~S.~Tomar,
 Area law for three-dimensional U(1) lattice gauge theory with the Wilson action at every
 coupling, arXiv:2611.38488 (2026).
+
+\bibitem{TomarLean2026}
+T.~S.~Tomar,
+A Lean 4 formalization of the area law for three-dimensional U(1) lattice gauge theory with
+the Wilson action, Zenodo (2026), doi:10.5281/zenodo.23480809.
 
 \bibitem{Wilson1974}
 K.~G.~Wilson,
