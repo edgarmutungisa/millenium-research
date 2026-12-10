@@ -45,7 +45,9 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/NonAbelian2D.lean` | Exact SU(N) Wilson loop in 2D with free boundary: `E[tr W] = N·w^(T·L)` |
 | `YangMills/AreaLawSU.lean` | |w| < 1 for SU(N), N ≥ 2: the 2D SU(N) area law |
 | `YangMills/SubLoop.lean` | Exact Wilson loop and area law for any rectangle inside the lattice |
+| `YangMills/StrongCoupling.lean` | Dimension-free strong-coupling expansion: one-link vanishing, subset sums, counting |
+| `YangMills/StrongCouplingTorus.lean` | Wilson-loop bound on the d-dimensional periodic lattice; the 4D case |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and
-`../notes/plan_2_6.md` and `../notes/nonabelian_2d.md`.
+`../notes/plan_2_6.md` `../notes/nonabelian_2d.md` and `../notes/strong_coupling_4d.md`.

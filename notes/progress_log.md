@@ -4,6 +4,26 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (later): First four-dimensional theorem (strong coupling)
+
+**What we did**
+- Built a dimension-free strong-coupling expansion engine in Lean (`StrongCoupling.lean`).
+- OURS AND VERIFIED: on the 4D periodic lattice, for SU(N), N ≥ 2, every β and every loop using
+  each link once, |E[tr W]| ≤ N · 6^|W| · (1 − e^(−2|β|))^⌊|W|/4⌋
+  (`wilson_loop_strong_coupling_4D`; general d in `wilson_loop_strong_coupling`).
+- Checked the reference: Osterwalder and Seiler, Ann. Phys. 110 (1978) 440–471,
+  doi:10.1016/0003-4916(78)90039-8 (Crossref).
+- Roadmap for the 4D programme in `yang_mills/notes/strong_coupling_4d.md`.
+
+**What we learned**
+- The expansion over active plaquettes needs no cluster expansion for single-loop bounds. The
+  inequality g/(1+g) ≤ q controls the partition function directly.
+- This is a perimeter law at very small β. It is weaker than the known area law and is not a mass
+  gap. The continuum problem is untouched.
+
+**Next step:** Stage B, the strong-coupling area law in 4D, then Stage C, the mass gap by cluster
+expansion.
+
 ## 2026-12-10: Non-abelian Wilson loop in 2D (SU(N))
 
 **What we did**

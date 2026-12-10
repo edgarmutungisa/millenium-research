@@ -358,3 +358,14 @@ signals confinement: the energy of a quark and antiquark grows linearly with the
 Haar measure on a compact group has full support, and so does any law with a positive density
 with respect to it.
 
+**Strong coupling.** Small β in the lattice action, meaning neighbouring plaquettes are only weakly
+tied together. Expansions in β converge there, and rigorous results in four dimensions exist.
+The continuum limit needs the opposite regime, β → ∞ (weak coupling).
+
+**Perimeter law.** The Wilson loop decays like q^(length of loop). It is weaker than an area law
+and does not by itself indicate confinement.
+
+**Cluster (polymer) expansion.** A way of writing the logarithm of a partition function as a
+convergent sum over connected clusters. It is the standard tool for proving a mass gap at strong
+coupling.
+
