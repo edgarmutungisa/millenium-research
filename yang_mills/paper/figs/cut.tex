@@ -1,0 +1,27 @@
+% Author: Mutungisa Edgar
+\begin{tikzpicture}[scale=0.55,>=stealth]
+  % grid: columns 0..6, rows 0..9 (L = 10)
+  \foreach \c in {0,...,6}{\draw[gray!35] (\c,0) -- (\c,10);}
+  \foreach \r in {0,...,10}{\draw[gray!35] (0,\r) -- (6,\r);}
+  % changed plaquettes (column i = 1, rows y = 1 and y' = 6)
+  \fill[orange!45] (1,1) rectangle (2,2);
+  \fill[orange!45] (1,6) rectangle (2,7);
+  % Wilson loop: a = 4, b = 3
+  \draw[blue,line width=1.3pt,->] (0,0) -- (4,0);
+  \draw[blue,line width=1.3pt,->] (4,0) -- (4,3);
+  \draw[blue,line width=1.3pt,->] (4,3) -- (0,3);
+  \draw[blue,line width=1.3pt,->] (0,3) -- (0,0);
+  % twisted links: direction 0, column 1, rows 2..6
+  \foreach \r in {2,...,6}{\draw[red,line width=1.6pt] (1,\r) -- (2,\r);}
+  % labels
+  \node[below] at (0,0) {\scriptsize $x^0$};
+  \node[below] at (1.5,0) {\scriptsize $i$};
+  \node[left] at (0,1.5) {\scriptsize $y$};
+  \node[left] at (0,6.5) {\scriptsize $y'$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (6.3,3) -- (6.3,0)
+    node[midway,right=5pt] {\scriptsize inside rows ($b$)};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (6.3,10) -- (6.3,3)
+    node[midway,right=5pt] {\scriptsize outside rows ($L-b$)};
+  \draw[dashed,gray] (0,10) -- (6,10);
+  \node[gray,above] at (3,10) {\scriptsize row $L\equiv 0$ (periodic)};
+\end{tikzpicture}

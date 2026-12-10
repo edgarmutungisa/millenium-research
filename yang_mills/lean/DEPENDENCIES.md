@@ -26,6 +26,7 @@ graph TD
   Word --> NonAbelian2D
   Joint --> NonAbelian2D
   Curry --> NonAbelian2D
+  AreaLaw4D --> RectPath
   Lattice --> SUN
   Loop --> StrongCoupling
   Word --> StrongCoupling
@@ -48,7 +49,7 @@ graph TD
 | `AreaLaw4D.lean` | 450 | 17 |
 | `AreaLawAbstract.lean` | 119 | 1 |
 | `AreaLawSU.lean` | 157 | 5 |
-| `Audit.lean` | 104 | 0 |
+| `Audit.lean` | 107 | 0 |
 | `Basic.lean` | 34 | 2 |
 | `Cluster.lean` | 112 | 6 |
 | `Commutant.lean` | 88 | 4 |
@@ -63,6 +64,7 @@ graph TD
 | `Measure.lean` | 169 | 10 |
 | `NonAbelian2D.lean` | 245 | 10 |
 | `ProductDensity.lean` | 70 | 3 |
+| `RectPath.lean` | 154 | 14 |
 | `SUN.lean` | 96 | 11 |
 | `StrongCoupling.lean` | 321 | 12 |
 | `StrongCouplingTorus.lean` | 244 | 12 |
@@ -72,4 +74,4 @@ graph TD
 | `U1.lean` | 48 | 2 |
 | `Update.lean` | 70 | 2 |
 | `Word.lean` | 155 | 5 |
-| **Total** | **4601** | **198** |
+| **Total** | **4758** | **212** |

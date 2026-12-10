@@ -58,6 +58,9 @@ Things we do not yet understand, newest first. Move an item to the progress log 
   d ≥ 2, Dobrushin method, no area law) and arXiv 2611.38488 (claimed Lean-checked 3D U(1) area
   law, not yet read). What should our next stage be, given that Stage C is already formalised
   elsewhere?
+- ANSWERED 2026-12-10: is `rectWord` really the loop around the rectangle? Yes, proved in
+  `RectPath.lean` (`rect_isClosedPath`).
+- Paper split: two papers (2D exact; strong-coupling area law) or three (adding foundations)?
 - Stage C: the normalised two-point function is a ratio. Do we need the full logarithm-of-Z
   cluster expansion, or does a direct "connected polymer joins both observables" argument suffice
   for exponential decay?

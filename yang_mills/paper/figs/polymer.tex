@@ -1,0 +1,15 @@
+% Author: Mutungisa Edgar
+\begin{tikzpicture}[scale=0.55]
+  \foreach \c in {0,...,8}{\draw[gray!35] (\c,0) -- (\c,6);}
+  \foreach \r in {0,...,6}{\draw[gray!35] (0,\r) -- (8,\r);}
+  % polymer: fills the inside rows of every column, with an extra bump
+  \foreach \c in {1,...,4}{\foreach \r in {1,...,3}{\fill[green!45!black!35] (\c,\r) rectangle (\c+1,\r+1);}}
+  \fill[green!45!black!35] (2,4) rectangle (3,5);
+  % detached active cluster: factorises away
+  \fill[gray!55] (6,4) rectangle (7,5); \fill[gray!55] (7,4) rectangle (8,5);
+  % loop
+  \draw[blue,line width=1.3pt] (1,1) rectangle (5,4);
+  \node[below] at (3,1) {\scriptsize Wilson loop};
+  \node[right,align=left] at (8.2,4.5) {\scriptsize detached cluster:\\[-2pt]\scriptsize factorises away};
+  \node[right,align=left] at (8.2,2) {\scriptsize polymer: fills every\\[-2pt]\scriptsize column inside the loop};
+\end{tikzpicture}

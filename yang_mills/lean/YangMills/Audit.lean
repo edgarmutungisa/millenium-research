@@ -18,7 +18,7 @@ import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
 import YangMills.SubLoop
 import YangMills.StrongCoupling
-import YangMills.AreaLaw4D
+import YangMills.RectPath
 import YangMills.StrongCouplingTorus
 import YangMills.Twist
 import YangMills.Cluster
@@ -102,3 +102,6 @@ import YangMills.Cluster
 #print axioms YangMills.wilson_rect_area_law
 #print axioms YangMills.wilson_rect_area_law_4D
 #print axioms YangMills.card_linksOf_erase_le
+#print axioms YangMills.rect_isClosedPath
+#print axioms YangMills.pt_step_zero
+#print axioms YangMills.pt_step_one

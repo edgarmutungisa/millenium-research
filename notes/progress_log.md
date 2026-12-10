@@ -4,6 +4,37 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (after midnight): Response to the detailed review; the loop is now proved closed
+
+**What we did**
+- Proved in Lean that the rectangle word used in the area-law theorems is a closed lattice path
+  (`rect_isClosedPath`, new file `RectPath.lean`). With the orientation `rectOrient`, each link
+  ends where the next starts and the last link ends where the first starts, for all 1 ≤ a, b < L.
+  OURS AND VERIFIED. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`. Full build
+  18,415 jobs; `tools/check_proofs.sh` reports 82 audited theorems, all with standard axioms.
+- Revised the paper along the lines of the pasted review: new title ("strong-coupling area laws
+  in four dimensions"); Step 3 of the 2D proof now gives the explicit change of variables, its
+  inverse and the reason it preserves Haar measure; Step 4 gives the row identity, the telescoping
+  and a worked 2×2 example; an intuition paragraph before the counting proposition; a page on why
+  the cut proposition is the centre of the argument, with a fuller proof; a "Logical structure"
+  list of which result uses which; the fidelity bullet now cites the closed-path theorem. Metrics
+  updated (29 files, 4,758 lines, 212 theorems, 82 definitions, 82 audited). PDF is 13 pages.
+
+**What we learned**
+- The orientation of the right-hand side of the rectangle needs a ≠ 0 mod L, which is why the
+  closed-path theorem asks for 1 ≤ a. The area-law theorems themselves never needed this.
+- Proofs about list junctions go faster with four small lemmas (first and last element of
+  `map f (range (n+1))` and of its reverse) than with one large `simp`.
+
+**Plan for the paper split (CONJECTURE / IDEA, for discussion).** The reviews suggest three
+papers. A foundations paper on its own (SU(N), Haar measure, the measure) is thin for a journal.
+Two papers look stronger: (1) the 2D exact solution with its formal proof; (2) the strong-coupling
+area law in any dimension, with the abstract cut proposition and the counting lemma. The
+foundations would be described in both and documented in the repository.
+
+**Next step:** read the Tomar (arXiv 2611.38488) paper properly; then decide on the split and on
+the next mathematical stage (general loops or a larger β range).
+
 ## 2026-12-10 (late night): Stronger 4D area law; paper updated
 
 **What we did**

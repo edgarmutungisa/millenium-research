@@ -5,6 +5,8 @@
 \usepackage{booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,decorations.pathreplacing}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -25,7 +27,7 @@
 \newcommand{\lean}[1]{\texttt{#1}}
 
 \title{Machine-checked Wilson loop theorems for $\SU(N)$ lattice gauge theory:\\
-the exact area law in two dimensions and confinement at strong coupling in four}
+the exact area law in two dimensions and strong-coupling area laws in four dimensions}
 \author{Mutungisa Edgar\\[2pt]
 \small Kabale University, Kabale, Uganda}
 \date{Draft of 10 December 2026}
@@ -131,9 +133,10 @@ proofs short.
 
 \paragraph{Organisation.}
 Section~\ref{sec:setting} fixes notation. Section~\ref{sec:2d} treats two dimensions,
-Section~\ref{sec:4d} the strong-coupling results in any dimension, and
-Section~\ref{sec:formal} the formalisation itself, including how each formal statement could
-differ from the intended one.
+Section~\ref{sec:4d} the strong-coupling results in any dimension,
+Section~\ref{sec:why} explains what formal checking adds and what it found, and
+Section~\ref{sec:formal} describes the formalisation itself, including how each formal statement
+could differ from the intended one.
 
 \section{Setting}\label{sec:setting}
 
@@ -200,16 +203,50 @@ it forces $M_{aa}=M_{bb}$.
 is invariant under conjugation. Its mean matrix $\int U\,d\nu_\beta$ therefore commutes with
 $\SU(N)$, and Step~1 gives $\int U\,d\nu_\beta=w\mathbf 1$.
 
-\emph{Step 3 (independent plaquettes).} Keep the horizontal links and the vertical links of the
-left-most column, and replace every other vertical link by the holonomy of the plaquette
-immediately to its left. This change of variables preserves product Haar measure, by left and right invariance.
-Under $\mu^{(2)}_\beta$ the new variables are independent. The plaquette variables have law
-$\nu_\beta$ and the others are Haar distributed.
+\emph{Step 3 (independent plaquettes).} Label the horizontal links $H_{t,x}$
+($0\le t\le T$, $0\le x<L$) and the vertical links $V_{t,x}$ ($0\le t<T$, $0\le x\le L$), so that
+the plaquette with lower left corner $(x,t)$ has holonomy
+\[
+P_{t,x}=H_{t,x}\,V_{t,x+1}\,H_{t+1,x}^{-1}\,V_{t,x}^{-1}.
+\]
+Keep all horizontal links and the left-most vertical links $V_{t,0}$, and in each row trade the
+vertical links $V_{t,1},\dots,V_{t,L}$ for the plaquettes $P_{t,0},\dots,P_{t,L-1}$:
+\[
+\Phi:\ (H,V)\longmapsto\bigl(H,\ (V_{t,0})_t,\ (P_{t,x})_{t,x}\bigr).
+\]
+The map is invertible, since $V_{t,x+1}=H_{t,x}^{-1}P_{t,x}V_{t,x}H_{t+1,x}$ recovers the
+vertical links one at a time from left to right. It preserves product Haar measure. With the
+horizontal links fixed, the step $V_{t,x+1}\mapsto P_{t,x}$ is $y\mapsto ay\,c\,b^{-1}$ with $a$,
+$c$ and $b$ depending only on variables already handled, and such a map preserves Haar measure
+on a compact group because Haar measure is invariant on both sides. Fubini's theorem and
+induction along the row give the claim for one row (\lean{chainMap\_measurePreserving}); rows
+involve disjoint vertical links, so the claim holds for all rows at once
+(\lean{plaq2\_measurePreserving}). The density of $\mu^{(2)}_\beta$ is
+$\prod_pe^{\beta\chi(P_p)}$, a product of functions of single new coordinates, so under
+$\mu^{(2)}_\beta$ the new variables are independent, the plaquettes have law $\nu_\beta$, and
+$H$ and $V_{\cdot,0}$ remain Haar distributed (\lean{ym2\_map\_plaq2}). This is the
+non-abelian form of the axial-gauge argument; no gauge is actually fixed.
 
-\emph{Step 4 (a group identity).} Along a row, the right-most vertical link can be written
-in the new variables. A telescoping product over the rows then expresses $W$ as a word in
-which each plaquette variable occurs exactly once, interleaved with conjugating factors built
-from the other variables.
+\emph{Step 4 (a group identity).} Write $R_t=H_{t,0}H_{t,1}\cdots H_{t,L-1}$ for the
+ordered product along row $t$, $A_{t,k}=H_{t,0}\cdots H_{t,k-1}$, and
+$Q_t=(A_{t,L-1}P_{t,L-1}A_{t,L-1}^{-1})\cdots(A_{t,0}P_{t,0}A_{t,0}^{-1})$. Inverting the
+recursion of Step~3 along row $t$ gives
+\[
+V_{t,L}=R_t^{-1}\,Q_t\,V_{t,0}\,R_{t+1}\qquad(\lean{row\_identity}).
+\]
+The loop around the whole lattice is $W=R_0\,(V_{0,L}\cdots V_{T-1,L})\,R_T^{-1}\,
+(V_{0,0}\cdots V_{T-1,0})^{-1}$. Substituting the row identity, each $R_{t+1}$ cancels against
+the $R_{t+1}^{-1}$ of the next row (\lean{telescope}), and
+\[
+W=Q_0V_{0,0}\,Q_1V_{1,0}\cdots Q_{T-1}V_{T-1,0}\,(V_{0,0}\cdots V_{T-1,0})^{-1}
+\qquad(\lean{wilsonNA\_eq\_evalG}).
+\]
+For example, on a $2\times2$ lattice $Q_t=H_{t,0}P_{t,1}H_{t,0}^{-1}\,P_{t,0}$, and
+\[
+W=H_{0,0}P_{0,1}H_{0,0}^{-1}\,P_{0,0}\;V_{0,0}\;H_{1,0}P_{1,1}H_{1,0}^{-1}\,P_{1,0}\;V_{0,0}^{-1}.
+\]
+Each of the four plaquettes occurs exactly once, and every other letter occurs together with
+its inverse.
 
 \emph{Step 5 (word integration).} Suppose independent variables each have mean matrix
 $w\mathbf 1$, and each occurs at most once in a product. Then each can be replaced by
@@ -315,6 +352,16 @@ $C(S)$ is the intersection of all closed sets; it is closed. The \emph{polymer} 
 $\Gamma(S)=\{p\in S:\partial p\cap C(S)\ne\emptyset\}$.
 \end{definition}
 
+\begin{figure}[t]
+\centering
+\input{figs/polymer.tex}
+\caption{A two-dimensional slice of an active set. Shaded plaquettes are active. The detached
+cluster on the right shares no link with the loop's cluster; its factor splits off and does not
+affect the sign of the term. Only the polymer, the active plaquettes connected to the loop,
+matters. A polymer that survives every centre twist fills each column on one side of the loop.}
+\label{fig:polymer}
+\end{figure}
+
 \begin{lemma}[Factorisation; \lean{integral\_term\_factor}]
 $\int\tr W\prod_S g\,dU=\int\tr W\prod_{\Gamma(S)}g\,dU\cdot\int\prod_{S\setminus\Gamma(S)}g\,dU$.
 \end{lemma}
@@ -365,6 +412,13 @@ $X\subseteq E$,
 \]
 \end{proposition}
 
+The idea of the proof is to remove one distinguished link $e$ from $X$ and charge every
+$\Gamma$ to the plaquettes $Q\subseteq\Gamma$ that contain $e$, together with what remains when
+they are removed. Those plaquettes are few (at most $\Delta$ candidates), each contributes the
+weight $w$, and each hands on at most $s$ new links to the remaining problem, which is where
+the factor $K^s$ comes from. The condition $(1+wK^s)^\Delta\le K$ says exactly that this
+exchange of one link for the new ones costs no more than one factor of $K$.
+
 The bound involves neither $|P|$ nor $|E|$. It plays the role of the lattice animal estimate in
 a cluster expansion, and its proof follows the inductive idea behind the Kotecký--Preiss
 criterion \cite{KoteckyPreiss1986}. It needs no spanning trees.
@@ -407,6 +461,30 @@ $q^{|\Gamma|}=(q/w)^{|\Gamma|}w^{|\Gamma|}\le(q/w)^nw^{|\Gamma|}$ when $|\Gamma|
 
 \subsection{An area law from a cut condition}
 
+This proposition is the conceptual centre of the argument. It separates the problem into a
+symmetry statement and a counting statement, and only the symmetry statement depends on the
+shape of the loop.
+
+The symmetry is the centre of $\SU(N)$. Multiplying a set of links by a central element
+$z=\omega\mathbf1$, with $\omega^N=1$, preserves Haar measure and changes a plaquette variable
+only if the plaquette contains an unequal number of twisted links in the two orientations. For
+the full Boltzmann weight the twist is generally not a symmetry, because it changes some
+plaquettes. In a single term of the expansion, however, only the active plaquettes of the
+polymer matter (the factorisation lemma), so a twist is a symmetry of that term as soon as it
+misses every changed plaquette of the polymer. If at the same time the loop picks up a factor
+$c\ne1$, the term equals $c$ times itself and is zero. So a term survives only if its polymer
+blocks every twist that the loop feels. Think of the twist as a cut: a surface of links that
+the loop crosses once. A polymer blocks a cut if it contains a plaquette on the cut's
+boundary, and surfaces bounded by the loop have area, so a polymer that blocks all of them is
+large. Proposition~\ref{prop:abstract} turns any such geometric statement, ``polymers of fewer
+than $n$ plaquettes miss some cut'', into a bound $q^{n}$ up to a perimeter factor.
+
+The counting part is Corollary~\ref{cor:tail}. It shows that polymers of at least $n$
+plaquettes have total weight at most $(q/w)^nK^{|A|}$, with no factor of the volume, because
+every surviving polymer grows from the loop (Lemma~\ref{lem:grows}). The proposition itself
+uses nothing about rectangles, about dimension four, or about the plaquette geometry beyond
+locality of $g_p$. It applies to any loop and any family of cuts.
+
 \begin{proposition}[\lean{area\_law\_bound}]\label{prop:abstract}
 Let $n\ge0$. Suppose that for every active set $S$ with $|\Gamma(S)|<n$ there is a twist that
 multiplies $\tr W$ by some $c\ne1$ and fixes $U_p$ for all $p\in\Gamma(S)$. Then
@@ -417,14 +495,38 @@ multiplies $\tr W$ by some $c\ne1$ and fixes $U_p$ for all $p\in\Gamma(S)$. Then
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:twist}, only active sets with $|\Gamma(S)|\ge n$ contribute, and each is
-bounded by $N\int\prod_S g$. Group these sets according to their polymer, which grows from $A$
-by Lemma~\ref{lem:grows}. Then
-$\sum_{S:\Gamma(S)=\Gamma}\prod_Sg\le\sum_{S\supseteq\Gamma}\prod_Sg$, and \eqref{eq:supset}
-completes the proof.
+Expand $\prod_p(1+g_p)=\sum_S\prod_{p\in S}g_p$. If $|\Gamma(S)|<n$, the hypothesis gives a
+twist satisfying the assumptions of Lemma~\ref{lem:twist}, and the term of $S$ vanishes.
+In the remaining terms $|\tr W|\le N$ and $g_p\ge0$, so
+\[
+\Bigl|\int\tr W\prod_p(1+g_p)\,dU\Bigr|\le N\sum_{S:\ |\Gamma(S)|\ge n}\int\prod_{p\in S}g_p\,dU.
+\]
+Group the sets $S$ according to their polymer $\Gamma=\Gamma(S)$. Distinct polymers give
+disjoint groups, and each polymer that occurs grows from $A$ (Lemma~\ref{lem:grows}). Within a
+group $S\supseteq\Gamma$, so by \eqref{eq:supset}
+\[
+\sum_{S:\ \Gamma(S)=\Gamma}\int\prod_Sg\,dU\le\int\sum_{S\supseteq\Gamma}\prod_Sg\,dU
+\le q^{|\Gamma|}\int\prod_p(1+g_p)\,dU.
+\]
+Summing over the polymers $\Gamma$ with $|\Gamma|\ge n$ that grow from $A$ gives the claim.
 \end{proof}
 
-\subsection{The cut for rectangles}
+\subsection{Logical structure}
+
+For the reader who wants to check the argument in order, the dependencies are as follows.
+\begin{itemize}
+\item Theorem~\ref{thm:perim} uses only the expansion and \eqref{eq:supset}.
+\item Proposition~\ref{prop:abstract} uses the factorisation lemma, Lemma~\ref{lem:twist},
+Lemma~\ref{lem:grows} and \eqref{eq:supset}.
+\item Corollary~\ref{cor:tail} uses Proposition~\ref{prop:count}, whose proof is
+self-contained.
+\item Theorem~\ref{thm:area} uses Proposition~\ref{prop:abstract}, Corollary~\ref{cor:tail}, and
+the two lemmas of Section~\ref{sec:cut} together with the occupancy count.
+\item Corollary~\ref{cor:4d} is Theorem~\ref{thm:area} with $K=3/2$, $w=1/49$, $D=4$.
+\end{itemize}
+Figure~\ref{fig:deps} shows the same structure at the level of Lean files.
+
+\subsection{The cut for rectangles}\label{sec:cut}
 
 For a site $x$ write $\xi=x-x^0$, with entries read as integers in $[0,L)$. For a column
 $0\le i<a$ and integers $0\le y<b\le y'<L$, let
@@ -456,6 +558,18 @@ central $z$ cancel. Exactly one of $\xi_1$ and $\xi_1+1$ (mod $L$) lies in $(y,y
 $\xi_1=y$ or $\xi_1=y'$, using $y'<L$ to rule out wrap-around.
 \end{proof}
 
+\begin{figure}[t]
+\centering
+\input{figs/cut.tex}
+\caption{The cut in the plane of directions $0$ and $1$, here with $L=10$, $a=4$, $b=3$,
+column $i=1$, $y=1$, $y'=6$. Red links (direction $0$, column $i$, rows $y+1,\dots,y'$, at every
+value of the other coordinates) are multiplied by a central element. The loop (blue) crosses the
+red set once, at its top side, so it picks up a factor $\omega$. A plaquette changes only if
+exactly one of its two horizontal links is red: the two orange plaquettes in rows $y$ and $y'$.
+If the polymer avoids both, the term is zero.}
+\label{fig:cut}
+\end{figure}
+
 \begin{proof}[Proof of Theorem~\ref{thm:area}]
 Say that $\Gamma$ occupies $(i,r)$ if it contains a plaquette $(x,0,1)$ with $\xi_0=i$ and
 $\xi_1=r$. If, for some column $i<a$, some inside row $y<b$ and some outside row $b\le y'<L$ are
@@ -471,11 +585,46 @@ factor $(q/w)^nK^{|A|}$, and
 $|A|\le 2(a+b)$. Dividing by $\int\prod_p(1+g_p)\,dU>0$ gives the result.
 \end{proof}
 
+\section{Why formal verification matters here}\label{sec:why}
+
+Strong-coupling arguments are elementary in each step but long in total. They mix orientation
+conventions, periodic boundary conditions, choices of plaquette labels, and combinatorial
+counting. These are the places where errors in published arguments tend to hide. The usual
+safeguard is that a reader re-derives the details, which in practice is often skipped for
+``standard'' expansions.
+
+A machine-checked proof changes this in three ways. First, every definition is fixed once:
+the Haar measure, the action, the plaquette orientation, the meaning of ``the loop's
+cluster''. Later work cannot silently change them. Second, every hypothesis is visible. A
+condition used in the proof must appear in the statement, and a condition that is never used is
+flagged by the compiler. Third, the results become building blocks. A future proof of
+exponential clustering or of an infinite-volume limit can import the expansion, the twist and
+the counting lemma instead of re-proving them.
+
+There is also a practical reason. Proofs are increasingly drafted with the help of software,
+including AI systems. Mechanical checking gives a reader a guarantee that does not depend on
+trusting the author, the assistant, or the referee's patience.
+
+\subsection{What the formalisation found}\label{sec:found}
+Three observations came directly from the checking process.
+\begin{enumerate}
+\item \emph{A false lemma.} The first version of the cut lemma omitted $y'<L$. With
+$y'\ge L$ the window $(y,y']$ wraps around the torus, more plaquettes change, and the lemma
+fails. Lean rejected the proof, which led to the missing hypothesis.
+\item \emph{Necessary hypotheses.} The condition $N\ge2$ is used in two places: Haar measure
+has mean matrix zero, and the matrix $\mathrm{diag}(i,-i,1,\dots,1)$ exists in $\SU(N)$. For
+$N=1$ both fail. So do the area laws: $\SU(1)$ is trivial and every Wilson loop equals $1$.
+The exact formula of Theorem~\ref{thm:2d} still holds, with $w=1$.
+\item \emph{An unnecessary hypothesis.} It is common to state the area law for loops that pass
+through each link once. The formal proof of Theorem~\ref{thm:area} never uses this.
+Only the perimeter bound, Theorem~\ref{thm:perim}, needs it.
+\end{enumerate}
+
 \section{The formalisation}\label{sec:formal}
 
 \paragraph{System.}
 The proofs are written in Lean~4 (toolchain \texttt{v4.37.0-rc2}) against Mathlib at commit
-\texttt{0c200c9b}. The development has about 4{,}600 lines in 28 files and builds from scratch
+\texttt{0c200c9b}. The development has about 4{,}750 lines in 29 files and builds from scratch
 with \texttt{lake build}. Table~\ref{tab:files} lists the files used in this paper.
 
 \begin{table}[h]
@@ -495,9 +644,23 @@ Twist, Cluster & centre twists; independence; clusters and factorisation\\
 Animals & Proposition~\ref{prop:count} and Corollary~\ref{cor:tail}\\
 AreaLawAbstract & Proposition~\ref{prop:abstract}\\
 AreaLaw4D & cut geometry; Theorem~\ref{thm:area}; Corollary~\ref{cor:4d}\\
+RectPath & the rectangle word is a closed path\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Architecture.}
+Figure~\ref{fig:deps} shows how the files depend on each other. The two-dimensional theory and
+the strong-coupling theory share the lower layers: $\SU(N)$, Haar measure, the Yang--Mills
+measure and gauge invariance.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/deps.tex}}
+\caption{Dependency structure of the Lean development (an arrow means ``is used by'').
+The full import graph is generated by \texttt{tools/dep\_map.py}.}
+\label{fig:deps}
+\end{figure}
 
 \paragraph{Metrics.}
 Table~\ref{tab:metrics} summarises the size of the development.
@@ -509,11 +672,11 @@ Table~\ref{tab:metrics} summarises the size of the development.
 \small
 \begin{tabular}{lr}
 \toprule
-Lean files & 28\\
-Lines of Lean & 4{,}601\\
-Theorems and lemmas & 198\\
-Definitions & 80\\
-Theorems in the axiom audit & 79\\
+Lean files & 29\\
+Lines of Lean & 4{,}758\\
+Theorems and lemmas & 212\\
+Definitions & 82\\
+Theorems in the axiom audit & 82\\
 \texttt{sorry}, \texttt{admit}, new axioms & 0\\
 Build time of the project, Mathlib cached (4 cores) & about 70\,s\\
 \bottomrule
@@ -539,8 +702,10 @@ differ from a reader's expectation.
 \item The Yang--Mills measure is defined from scratch as the normalised Boltzmann density with
 respect to product Haar measure. Haar measure is Mathlib's, normalised to total mass one.
 \item The observable in Theorem~\ref{thm:area} is the word \lean{rectWord}, with orientation
-\lean{rectOrient}. That this word is the holonomy around the rectangle is clear from its
-definition, but it is not itself a theorem. The proof does not use that the links are distinct.
+\lean{rectOrient}. We prove that it is a closed lattice path (\lean{rect\_isClosedPath}):
+with the given orientation, each link ends where the next begins, and the last link ends where
+the first begins, for all $1\le a,b<L$. So $\tr W_{a,b}$ is the trace of the holonomy around the
+rectangle. The proof does not use that the links are distinct.
 \item The two-dimensional results use free boundary conditions. On a torus the plaquette
 variables are not independent and Theorem~\ref{thm:2d} changes.
 \item The trace is not normalised, so the trivial bound is $N$.
@@ -548,11 +713,6 @@ variables are not independent and Theorem~\ref{thm:2d} changes.
 they say nothing useful unless $q$ is small.
 \end{itemize}
 
-\paragraph{A note on errors caught.}
-In an early version of the cut lemma we omitted the condition $y'<L$. Lean refused the
-proof. Without that condition the twisted window wraps around the torus, and the lemma is
-false. We mention this as a small example of what mechanical checking adds to a proof of this
-kind, where off-by-one errors in the geometry are easy to make and hard to see.
 
 \section{Limitations and outlook}
 

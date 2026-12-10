@@ -1,0 +1,20 @@
+% Author: Mutungisa Edgar
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,font=\scriptsize\ttfamily,inner sep=3pt,align=center,fill=gray!8},
+  >=stealth, node distance=4mm and 6mm]
+  \node[box] (lat) {Lattice\\SUN};
+  \node[box,right=of lat] (meas) {Compact, Measure\\Haar, Gauge};
+  \node[box,above right=2mm and 6mm of meas] (twoD) {TwoD, Commutant\\Mean, Word, Joint};
+  \node[box,right=of twoD] (na) {Loop, Curry\\NonAbelian2D};
+  \node[box,right=of na] (al2) {AreaLawSU\\SubLoop};
+  \node[box,below right=2mm and 6mm of meas] (sc) {StrongCoupling\\StrongCouplingTorus};
+  \node[box,right=of sc] (tw) {Twist\\Cluster};
+  \node[box,right=of tw] (an) {Animals\\AreaLawAbstract};
+  \node[box,right=of an] (a4) {AreaLaw4D};
+  \draw[->] (lat) -- (meas); \draw[->] (meas) -- (twoD); \draw[->] (twoD) -- (na);
+  \draw[->] (na) -- (al2); \draw[->] (meas) -- (sc); \draw[->] (sc) -- (tw);
+  \draw[->] (tw) -- (an); \draw[->] (an) -- (a4);
+  \draw[->] (na.south) to[out=-90,in=120] (sc.north east);
+  \node[font=\scriptsize,above=1mm of al2] {2D exact theory};
+  \node[font=\scriptsize,below=1mm of a4] {4D strong coupling};
+\end{tikzpicture}

@@ -386,3 +386,8 @@ Commun. Math. Phys. 103 (1986) 491–498.
 **Centre twist (cut).** Multiplying a chosen set of links by an element of the centre of SU(N)
 (a multiple of the identity). Haar measure is unchanged, so any expansion term that the twist
 multiplies by a factor other than 1 must be zero.
+
+**Closed lattice path.** A list of links, each traversed forwards or backwards, in which every
+link ends at the site where the next one starts and the last one ends where the first started.
+The holonomy of a closed path is the ordered product of its link variables; its trace is the
+Wilson loop. Read more: Montvay and Münster, *Quantum Fields on a Lattice*, chapter 3.
