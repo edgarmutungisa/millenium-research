@@ -4,6 +4,25 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (night): First full paper draft
+
+**What we did**
+- Wrote `yang_mills/paper/wilson_loops.tex` (8 pages, PDF builds cleanly). It gives human proofs
+  of the 2D exact formula and area law and of the 4D perimeter bound and area law, maps each step
+  to its Lean theorem, discusses how each formal statement could differ from the intended one,
+  and reviews related formal work.
+- Checked every reference on Crossref or arXiv before citing it. Added: Wilson (1974), Lean 4
+  (CADE 2021), Mathlib (CPP 2020), and Douglas, Hoback, Mei and Nissim, "Formalization of QFT",
+  arXiv:2603.15770.
+- Corrected an unverified attribution in our notes: the `lgt` repository is now cited by its
+  GitHub address only.
+- The paper includes a short declaration that an AI assistant helped develop the proofs. Journal
+  policies (Elsevier, Springer, the AMS) require this disclosure.
+
+**Next step:** Edgar reads the draft; then a specialist reader. Possible target venues are
+formalisation venues (ITP, CPP, Journal of Automated Reasoning) or Annales Henri Poincaré. Before
+submission: strengthen the 4D constants and add translation covariance.
+
 ## 2026-12-10 (evening): Area law in four dimensions (Stage B complete)
 
 **What we did**

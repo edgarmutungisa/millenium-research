@@ -1,0 +1,558 @@
+% Author: Mutungisa Edgar
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Machine-checked Wilson loop theorems for $\SU(N)$ lattice gauge theory:\\
+the exact area law in two dimensions and confinement at strong coupling in four}
+\author{Mutungisa Edgar\\[2pt]
+\small Kabale University, Kabale, Uganda}
+\date{Draft of 10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give complete formal proofs, checked by the Lean~4 proof assistant on top of the Mathlib
+library, of three classical facts about Wilson loops in lattice gauge theory with gauge group
+$\SU(N)$, $N\ge 2$, and the Wilson action.
+First, on a two-dimensional rectangle with free boundary, the expected trace of the Wilson loop
+around any $a\times b$ sub-rectangle equals $N w^{ab}$, where $w$ is the normalised mean trace
+of a single plaquette, and $|w|<1$ for every real coupling.
+Second, on the periodic lattice $(\Z/L\Z)^D$ in any dimension $D\ge 2$, every Wilson loop that
+uses each link at most once satisfies a perimeter bound at strong coupling.
+Third, in the same setting, rectangular loops obey an area law at strong coupling: in four
+dimensions $|\E\tr W|\le N\,4^{a+b}(192q)^{a\min(b,L-b)}$ with $q=1-e^{-2|\beta|}$, whenever
+$192q\le 1$.
+All three results are known.
+The contribution is a formalisation without gaps or additional axioms, together with a
+proof of the area law written so that each step matches a short formal lemma.
+Two ingredients may be of independent use: a counting bound for polymers that grow from a set of
+links, uniform in the volume and proved by deleting one link at a time; and a reduction of the
+area law on any lattice to a ``cut condition'' that is checked by a centre twist.
+Nothing here concerns the continuum limit or the mass gap problem.
+\end{abstract}
+
+\section{Introduction}
+
+Wilson's lattice formulation of gauge theory \cite{Wilson1974} replaces a gauge field by group
+elements attached to the links of a lattice. The Wilson loop, the trace of the ordered product
+of link variables around a closed path, is the basic gauge-invariant observable. When its
+expectation decays like the exponential of minus the enclosed area, one speaks of an area law,
+the lattice signature of quark confinement. In two dimensions the theory is exactly solvable
+and the area law holds at every coupling \cite{GrossWitten1980,DrouffeZuber1983}. In any
+dimension the area law holds at strong coupling, that is for small $\beta$ in our convention.
+This was proved rigorously by Osterwalder and Seiler \cite{OsterwalderSeiler1978}.
+
+This paper reports formal proofs of these statements, for the group $\SU(N)$, in the Lean~4
+proof assistant \cite{Lean4} with the Mathlib library \cite{Mathlib2020}.
+A formal proof is accepted only if Lean's kernel checks every inference, starting from the
+definitions of the lattice, Haar measure on $\SU(N)$, the Wilson action and the Yang--Mills
+measure. We state each result in mathematical language and give the name of the corresponding
+Lean theorem, so that a reader can compare the two.
+
+\paragraph{Related formal work.}
+Formalisation of mathematical physics in Lean has grown quickly in 2026.
+Douglas, Hoback, Mei and Nissim \cite{DouglasEtAl2026} formalised the construction of the free
+Euclidean scalar field in four dimensions and the Osterwalder--Schrader (Glimm--Jaffe) axioms
+for it. A public Lean repository, \texttt{lgt} \cite{lgtRepo}, formalises $U(n)$ Wilson lattice gauge
+theory on $(\Z/N\Z)^d$ and proves exponential decay of plaquette correlations at strong coupling
+by the Dobrushin uniqueness method. We did not find a Wilson loop area law in that repository.
+A recent preprint \cite{Tomar2026} announces a Lean-checked area law for the abelian group
+$U(1)$ in three dimensions at every coupling. We have not examined that work. To our knowledge,
+which rests on a search that was not exhaustive, the results below are the first machine-checked
+Wilson loop theorems for a non-abelian group in four dimensions.
+
+\paragraph{What is not claimed.}
+All theorems concern a fixed finite lattice. None concerns weak coupling, the continuum limit,
+or the Clay Millennium problem on the existence of Yang--Mills theory with a mass gap. The
+four-dimensional coupling range is small, because constants were chosen to keep proofs short.
+
+\paragraph{Organisation.}
+Section~\ref{sec:setting} fixes notation. Section~\ref{sec:2d} treats two dimensions,
+Section~\ref{sec:4d} the strong-coupling results in any dimension, and
+Section~\ref{sec:formal} the formalisation itself, including how each formal statement could
+differ from the intended one.
+
+\section{Setting}\label{sec:setting}
+
+For $N\ge 1$, $\SU(N)$ is the group of complex $N\times N$ unitary matrices of determinant one,
+with normalised Haar measure $dU$. For $U\in\SU(N)$ we write $\chi(U)=N^{-1}\Rea\tr U\in[-1,1]$.
+The centre of $\SU(N)$ contains $\omega\mathbf 1$ with $\omega=e^{2\pi i/N}$.
+
+\paragraph{The periodic lattice.}
+Fix $D\ge 2$ and $L\ge 1$, and let $\Lambda=(\Z/L\Z)^D$. A link is a pair $(x,\mu)$ with
+$x\in\Lambda$ and $\mu\in\{0,\dots,D-1\}$. A gauge field assigns $U_{x,\mu}\in\SU(N)$ to each
+link. A plaquette is a triple $p=(x,\mu,\nu)$ with $\mu<\nu$; its holonomy is
+\[
+U_p=U_{x,\mu}\,U_{x+e_\mu,\nu}\,U_{x+e_\nu,\mu}^{-1}\,U_{x,\nu}^{-1},
+\]
+and $\partial p$ denotes its four links. The Wilson action and the Yang--Mills measure are
+\[
+S(U)=\beta\sum_{p}\bigl(1-\chi(U_p)\bigr),\qquad
+d\mu_\beta(U)=Z^{-1}e^{-S(U)}\prod_{\text{links}}dU_{x,\mu},
+\]
+for any real $\beta$. Here $\beta$ is the inverse squared coupling, so strong coupling means
+small $|\beta|$.
+
+\paragraph{Words.}
+A Wilson loop is described by a finite word: a list whose letters are either fixed elements of
+$\SU(N)$ or links, together with an orientation $o(e)\in\{\pm1\}$ for each link. The value of
+the word is the ordered product in which a link $e$ contributes $U_e^{o(e)}$. We write $|W|$ for
+the number of distinct links in $W$.
+
+\section{Two dimensions: the exact area law}\label{sec:2d}
+
+In two dimensions we use free boundary conditions. The lattice is a rectangle of $L$ columns
+and $T$ rows of plaquettes. The measure is
+$d\mu^{(2)}_\beta\propto\prod_p e^{\beta\chi(U_p)}\prod dU$, a product over the $LT$ plaquettes.
+Let $\nu_\beta$ be the probability measure on $\SU(N)$ proportional to $e^{\beta\chi(U)}dU$,
+and set
+\[
+w=w(\beta,N)=\frac1N\int\tr U\,d\nu_\beta(U).
+\]
+
+\begin{theorem}[Exact formula; \lean{integral\_trace\_wilsonSub}]\label{thm:2d}
+Let $N\ge1$. For every real $\beta$ and every $a\times b$ rectangle of plaquettes contained in
+the lattice, the Wilson loop $W$ around its boundary satisfies $\E\tr W=N w^{ab}$.
+\end{theorem}
+
+\begin{theorem}[Area law; \lean{norm\_plaqMean\_SU\_lt\_one}, \lean{area\_law\_SU\_sub}]
+\label{thm:2darea}
+If $N\ge2$ then $|w|<1$ for every real $\beta$. Hence $|\E\tr W|=N q^{ab}$ with $q=|w|<1$
+independent of $L$, $T$, the position of the rectangle, and its size.
+\end{theorem}
+
+Theorem~\ref{thm:2d} is the classical exact solution \cite{GrossWitten1980,DrouffeZuber1983}.
+The usual derivation fixes an axial gauge and expands in characters. Mathlib provides Schur
+orthogonality only for finite groups, so the formal proof takes a different route, which uses
+only the fundamental representation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d}]
+\emph{Step 1 (commutant).} If a complex matrix $M$ commutes with every element of $\SU(N)$
+then $M=c\mathbf 1$. For $a\ne b$, the diagonal matrix with $i$ in position $a$, $-i$ in
+position $b$ and $1$ elsewhere lies in $\SU(N)$; commuting with it forces $M_{ab}=0$. A
+transposition matrix with one entry changed in sign also lies in $\SU(N)$, and commuting with
+it forces $M_{aa}=M_{bb}$.
+
+\emph{Step 2 (mean matrix).} The density $e^{\beta\chi(U)}$ is a class function, so $\nu_\beta$
+is invariant under conjugation. Its mean matrix $\int U\,d\nu_\beta$ therefore commutes with
+$\SU(N)$, and Step~1 gives $\int U\,d\nu_\beta=w\mathbf 1$.
+
+\emph{Step 3 (independent plaquettes).} Keep the horizontal links and the vertical links of the
+left-most column, and replace every other vertical link by the holonomy of the plaquette
+immediately to its left. This change of variables preserves product Haar measure, by left and right invariance.
+Under $\mu^{(2)}_\beta$ the new variables are independent. The plaquette variables have law
+$\nu_\beta$ and the others are Haar distributed.
+
+\emph{Step 4 (a group identity).} Along a row, the right-most vertical link can be written
+in the new variables. A telescoping product over the rows then expresses $W$ as a word in
+which each plaquette variable occurs exactly once, interleaved with conjugating factors built
+from the other variables.
+
+\emph{Step 5 (word integration).} Suppose independent variables each have mean matrix
+$w\mathbf 1$, and each occurs at most once in a product. Then each can be replaced by
+$w\mathbf 1$ inside the expected trace, one at a time, using Fubini's theorem and linearity.
+Once every plaquette is replaced, the conjugating factors cancel and $\E\tr W=Nw^{ab}$.
+
+For an interior rectangle we first move the base of each row from column $0$ to the left side
+of the rectangle. The new base link is the old one multiplied on both sides by products of
+variables from the same row, so by two-sided invariance of Haar measure the joint law is
+unchanged.
+\end{proof}
+
+\begin{proof}[Proof of $|w|<1$]
+We have $|\tr U|\le N$. Suppose $|w|=1$, so $\int c\tr U\,d\nu_\beta=N$ for some $|c|=1$. Then
+$\Rea(c\tr U)=N$ for $\nu_\beta$-almost every $U$, and by continuity and full support for every
+$U$. Taking $U=\mathbf 1$ gives $c=1$. The matrix $\mathrm{diag}(i,-i,1,\dots,1)$ lies in
+$\SU(N)$ and has trace $N-2\ne N$, a contradiction.
+\end{proof}
+
+\section{Strong coupling in any dimension}\label{sec:4d}
+
+Throughout this section $N\ge2$, $D\ge2$, $\Lambda=(\Z/L\Z)^D$, and
+\[
+G=e^{2|\beta|}-1,\qquad q=\frac{G}{1+G}=1-e^{-2|\beta|}.
+\]
+
+\subsection{Results}
+
+\begin{theorem}[Perimeter bound; \lean{wilson\_loop\_strong\_coupling}]\label{thm:perim}
+For every real $\beta$ and every word $W$ in which each link occurs at most once,
+\[
+|\E_{\mu_\beta}\tr W|\le N\,\bigl(2(D-1)\bigr)^{|W|}\,q^{\lfloor|W|/4\rfloor}.
+\]
+\end{theorem}
+
+For $1\le a<L$ and $1\le b<L$, let $W_{a,b}$ be the rectangle in the plane of directions $0$
+and $1$ with corners $0$ and $ae_0+be_1$. Its word lists, in order, the bottom links
+$(ie_0,0)$ for $0\le i<a$, the right links $(ae_0+je_1,1)$ for $0\le j<b$, then the top and
+left links in reverse order, with orientation $-1$.
+
+\begin{theorem}[Area law; \lean{wilson\_rect\_area\_law}]\label{thm:area}
+Let $w>0$ satisfy $(1+16w)^{2(D-1)}\le2$ and $q\le w$. Then
+\[
+|\E_{\mu_\beta}\tr W_{a,b}|\le N\,2^{2(a+b)}\Bigl(\frac qw\Bigr)^{a\min(b,\,L-b)}.
+\]
+\end{theorem}
+
+\begin{corollary}[Four dimensions; \lean{wilson\_rect\_area\_law\_4D}]\label{cor:4d}
+For $D=4$ and $192q\le1$,
+$|\E\tr W_{a,b}|\le N\,4^{a+b}(192q)^{a\min(b,L-b)}$.
+\end{corollary}
+
+\begin{proof}
+Take $w=1/192$. Then $(1+16/192)^6=(13/12)^6<1.62$.
+\end{proof}
+
+On the torus a rectangle bounds two surfaces, of areas $ab$ and $a(L-b)$, and the bound
+reflects the smaller one. For $L\ge2b$ the exponent is the area $ab$. The perimeter factor
+$4^{a+b}$ does not depend on $L$, so the bound is uniform in the volume.
+
+\subsection{The expansion}
+
+Since $\beta\chi+|\beta|\in[0,2|\beta|]$, we may write
+$e^{\beta\chi(U_p)}=e^{-|\beta|}(1+g_p)$ with $0\le g_p\le G$, where $g_p$ depends only on the
+links in $\partial p$. The constant prefactor cancels between numerator and denominator, and
+\[
+\E\tr W=\frac{\int\tr W\prod_p(1+g_p)\,dU}{\int\prod_p(1+g_p)\,dU}
+=\frac{\sum_S\int\tr W\prod_{p\in S}g_p\,dU}{\int\prod_p(1+g_p)\,dU},
+\]
+where $dU$ is product Haar measure and $S$ ranges over sets of plaquettes. We call the
+plaquettes of $S$ active. Two elementary facts are used repeatedly. For any set $\Gamma$ of
+plaquettes,
+\begin{equation}\label{eq:supset}
+\sum_{S\supseteq\Gamma}\prod_{p\in S}g_p=\prod_{p\in\Gamma}g_p\prod_{p\notin\Gamma}(1+g_p)
+\le q^{|\Gamma|}\prod_p(1+g_p),
+\end{equation}
+because $g\le q(1+g)$ whenever $0\le g\le G$. Second, the mean matrix of Haar measure on
+$\SU(N)$ is $0$ when $N\ge2$, since left multiplication by $\omega\mathbf1$ preserves Haar
+measure and multiplies the mean by $\omega\ne1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:perim}]
+If some link $e$ of $W$ lies in no active plaquette, integrate over $U_e$ first. It occurs
+once in $W$ and nowhere else, so the integral is linear in $U_e$ and vanishes. In every
+surviving term, each link of $W$ lies in an active plaquette. Choose such a plaquette $c(e)$
+for each link $e$; then $S\supseteq c(W)$, and by \eqref{eq:supset}, with $|\tr W|\le N$,
+\[
+\Bigl|\sum_S\int\tr W\prod_S g\Bigr|\le N\sum_c q^{|c(W)|}\int\prod_p(1+g_p)\,dU .
+\]
+Each link lies in at most $2(D-1)$ plaquettes, and a plaquette has four links, so there are at
+most $(2(D-1))^{|W|}$ choice functions and each has $|c(W)|\ge|W|/4$.
+\end{proof}
+
+\subsection{Clusters, polymers and the centre twist}
+
+Let $A$ be the set of links of $W$.
+
+\begin{definition}
+Given an active set $S$, a set $B$ of links is \emph{closed} if $A\subseteq B$ and every
+$p\in S$ with $\partial p\cap B\ne\emptyset$ has $\partial p\subseteq B$. The \emph{cluster}
+$C(S)$ is the intersection of all closed sets; it is closed. The \emph{polymer} of $S$ is
+$\Gamma(S)=\{p\in S:\partial p\cap C(S)\ne\emptyset\}$.
+\end{definition}
+
+\begin{lemma}[Factorisation; \lean{integral\_term\_factor}]
+$\int\tr W\prod_S g\,dU=\int\tr W\prod_{\Gamma(S)}g\,dU\cdot\int\prod_{S\setminus\Gamma(S)}g\,dU$.
+\end{lemma}
+
+\begin{proof}
+The first integrand depends only on links in $C(S)$, by closedness. The second depends only on
+links outside $C(S)$, since a plaquette of $S\setminus\Gamma(S)$ does not meet $C(S)$.
+Functions of disjoint sets of coordinates are independent under a product measure.
+\end{proof}
+
+For a central element $z$ and a set $T$ of links, the \emph{twist} replaces $U_e$ by $zU_e$ for
+$e\in T$. It preserves product Haar measure.
+
+\begin{lemma}[Twist vanishing; \lean{integral\_term\_eq\_zero\_of\_twist}]\label{lem:twist}
+Suppose the twist multiplies $\tr W$ by a constant $c\ne1$ and leaves $U_p$ unchanged for every
+$p\in\Gamma(S)$. Then $\int\tr W\prod_S g\,dU=0$.
+\end{lemma}
+
+\begin{proof}
+By the factorisation it suffices that the first factor vanishes. Its integrand $F$ satisfies
+$F\circ\text{twist}=cF$, and the twist preserves the measure, so $\int F=c\int F$.
+\end{proof}
+
+\begin{lemma}[\lean{clusterLinks\_polymer}, \lean{grows\_polymer}]\label{lem:grows}
+The polymer has the same cluster as $S$. Consequently every $p\in\Gamma(S)$ meets the cluster
+of $A$ built from $\Gamma(S)$ alone.
+\end{lemma}
+
+\begin{proof}
+Fewer active plaquettes give more closed sets, so $C(\Gamma(S))\subseteq C(S)$. Conversely,
+$C(\Gamma(S))$ is closed for $S$: a plaquette of $S$ that meets it meets $C(S)$, hence lies in
+$\Gamma(S)$, hence has its boundary inside $C(\Gamma(S))$.
+\end{proof}
+
+\subsection{Counting polymers}
+
+Lemma~\ref{lem:grows} motivates an abstract definition. Let $P$ and $E$ be finite sets and
+$\partial:P\to 2^E$. For $X\subseteq E$ and $\Gamma\subseteq P$, let $C_\Gamma(X)$ be the
+cluster of $X$ built from $\Gamma$, defined as above. Say that $\Gamma$ \emph{grows from} $X$
+if every $p\in\Gamma$ satisfies $\partial p\cap C_\Gamma(X)\ne\emptyset$.
+
+\begin{proposition}[\lean{growSum\_le}]\label{prop:count}
+Suppose $|\partial p|\le s$ for all $p$, and every $e\in E$ lies in at most $\Delta$ sets
+$\partial p$. Let $w\ge0$ and $K\ge1$ satisfy $(1+wK^s)^\Delta\le K$. Then, for every
+$X\subseteq E$,
+\[
+\sum_{\Gamma\text{ grows from }X}w^{|\Gamma|}\le K^{|X|}.
+\]
+\end{proposition}
+
+The bound involves neither $|P|$ nor $|E|$. It plays the role of the lattice animal estimate in
+a cluster expansion, and its proof follows the inductive idea behind the Kotecký--Preiss
+criterion \cite{KoteckyPreiss1986}. It needs no spanning trees.
+
+\begin{proof}
+We prove the bound for $\Gamma$ restricted to an arbitrary $R\subseteq P$, by induction on
+$|X|+(s+1)|R|$. If $X=\emptyset$ then $\emptyset$ is closed, so only $\Gamma=\emptyset$ grows
+from $X$ and the sum is $1$. Otherwise fix $e\in X$ and split
+$\Gamma=Q\sqcup\Gamma'$, where $Q$ consists of the plaquettes of $\Gamma$ that contain $e$.
+
+\emph{Claim.} $\Gamma'$ grows from $X'=(X\setminus\{e\})\cup\bigcup_{p\in Q}\partial p$.
+Let $C'=C_{\Gamma'}(X')$ and $B=C'\cup\{e\}$. Then $B$ contains $X$. It is closed for
+$\Gamma$: a plaquette of $Q$ has its boundary inside $X'\subseteq C'$, and a plaquette of
+$\Gamma'$ meeting $B$ meets $C'$, because it does not contain $e$, so it lies inside $C'$.
+Hence $C_\Gamma(X)\subseteq B$. For $p\in\Gamma'$, a link of $\partial p\cap C_\Gamma(X)$ is not
+$e$, so it lies in $C'$, which proves the claim.
+
+The map $\Gamma\mapsto(Q,\Gamma')$ is injective. Let $R_e$ be the plaquettes of $R$ containing
+$e$, so $|R_e|\le\Delta$. We have $|X'|\le|X|-1+s|Q|$, and the induction measure drops because
+$|Q|\le|R_e|$ and $\Gamma'\subseteq R\setminus R_e$. Therefore
+\[
+\sum_{\Gamma}w^{|\Gamma|}\le\sum_{Q\subseteq R_e}w^{|Q|}K^{|X|-1+s|Q|}
+=K^{|X|-1}(1+wK^s)^{|R_e|}\le K^{|X|}.
+\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[\lean{growSum\_tail\_le}]\label{cor:tail}
+Under the same hypotheses, if $0\le q\le w$ then
+$\sum_{\Gamma\text{ grows from }X,\ |\Gamma|\ge n}q^{|\Gamma|}\le(q/w)^nK^{|X|}$.
+\end{corollary}
+
+\begin{proof}
+$q^{|\Gamma|}=(q/w)^{|\Gamma|}w^{|\Gamma|}\le(q/w)^nw^{|\Gamma|}$ when $|\Gamma|\ge n$.
+\end{proof}
+
+\subsection{An area law from a cut condition}
+
+\begin{proposition}[\lean{area\_law\_bound}]\label{prop:abstract}
+Let $n\ge0$. Suppose that for every active set $S$ with $|\Gamma(S)|<n$ there is a twist that
+multiplies $\tr W$ by some $c\ne1$ and fixes $U_p$ for all $p\in\Gamma(S)$. Then
+\[
+\Bigl|\int\tr W\prod_p(1+g_p)\,dU\Bigr|\le N\Bigl(\sum_{\substack{\Gamma\text{ grows from }A\\|\Gamma|\ge n}}q^{|\Gamma|}\Bigr)
+\int\prod_p(1+g_p)\,dU.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:twist}, only active sets with $|\Gamma(S)|\ge n$ contribute, and each is
+bounded by $N\int\prod_S g$. Group these sets according to their polymer, which grows from $A$
+by Lemma~\ref{lem:grows}. Then
+$\sum_{S:\Gamma(S)=\Gamma}\prod_Sg\le\sum_{S\supseteq\Gamma}\prod_Sg$, and \eqref{eq:supset}
+completes the proof.
+\end{proof}
+
+\subsection{The cut for rectangles}
+
+Coordinates of a site are taken as integers in $[0,L)$. For a column $0\le i<a$ and integers
+$0\le y<b\le y'<L$, let
+\[
+T_{i,y,y'}=\{(x,0):\ x_0=i,\ y<x_1\le y'\},
+\]
+with all remaining coordinates free, and twist by $z=\omega^{-1}\mathbf 1$.
+
+\begin{lemma}[\lean{twCount\_rect}, \lean{obs\_rect\_twist}]
+The loop $W_{a,b}$ contains exactly one link of $T_{i,y,y'}$: the top link of column $i$,
+traversed with orientation $-1$. Hence the twist multiplies $\tr W_{a,b}$ by $\omega\ne1$.
+\end{lemma}
+
+\begin{proof}
+Bottom links have $x_1=0\le y$, the vertical sides are in direction $1$, and the top link
+$(ie_0+be_1,0)$ is in $T$ because $y<b\le y'$. Since $z$ is central, a twisted letter
+$U^{-1}$ becomes $U^{-1}z^{-1}$, and the factor $z^{-1}=\omega\mathbf 1$ moves to the front.
+\end{proof}
+
+\begin{lemma}[\lean{plaquette\_twist}, \lean{gW\_cut\_twist}]
+The twist changes $U_p$ only if $p=(x,0,1)$ with $x_0=i$ and $x_1\in\{y,y'\}$.
+\end{lemma}
+
+\begin{proof}
+Only direction-$0$ links are twisted, so a plaquette $(x,\mu,\nu)$ is unchanged if $\mu\ne0$.
+If $\mu=0$, both of its direction-$0$ links are twisted, or neither is, unless $\nu=1$ and
+exactly one of $x_1$, $x_1+1$ lies in $(y,y']$. In the first case the two factors of the
+central $z$ cancel. Exactly one of $x_1$ and $x_1+1$ lies in $(y,y']$ only when $x_1=y$ or
+$x_1=y'$, using $y'<L$ to rule out wrap-around.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:area}]
+Say that $\Gamma$ occupies $(i,r)$ if it contains a plaquette $(x,0,1)$ with $x_0=i$ and
+$x_1=r$. If, for some column $i<a$, some inside row $y<b$ and some outside row $b\le y'<L$ are
+both unoccupied, the two lemmas and Lemma~\ref{lem:twist} kill the term. So in a surviving term
+each column $i<a$ is occupied in all $b$ inside rows or in all $L-b$ outside rows. Distinct
+pairs $(i,r)$ come from distinct plaquettes, so $|\Gamma(S)|\ge a\min(b,L-b)$
+(\lean{card\_ge\_of\_occ}). This is the cut condition of Proposition~\ref{prop:abstract} with
+$n=a\min(b,L-b)$ (\lean{rect\_cut}).
+
+Apply Corollary~\ref{cor:tail} with $s=4$, $\Delta=2(D-1)$ and $K=2$. The hypothesis
+$(1+16w)^{2(D-1)}\le2$ is $(1+wK^s)^\Delta\le K$. This gives the factor $(q/w)^n2^{|A|}$, and
+$|A|\le 2(a+b)$. Dividing by $\int\prod_p(1+g_p)\,dU>0$ gives the result.
+\end{proof}
+
+\section{The formalisation}\label{sec:formal}
+
+\paragraph{System.}
+The proofs are written in Lean~4 (toolchain \texttt{v4.37.0-rc2}) against Mathlib at commit
+\texttt{0c200c9b}. The development has about 4{,}600 lines in 28 files and builds from scratch
+with \texttt{lake build}. Table~\ref{tab:files} lists the files used in this paper.
+
+\begin{table}[h]
+\centering
+\caption{Lean files and their content.}\label{tab:files}
+\small
+\begin{tabular}{>{\ttfamily}l p{9.2cm}}
+\toprule
+\normalfont File & Content\\
+\midrule
+SUN, Measure, Haar & $\SU(N)$, normalised Haar measure, Wilson action, Yang--Mills measure\\
+Commutant, Mean & matrices commuting with $\SU(N)$; mean matrix of a conjugation-invariant law\\
+Word, Joint, Loop, Curry & word integration; joint law of plaquette variables; telescoping\\
+NonAbelian2D, AreaLawSU, SubLoop & Theorems~\ref{thm:2d} and \ref{thm:2darea}\\
+StrongCoupling, StrongCouplingTorus & expansion; Theorem~\ref{thm:perim}\\
+Twist, Cluster & centre twists; independence; clusters and factorisation\\
+Animals & Proposition~\ref{prop:count} and Corollary~\ref{cor:tail}\\
+AreaLawAbstract & Proposition~\ref{prop:abstract}\\
+AreaLaw4D & cut geometry; Theorem~\ref{thm:area}; Corollary~\ref{cor:4d}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Axioms.}
+For every theorem named in this paper, \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms of
+Lean and Mathlib. No \texttt{sorry} or \texttt{admit} occurs in the development.
+
+\paragraph{Fidelity of the statements.}
+A formal proof is only as good as its statement, so we record where the formal version could
+differ from a reader's expectation.
+\begin{itemize}
+\item The Yang--Mills measure is defined from scratch as the normalised Boltzmann density with
+respect to product Haar measure. Haar measure is Mathlib's, normalised to total mass one.
+\item The observable in Theorem~\ref{thm:area} is the word \lean{rectWord}, with orientation
+\lean{rectOrient}. That this word is the holonomy around the rectangle is clear from its
+definition, but it is not itself a theorem. The proof does not use that the links are distinct.
+\item The two-dimensional results use free boundary conditions. On a torus the plaquette
+variables are not independent and Theorem~\ref{thm:2d} changes.
+\item The trace is not normalised, so the trivial bound is $N$.
+\item Theorems~\ref{thm:perim} and \ref{thm:area} hold for every real $\beta$ as stated, but
+they say nothing useful unless $q$ is small.
+\end{itemize}
+
+\paragraph{A note on errors caught.}
+In an early version of the cut lemma we omitted the condition $y'<L$. Lean refused the
+proof. Without that condition the twisted window wraps around the torus, and the lemma is
+false. We mention this as a small example of what mechanical checking adds to a proof of this
+kind, where off-by-one errors in the geometry are easy to make and hard to see.
+
+\section{Limitations and outlook}
+
+The four-dimensional coupling range, $|\beta|\lesssim 2.6\times10^{-3}$, is small. We made
+no attempt to match the constants in the literature. The loss comes from crude choices: $K=2$,
+the count of four links per plaquette in Proposition~\ref{prop:count}, and the expansion
+parameter $e^{2|\beta|}-1$ in place of a character expansion. Only rectangles in one coordinate plane with a corner at the origin are
+covered. Translation covariance is routine but has not been formalised. The natural next steps
+are a sharper counting argument, general loops with a minimal spanning surface, and the
+infinite-volume limit at strong coupling. Weak coupling and the continuum limit remain out of
+reach of these methods. They are the content of the open Millennium problem.
+
+\paragraph{Code availability.}
+The Lean sources, notes and build instructions are in the public repository
+\url{https://github.com/edgarmutungisa/millenium-research}, directory
+\texttt{yang\_mills/lean}.
+
+\paragraph{Declaration on the use of AI tools.}
+The Lean proofs were developed with the help of an AI coding assistant (Claude, Anthropic),
+which also assisted with drafting. The author takes responsibility for the content. Every
+theorem stated as proved has been checked by the Lean kernel, as described in
+Section~\ref{sec:formal}.
+
+\begin{thebibliography}{99}
+
+\bibitem{DouglasEtAl2026}
+M.~R.~Douglas, S.~Hoback, A.~Mei, R.~Nissim,
+Formalization of QFT, arXiv:2603.15770 (2026).
+
+\bibitem{DrouffeZuber1983}
+J.-M.~Drouffe, J.-B.~Zuber,
+Strong coupling and mean field methods in lattice gauge theories,
+Phys.\ Rep.\ 102 (1983) 1--119, doi:10.1016/0370-1573(83)90034-0.
+
+\bibitem{GrossWitten1980}
+D.~J.~Gross, E.~Witten,
+Possible third-order phase transition in the large-$N$ lattice gauge theory,
+Phys.\ Rev.\ D 21 (1980) 446--453, doi:10.1103/PhysRevD.21.446.
+
+\bibitem{KoteckyPreiss1986}
+R.~Koteck\'y, D.~Preiss,
+Cluster expansion for abstract polymer models,
+Commun.\ Math.\ Phys.\ 103 (1986) 491--498, doi:10.1007/BF01211762.
+
+\bibitem{lgtRepo}
+\texttt{lgt}: Lattice gauge theory in Lean~4, software repository,
+\url{https://github.com/mrdouglasny/lgt} (accessed 10 December 2026).
+
+\bibitem{Lean4}
+L.~de~Moura, S.~Ullrich,
+The Lean~4 theorem prover and programming language,
+in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science 12699, Springer (2021)
+625--635, doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib2020}
+The mathlib Community,
+The Lean mathematical library,
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and
+Proofs (CPP 2020) 367--381, doi:10.1145/3372885.3373824.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder, E.~Seiler,
+Gauge field theories on a lattice,
+Ann.\ Phys.\ 110 (1978) 440--471, doi:10.1016/0003-4916(78)90039-8.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar,
+Area law for three-dimensional U(1) lattice gauge theory with the Wilson action at every
+coupling, arXiv:2611.38488 (2026).
+
+\bibitem{Wilson1974}
+K.~G.~Wilson,
+Confinement of quarks,
+Phys.\ Rev.\ D 10 (1974) 2445--2459, doi:10.1103/PhysRevD.10.2445.
+
+\end{thebibliography}
+
+\end{document}

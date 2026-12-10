@@ -222,7 +222,7 @@ No `sorry`, no `admit`, no new axioms.
 
 A first search (alphaXiv, web, Lean Reservoir) found two relevant pieces of work:
 
-- **`lgt` (M. R. Douglas and contributors), Lean 4, github.com/mrdouglasny/lgt.** It covers U(n)
+- **`lgt` (GitHub repository mrdouglasny/lgt; authorship not checked), Lean 4.** It covers U(n)
   Wilson lattice gauge theory on (ℤ/Nℤ)^d, d ≥ 2, with a **strong-coupling mass gap** proved by
   the Dobrushin uniqueness method. That is exponential decay of plaquette–plaquette correlations
   for β < 1/(32n(d−1)), and the README reports a clean axiom audit. We cloned it and searched
