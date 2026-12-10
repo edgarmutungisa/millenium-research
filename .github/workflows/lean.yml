@@ -1,0 +1,27 @@
+# Author: Mutungisa Edgar
+# Rebuilds the Lean development and re-runs the axiom audit on every push and pull request.
+name: Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        working-directory: yang_mills/lean
+        run: lake exe cache get
+      - name: Build
+        working-directory: yang_mills/lean
+        run: lake build
+      - name: Check for sorry, admit, axioms; audit axioms
+        run: ./tools/check_proofs.sh

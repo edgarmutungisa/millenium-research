@@ -85,10 +85,49 @@ $U(1)$ in three dimensions at every coupling. We have not examined that work. To
 which rests on a search that was not exhaustive, the results below are the first machine-checked
 Wilson loop theorems for a non-abelian group in four dimensions.
 
-\paragraph{What is not claimed.}
-All theorems concern a fixed finite lattice. None concerns weak coupling, the continuum limit,
-or the Clay Millennium problem on the existence of Yang--Mills theory with a mass gap. The
-four-dimensional coupling range is small, because constants were chosen to keep proofs short.
+\paragraph{What is new.}
+Every mathematical statement proved here was known before. The contribution is of three kinds.
+First, complete formal proofs, which we did not find anywhere else for these statements.
+Second, two arguments arranged so that formalisation becomes feasible: a proof of the
+two-dimensional formula that avoids character theory, and a count of polymers that avoids
+spanning trees (Proposition~\ref{prop:count}). Third, a reusable Lean library: Haar measure on
+$\SU(N)$, the Yang--Mills measure, centre twists, clusters, polymer counting, and a reduction of
+area laws to a cut condition. Table~\ref{tab:novelty} separates these for each result.
+
+\begin{table}[t]
+\centering
+\caption{Status of each result. ``Known'' refers to the mathematical statement; ``formal'' to a
+machine-checked proof. No earlier formal proof was found in our search, which covered Mathlib,
+the Lean package registry and arXiv but was not exhaustive.}\label{tab:novelty}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.9cm}}
+\toprule
+Result & Mathematical status & Earlier formal proof & Added in this paper\\
+\midrule
+Matrices commuting with $\SU(N)$ are scalars & Known (Schur's lemma) & Not in Mathlib & Formal proof by explicit matrices\\
+2D exact formula $\E\tr W=Nw^{ab}$ (Thm.~\ref{thm:2d}) & Known \cite{GrossWitten1980,DrouffeZuber1983} & None found & Formal proof; route without characters\\
+2D area law, $|w|<1$ (Thm.~\ref{thm:2darea}) & Known & None found & Formal proof, every $\beta$, every $N\ge2$\\
+Perimeter bound, any $D$ (Thm.~\ref{thm:perim}) & Known type of bound \cite{OsterwalderSeiler1978,DrouffeZuber1983} & None found & Formal proof with explicit constants\\
+Polymer counting (Prop.~\ref{prop:count}) & Known type \cite{KoteckyPreiss1986} & None found & Tree-free formulation for link-grown polymers; formal proof\\
+Area law from a cut condition (Prop.~\ref{prop:abstract}) & Known method \cite{OsterwalderSeiler1978} & None found & Abstract statement on any lattice; formal proof\\
+4D area law for rectangles (Thm.~\ref{thm:area}) & Known \cite{OsterwalderSeiler1978} & None found for non-abelian groups in 4D & Formal proof, explicit constants, uniform in $L$\\
+Strong-coupling mass gap & Known \cite{OsterwalderSeiler1978} & Yes, for $U(n)$ \cite{lgtRepo} & Not treated here\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What these results do and do not imply.}
+\emph{Confinement.} An area law is Wilson's criterion for confinement \cite{Wilson1974}. Our
+four-dimensional area law holds only at very strong coupling on a finite lattice. That regime is
+far from the continuum, and it has been understood rigorously since 1978.
+\emph{Continuum.} No statement here survives a continuum limit, which requires weak coupling.
+\emph{Mass gap.} We prove no mass gap, and an area law at strong coupling does not imply one
+for the continuum theory.
+\emph{Millennium problem.} The Clay problem asks for a continuum quantum Yang--Mills theory on
+$\R^4$ with a positive mass gap. This paper makes no progress on that question, and nothing in
+it should be read as a partial solution.
+The four-dimensional coupling range is also small, because we chose constants that keep the
+proofs short.
 
 \paragraph{Organisation.}
 Section~\ref{sec:setting} fixes notation. Section~\ref{sec:2d} treats two dimensions,
@@ -220,7 +259,9 @@ Let $K\ge1$ and $w>0$ satisfy $(1+wK^3)^{2(D-1)}\le K$ and $q\le w$. Then
 
 \begin{corollary}[Four dimensions; \lean{wilson\_rect\_area\_law\_4D}]\label{cor:4d}
 For $D=4$ and $49q\le1$,
-$|\E\tr W_{a,b}|\le N\,(9/4)^{a+b}(49q)^{a\min(b,L-b)}$.
+\[
+|\E\tr W_{a,b}|\le N\,(9/4)^{a+b}(49q)^{a\min(b,L-b)}.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -355,7 +396,9 @@ $|Q|\le|R_e|$ and $\Gamma'\subseteq R\setminus R_e$. Therefore
 
 \begin{corollary}[\lean{growSum\_tail\_le}]\label{cor:tail}
 Under the same hypotheses, if $0\le q\le w$ then
-$\sum_{\Gamma\text{ grows from }X,\ |\Gamma|\ge n}q^{|\Gamma|}\le(q/w)^nK^{|X|}$.
+\[
+\sum_{\Gamma\text{ grows from }X,\ |\Gamma|\ge n}q^{|\Gamma|}\le(q/w)^nK^{|X|}.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -439,7 +482,7 @@ with \texttt{lake build}. Table~\ref{tab:files} lists the files used in this pap
 \centering
 \caption{Lean files and their content.}\label{tab:files}
 \small
-\begin{tabular}{>{\ttfamily}l p{9.2cm}}
+\begin{tabular}{>{\ttfamily}p{5.4cm} p{8.6cm}}
 \toprule
 \normalfont File & Content\\
 \midrule
@@ -455,6 +498,34 @@ AreaLaw4D & cut geometry; Theorem~\ref{thm:area}; Corollary~\ref{cor:4d}\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Metrics.}
+Table~\ref{tab:metrics} summarises the size of the development.
+
+\begin{table}[h]
+\centering
+\caption{Size and checking of the formal development (Lean \texttt{v4.37.0-rc2}, Mathlib
+\texttt{0c200c9b}).}\label{tab:metrics}
+\small
+\begin{tabular}{lr}
+\toprule
+Lean files & 28\\
+Lines of Lean & 4{,}601\\
+Theorems and lemmas & 198\\
+Definitions & 80\\
+Theorems in the axiom audit & 79\\
+\texttt{sorry}, \texttt{admit}, new axioms & 0\\
+Build time of the project, Mathlib cached (4 cores) & about 70\,s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility.}
+The repository contains a script, \texttt{tools/check\_proofs.sh}, that rejects any
+\texttt{sorry}, \texttt{admit} or \texttt{axiom} declaration and re-runs the axiom audit, failing
+if any audited theorem uses an axiom other than the three listed below. A continuous-integration
+workflow runs the full build and this script on every change. A generated dependency map of
+the Lean files is provided in \texttt{DEPENDENCIES.md}.
 
 \paragraph{Axioms.}
 For every theorem named in this paper, \texttt{\#print axioms} reports only
