@@ -16,8 +16,10 @@ Dated entries, newest first: what we did and what we learned.
 - Confirmed the GitHub Actions workflow runs and passes on GitHub (runs 48534616155 and
   48534626965 succeeded).
 - Added LICENSE (Apache 2.0, the Mathlib licence) and CITATION.cff, and tested an arXiv source
-  package that compiles on its own (13 pages). Tagged and released version 1.0.0 on GitHub with
-  the PDF, the arXiv source and the Lean archive.
+  package that compiles on its own (13 pages). A GitHub release v1.0.0 was prepared but NOT
+  created: pushing the tag was refused by the session's git proxy (HTTP 403) and creating the
+  release through the API was refused by the session's permission rules. Release notes are in
+  `yang_mills/paper/RELEASE_NOTES_v1.0.0.md`.
 
 **What we learned**
 - Our honest novelty claim is narrow: the first machine-checked area laws for pure SU(N), and
