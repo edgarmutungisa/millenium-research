@@ -10,6 +10,7 @@ import YangMills.Haar
 import YangMills.Gauge
 import YangMills.TwoD
 import YangMills.U1
+import YangMills.Commutant
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -40,3 +41,4 @@ import YangMills.U1
 #print axioms YangMills.norm_integral_char_lt_one
 #print axioms YangMills.area_law_abelian
 #print axioms YangMills.u1_area_law
+#print axioms YangMills.commute_SU_eq_smul_one

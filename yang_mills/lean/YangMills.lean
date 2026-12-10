@@ -8,4 +8,5 @@ import YangMills.Gauge
 import YangMills.ProductDensity
 import YangMills.TwoD
 import YangMills.U1
+import YangMills.Commutant
 import YangMills.Audit
