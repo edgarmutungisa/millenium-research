@@ -15,6 +15,7 @@ import YangMills.Mean
 import YangMills.Word
 import YangMills.Joint
 import YangMills.NonAbelian2D
+import YangMills.AreaLawSU
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -58,3 +59,7 @@ import YangMills.NonAbelian2D
 #print axioms YangMills.length_varsG_wordG
 #print axioms YangMills.wilsonNA_eq_evalG
 #print axioms YangMills.integral_trace_wilsonNA
+#print axioms YangMills.norm_integral_lt_one
+#print axioms YangMills.norm_trace_SU_le
+#print axioms YangMills.norm_plaqMean_SU_lt_one
+#print axioms YangMills.area_law_SU
