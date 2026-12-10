@@ -22,11 +22,18 @@ Dated entries, newest first: what we did and what we learned.
   the commutant give E[U] = w·1 directly.
 - The hard part was the bookkeeping (ordered products, each plaquette once), not the analysis.
 
-**Not done yet**
-- |w| < 1 for SU(N), so the SU(N) area law is still KNOWN but not verified by us.
-- Loops strictly inside a larger lattice; the torus.
+**Later the same day**
+- OURS AND VERIFIED: |w| < 1 for SU(N), N ≥ 2, every β (`norm_plaqMean_SU_lt_one`), so the SU(N)
+  area law |E[tr W]| = N·q^(area), q < 1 (`area_law_SU`).
+- OURS AND VERIFIED: the same exact formula and area law for every rectangle inside the lattice
+  (`integral_trace_wilsonSub`, `area_law_SU_sub`), by moving each row's base link and using
+  two-sided Haar invariance.
+- zenodo.org added to the environment's allowed hosts, with the user's approval.
 
-**Next step:** prove |w| < 1 for SU(N), then write the 2D results up in LaTeX.
+**Not done yet**
+- The torus; non-rectangular loops; other representations.
+
+**Next step:** write the verified 2D results up as a LaTeX paper draft.
 
 ## 2026-12-09 (overnight): Prompt 2.6, first known theorems formalised
 

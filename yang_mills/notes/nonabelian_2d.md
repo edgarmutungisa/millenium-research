@@ -33,14 +33,13 @@ the area T·L, where w is the average of tr(U)/N for a single plaquette under th
 
 ## 3. How it is weaker than, or different from, the textbook result
 
-- **Only the outer boundary.** The loop is the boundary of the whole lattice. The textbook result
-  covers any rectangular loop inside a larger lattice. That extension needs one more step
-  (plaquettes outside the loop integrate to 1) and is not done.
+- **Rectangular loops only.** Since 2026-12-10 (section 7) any rectangle inside the lattice is
+  covered, not only the outer boundary. Loops of other shapes (non-rectangular, self-crossing)
+  are not covered.
 - **Free boundary only.** On a torus the plaquettes are not independent and the formula changes.
 - **Fundamental representation only.** We compute E[tr W], not other characters of W.
-- **Area law not yet proved for SU(N).** The formula is exact, but we have not yet shown in Lean
-  that |w| < 1 for finite β. For U(1) and abelian characters we have (`area_law_abelian`). Until
-  |w| < 1 is proved, "area law" for SU(N) remains KNOWN but not OURS AND VERIFIED.
+- **Area law.** Proved on 2026-12-10 for N ≥ 2 (section 7). For N = 1 the group is trivial and
+  there is no decay, so the hypothesis N ≥ 2 is necessary.
 - **N ≠ 0** is assumed; for N = 0 both sides are trivial anyway.
 - **Two dimensions.** This says nothing about four dimensions, the continuum limit or a mass gap.
   Two-dimensional Yang-Mills has no propagating gluons; it is exactly solvable for that reason.
@@ -82,9 +81,69 @@ finite groups. The commutant argument is enough for the fundamental representati
 Full build: `Build completed successfully (18395 jobs)`. A search for `sorry`, `admit` and `axiom`
 in `YangMills/` finds nothing.
 
-## 6. Next steps
+## 6. The area law and interior loops (added 2026-12-10)
 
-- Prove |w| < 1 for SU(N) at every finite β (strict inequality |tr U| < N away from the centre,
-  plus the centre having Haar measure zero for N ≥ 2). This turns the formula into an area law.
-- Extend to a rectangular loop inside a larger rectangle.
-- Write the LaTeX version of sections 2–4 in journal style.
+**OURS AND VERIFIED** (`AreaLawSU.lean`, `SubLoop.lean`):
+
+```lean
+theorem norm_plaqMean_SU_lt_one (hN : 2 ≤ N) (β : ℝ) :
+    ‖(∫ U, trace (U : Matrix (Fin N) (Fin N) ℂ) ∂(plaqDist (haarSU N) β (reTr N))) / N‖ < 1
+
+theorem area_law_SU (hN : 2 ≤ N) (β : ℝ) (L T : ℕ) :
+    ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧
+      ‖∫ U, trace ((wilsonNA U : SU N) : Matrix _ _ ℂ) ∂(ym2 (haarSU N) β (reTr N) L T)‖
+        = N * q ^ (T * L)
+
+theorem integral_trace_wilsonSub (hN : N ≠ 0) (β : ℝ) {L T a b x0 t0 : ℕ}
+    (hx : x0 + a ≤ L) (ht : t0 + b ≤ T) :
+    ∫ U, trace ((wilsonNA (subField hx ht U) : SU N) : Matrix _ _ ℂ)
+        ∂(ym2 (haarSU N) β (reTr N) L T) = N * w ^ (b * a)
+
+theorem area_law_SU_sub (hN : 2 ≤ N) ... : ∃ q, 0 ≤ q ∧ q < 1 ∧ ‖E[tr W_sub]‖ = N * q ^ (b * a)
+```
+
+*Plain English.*
+- For SU(N) with N ≥ 2 and any real β, the one-plaquette average w = E[tr U]/N has |w| < 1.
+- So the size of the expected Wilson loop is N·q^(area) with q < 1. It decays exponentially in
+  the area. This is the area law (confinement in the sense of Wilson) for 2D lattice gauge theory.
+- The same exact formula and area law hold for any a × b rectangle placed anywhere inside the
+  L × T lattice, with lower left corner (x0, t0).
+
+*Possible weaknesses checked.*
+- The statement is about |E[tr W]|. It gives the exact value, not merely a bound.
+- `subField hx ht U` really is the restriction of the field to the sub-rectangle. The hypotheses
+  `x0 + a ≤ L` and `t0 + b ≤ T` say the sub-rectangle fits inside the lattice.
+- The decay rate q depends on β and N but not on L, T or the position of the loop.
+- q is not given explicitly. Gross and Witten express it through Bessel-function integrals; we
+  have not formalised that.
+
+*Proof ideas.*
+- |w| < 1: |tr U| ≤ N for unitary U. Suppose |E tr U| = N. Then c·tr U = N for one unit
+  number c and for every U, because the plaquette law gives positive mass to every open set.
+  U = 1 forces c = 1. The SU(N) matrix diag(i, −i, 1, …, 1) has trace N − 2 ≠ N, a contradiction.
+- Interior loops: move the base of each row from column 0 to column x0. The new base link
+  equals (left factor)·(old base link)·(right factor). The factors depend only on the horizontal
+  links and the plaquettes of the same row. Haar measure is invariant under multiplication on
+  both sides, so the joint law does not change (`moveBase_measurePreserving`). The earlier word
+  argument then applies to the plaquettes inside the sub-rectangle.
+
+*Axiom audit (`lake build`, 18,399 jobs, all succeeded):*
+```
+'YangMills.norm_integral_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.norm_trace_SU_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.norm_plaqMean_SU_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.area_law_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.measurePreserving_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ym2_map_skewAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.integral_trace_wilsonSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.area_law_SU_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## 7. Next steps
+
+- Write the 2D results up in LaTeX, in journal style.
+- Optional extensions: other representations (needs characters and Schur orthogonality on
+  compact groups); the torus, where plaquettes are not independent; an explicit Bessel-function
+  formula for w in SU(2).
+- None of these is a step towards the four-dimensional mass gap. They round off a self-contained
+  paper on the formally verified 2D theory.

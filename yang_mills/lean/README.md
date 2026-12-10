@@ -43,6 +43,8 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/Loop.lean` | Group algebra: the Wilson loop on a rectangle as a word in the plaquettes |
 | `YangMills/Curry.lean` | Flat and nested finite products of a probability measure agree |
 | `YangMills/NonAbelian2D.lean` | Exact SU(N) Wilson loop in 2D with free boundary: `E[tr W] = N·w^(T·L)` |
+| `YangMills/AreaLawSU.lean` | |w| < 1 for SU(N), N ≥ 2: the 2D SU(N) area law |
+| `YangMills/SubLoop.lean` | Exact Wilson loop and area law for any rectangle inside the lattice |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and

@@ -38,8 +38,10 @@ Things we do not yet understand, newest first. Move an item to the progress log 
 - PARTLY ANSWERED 2026-12-10: Schur orthogonality turned out not to be needed for the fundamental
   representation; the commutant argument suffices (`Mean.lean`). Still open for other
   representations.
-- How to prove |E_ν[tr U]| < N for SU(N) at finite β in Lean (needed for the SU(N) area law)?
-  Likely route: |tr U| < N off the centre, and the centre is Haar-null for N ≥ 2.
+- ANSWERED 2026-12-10: |E_ν[tr U]| < N for SU(N), N ≥ 2, every β, proved in `AreaLawSU.lean`.
+  The proof needed only full support of the plaquette law and one non-central diagonal matrix.
+- How does the exact 2D formula change on the torus, where the plaquettes are not independent?
+  (KNOWN in the physics literature through character expansions; not formalised.)
 - Elitzur at L = 1: does E[U_e] = 0 still hold on a one-site torus for β ≠ 0? Our proof needs L ≥ 2.
 
 - IDEA to check: the small negative plaquette correlation (≈ −3 × 10⁻⁵) on the 2D torus comes from

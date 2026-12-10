@@ -351,3 +351,10 @@ order. Our proof writes the Wilson loop as a word in which each plaquette variab
 **Telescoping product.** A product in which neighbouring factors cancel, such as
 (a⁻¹b)(b⁻¹c)(c⁻¹d) = a⁻¹d. Used to collapse the row-by-row identity into one formula.
 
+**Area law.** The expected Wilson loop decays like q^(area) with q < 1. In Wilson's picture this
+signals confinement: the energy of a quark and antiquark grows linearly with their separation.
+
+**Full support.** A measure has full support if every non-empty open set has positive measure.
+Haar measure on a compact group has full support, and so does any law with a positive density
+with respect to it.
+
