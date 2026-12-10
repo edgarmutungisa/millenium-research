@@ -35,8 +35,11 @@ Things we do not yet understand, newest first. Move an item to the progress log 
 - Has the Dobrushin uniqueness method been applied to lattice Yang-Mills in the literature?
   Shen–Zhu–Zhu (2022, p. 6) say it has not been "carried out in detail". If true, a careful
   version could be a genuine (small) contribution. Needs a literature check first.
-- Is there a clean Lean route to Schur orthogonality of characters on compact groups (needed for
-  the non-abelian 2D Wilson loop)? Mathlib has it for finite groups only.
+- PARTLY ANSWERED 2026-12-10: Schur orthogonality turned out not to be needed for the fundamental
+  representation; the commutant argument suffices (`Mean.lean`). Still open for other
+  representations.
+- How to prove |E_ν[tr U]| < N for SU(N) at finite β in Lean (needed for the SU(N) area law)?
+  Likely route: |tr U| < N off the centre, and the centre is Haar-null for N ≥ 2.
 - Elitzur at L = 1: does E[U_e] = 0 still hold on a one-site torus for β ≠ 0? Our proof needs L ≥ 2.
 
 - IDEA to check: the small negative plaquette correlation (≈ −3 × 10⁻⁵) on the 2D torus comes from

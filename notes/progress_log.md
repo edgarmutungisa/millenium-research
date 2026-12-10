@@ -4,6 +4,30 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10: Non-abelian Wilson loop in 2D (SU(N))
+
+**What we did**
+- OURS AND VERIFIED (Lean, `#print axioms` clean, no `sorry`): on the open L × T rectangle with
+  the Wilson action, E[tr W] = N · w^(T·L) for SU(N), where w = E[tr U]/N under the one-plaquette
+  law (`integral_trace_wilsonNA`). KNOWN result: Gross and Witten (1980); Drouffe and Zuber (1983).
+- Supporting lemmas, all verified: the commutant of SU(N) is the scalars; a conjugation-invariant
+  law has mean matrix w·1; independent variables used once in a word can be integrated out one at a
+  time; the joint law of horizontal links, first vertical links and plaquettes; the group identity
+  writing the Wilson loop as a word with every plaquette exactly once; flat and nested product
+  measures agree.
+- Statement review and limits: `yang_mills/notes/nonabelian_2d.md`.
+
+**What we learned**
+- Schur orthogonality is not needed for the fundamental representation: conjugation invariance and
+  the commutant give E[U] = w·1 directly.
+- The hard part was the bookkeeping (ordered products, each plaquette once), not the analysis.
+
+**Not done yet**
+- |w| < 1 for SU(N), so the SU(N) area law is still KNOWN but not verified by us.
+- Loops strictly inside a larger lattice; the torus.
+
+**Next step:** prove |w| < 1 for SU(N), then write the 2D results up in LaTeX.
+
 ## 2026-12-09 (overnight): Prompt 2.6, first known theorems formalised
 
 **What we did**

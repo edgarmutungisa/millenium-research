@@ -336,3 +336,18 @@ boundary of a region equals the product of the plaquette variables inside it.
 
 **Unimodular group.** A group whose left and right Haar measures agree. Every compact group is
 unimodular; this is why Haar measure on SU(N) is also right-invariant.
+
+**Commutant.** The set of matrices that commute with every element of a group. For SU(N) it is
+just the multiples of the identity, which is why the average of a conjugation-invariant random
+SU(N) matrix must be a number times the identity.
+
+**Wilson loop (non-abelian).** The ordered product of the link matrices around a closed path. In a
+non-commutative group the order matters; its trace is gauge invariant. Its expectation measures
+the force between static quarks.
+
+**Word (in a group).** A product of letters, some fixed elements and some variables, in a fixed
+order. Our proof writes the Wilson loop as a word in which each plaquette variable appears once.
+
+**Telescoping product.** A product in which neighbouring factors cancel, such as
+(a⁻¹b)(b⁻¹c)(c⁻¹d) = a⁻¹d. Used to collapse the row-by-row identity into one formula.
+
