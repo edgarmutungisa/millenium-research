@@ -369,3 +369,20 @@ and does not by itself indicate confinement.
 convergent sum over connected clusters. It is the standard tool for proving a mass gap at strong
 coupling.
 
+
+**Polymer.** In a strong-coupling expansion, the set of active plaquettes connected to an
+observable (here, those touching the loop's cluster of links). Terms vanish unless the polymer is
+large enough to "screen" the loop.
+
+**Lattice animal.** A connected set of cells (here plaquettes) on a lattice. The number of lattice
+animals of size n containing a fixed cell grows at most exponentially, like C^n. That fact is what
+makes cluster expansions converge.
+
+**Kotecký–Preiss criterion.** A simple condition on polymer weights, of the form
+"Σ over polymers touching a given one of weight × e^(size) is small", that guarantees a cluster
+expansion converges. Our `growSum_le` uses the same induction idea. Source: Kotecký and Preiss,
+Commun. Math. Phys. 103 (1986) 491–498.
+
+**Centre twist (cut).** Multiplying a chosen set of links by an element of the centre of SU(N)
+(a multiple of the identity). Haar measure is unchanged, so any expansion term that the twist
+multiplies by a factor other than 1 must be zero.

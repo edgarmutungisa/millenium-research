@@ -18,6 +18,7 @@ import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
 import YangMills.SubLoop
 import YangMills.StrongCoupling
+import YangMills.AreaLaw4D
 import YangMills.StrongCouplingTorus
 import YangMills.Twist
 import YangMills.Cluster
@@ -87,3 +88,16 @@ import YangMills.Cluster
 #print axioms YangMills.clusterLinks_closed
 #print axioms YangMills.integral_term_factor
 #print axioms YangMills.integral_term_eq_zero_of_twist
+#print axioms YangMills.grows_step
+#print axioms YangMills.growSum_le
+#print axioms YangMills.growSum_tail_le
+#print axioms YangMills.grows_polymer
+#print axioms YangMills.area_law_bound
+#print axioms YangMills.evalG_twist
+#print axioms YangMills.plaquette_twist
+#print axioms YangMills.twCount_rect
+#print axioms YangMills.gW_cut_twist
+#print axioms YangMills.card_ge_of_occ
+#print axioms YangMills.rect_cut
+#print axioms YangMills.wilson_rect_area_law
+#print axioms YangMills.wilson_rect_area_law_4D

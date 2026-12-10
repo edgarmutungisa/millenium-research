@@ -51,9 +51,12 @@ Things we do not yet understand, newest first. Move an item to the progress log 
 - Where exactly does 4D SU(2) leave the strong-coupling regime, and how does that compare with the
   coupling range |β| < 1/48 of Shen–Zhu–Zhu (2022) in d = 4 (their β uses 't Hooft scaling)?
 
-- Stage B (4D area law at strong coupling): what is the cleanest Lean statement of "the active
-  plaquettes plus the loop cover every link twice, so they contain a surface spanning the loop"?
-  A projection argument onto the plane of a planar rectangular loop looks most tractable.
+- Stage B is done for planar rectangles (2026-12-10). Open: general loops (minimal spanning
+  surface); a larger β-range (better constants in `growSum_le`); a systematic search for earlier
+  formalisations of lattice gauge area laws, before any claim to be first.
+- Stage C: the normalised two-point function is a ratio. Do we need the full logarithm-of-Z
+  cluster expansion, or does a direct "connected polymer joins both observables" argument suffice
+  for exponential decay?
 - Stage C (4D mass gap at strong coupling): Kotecký–Preiss criterion or Dobrushin uniqueness?
   Which is shorter to formalise? Shen–Zhu–Zhu (2022) say the Dobrushin route has not been carried
   out in detail for lattice Yang–Mills.

@@ -102,7 +102,7 @@ to the torus.
 | Stage | Target | Status | Main new tool needed |
 |---|---|---|---|
 | A | Strong-coupling perimeter bound, any d | DONE (this note) | expansion over active plaquettes |
-| B | Strong-coupling **area law** in 4D (KNOWN, Osterwalder–Seiler 1978) | next | every link of S ∪ W must be covered twice; surface counting (connected plaquette sets) |
+| B | Strong-coupling **area law** in 4D (KNOWN, Osterwalder–Seiler 1978) | DONE for planar rectangles (§9) | every link of S ∪ W must be covered twice; surface counting (connected plaquette sets) |
 | C | Strong-coupling **mass gap** in 4D: exponential clustering of gauge-invariant correlations (KNOWN, Osterwalder–Seiler 1978) | planned | polymer / cluster expansion with a Kotecký–Preiss-type convergence criterion |
 | D | Uniformity in the volume and the infinite-volume limit at strong coupling | planned | Gibbs-measure limits; uniqueness |
 | E | Weak coupling, continuum limit, Osterwalder–Schrader axioms in 4D | **OPEN problem** (the Clay problem itself) | unknown; no existing method reaches it |
@@ -127,22 +127,107 @@ Any idea offered for it must be labelled CONJECTURE / IDEA until proved.
 - `integral_term_eq_zero_of_twist`: a term vanishes if some centre twist multiplies the loop by
   c ≠ 1 and leaves every active plaquette in the loop's cluster unchanged.
 
-**Still to build, in order:**
-1. *(DONE 2026-12-10, `Cluster.lean`.) Cluster of the loop.* Define the smallest set of links that contains the loop and is closed
-   under "a plaquette of S touches it, so add its four links". Factorise the integrand into the
-   cluster part and the rest (uses `integral_mul_of_local`).
-2. *Cut geometry on (ℤ/L)⁴.* For a planar a × b rectangle, column i, an inside row y and an
-   outside row y′, twist the direction-0 links in column i with second coordinate in the cyclic
-   interval (y, y′], at all (z, w). The loop picks up ω^(−1); only the (0,1)-plaquettes in rows y
-   and y′ of column i change. So every surviving cluster has, in each column, either all b
-   inside rows or all L − b outside rows. That gives size at least a · min(b, L − b).
-3. *Lattice animals.* The number of connected plaquette sets of size n touching the loop is at
-   most |W| · C^n for an explicit C. This needs a spanning-tree encoding. It is the hardest piece
-   to formalise, and it is also needed for the mass gap (Stage C).
-4. *Assembly.* |E[tr W]| ≤ N · |W| · Σ_{n ≥ a·min(b, L−b)} (C q)^n, which is uniform in L when
-   C q < 1. This is the strong-coupling area law of Osterwalder and Seiler (1978).
+**All four items are now done** (§9). Item 3, the lattice-animal count, did not need spanning
+trees in the end. An induction that removes one link at a time does the job (`Animals.lean`).
 
 **Honest assessment.** Items 1, 2 and 4 are routine but long. Item 3 is a real formalisation
 project. All of this reproduces KNOWN results. Beating the literature would mean, for example, a
 better β-range or a new regime. That is a separate research question and is marked CONJECTURE /
 IDEA until something is proved.
+
+## 9. Stage B complete: area law for rectangular loops in 4D (2026-12-10)
+
+### The theorem (OURS AND VERIFIED, `AreaLaw4D.lean`)
+
+`wilson_rect_area_law_4D`. Take SU(N) with N ≥ 2 on the periodic lattice (ℤ/L)⁴. Let W be the
+a × b rectangle in the plane of directions 0 and 1, with one corner at the origin, a < L and
+1 ≤ b < L. Write q = 1 − e^(−2|β|). If 192 q ≤ 1, then
+
+  |E[tr W]| ≤ N · 4^(a+b) · (192 q)^(a · min(b, L − b)).
+
+The general version `wilson_rect_area_law` works in any dimension d + 2 ≥ 2. It replaces 192 by
+1/w for any w with (1 + 16w)^(2(d+1)) ≤ 2 and q ≤ w.
+
+### In plain English
+
+When the coupling β is small, the average of a rectangular Wilson loop decays like the exponential
+of minus its area. The constant in front (4^(a+b)) grows only with the perimeter, and nothing
+depends on the size L of the lattice except the cap min(b, L − b). On a torus the loop bounds two
+surfaces, one on each side, and the smaller one counts. Once L ≥ 2b the exponent is exactly the
+area a·b. This area-law decay is the lattice signature of confinement at strong coupling. It is
+KNOWN (Osterwalder and Seiler, Ann. Phys. 110 (1978) 440–471, doi:10.1016/0003-4916(78)90039-8).
+
+### How it is weaker than what is known, or than one might read into it
+
+1. **Tiny coupling range.** We need 192 q < 1 for decay, which means |β| below about 0.0026. The
+   constants were chosen for a short proof, not optimised. The literature reaches larger β.
+2. **Rectangles only.** These are planar rectangles in the (0,1) plane with a corner at the
+   origin. Translation invariance and other planes would extend this but are not formalised. General
+   loops (minimal spanning surface) are not covered.
+3. **We define the loop ourselves.** `rectWord` lists the links bottom, right, top (reversed),
+   left (reversed). Lean checks the theorem for this word. It does not check that the word is "a
+   closed loop" in any abstract sense. That is clear by reading the definition, but it is not a
+   theorem.
+4. **Finite volume.** Every statement is for a fixed finite L. The bound is uniform in L, but no
+   infinite-volume limit is constructed (Stage D).
+5. **Not a mass gap and not the continuum.** An area law at strong coupling says nothing about
+   the continuum limit, which needs weak coupling. The Clay problem is untouched.
+
+### How the proof works
+
+1. *Expansion.* e^(β Re tr U_p) = e^(−|β|)(1 + g_p) with 0 ≤ g_p ≤ e^(2|β|) − 1. Expanding
+   ∏(1 + g_p) gives a sum over sets S of "active" plaquettes.
+2. *Polymer.* The loop's cluster is the smallest link set that contains the loop and absorbs every
+   active plaquette touching it. The polymer of S is the set of active plaquettes touching that
+   cluster (`polymer`).
+3. *Cut* (`rect_cut`). Pick a column i, a free inside row y and a free outside row y′. Multiply the
+   direction-0 links in column i with row in (y, y′] by a centre element of SU(N), at every value
+   of the third and fourth coordinates. Haar measure does not change. The loop picks up
+   ω = e^(2πi/N) ≠ 1, and only (0,1)-plaquettes in rows y and y′ of column i change. So if the
+   polymer misses both rows, the term is zero. A surviving polymer therefore fills, in every column,
+   all inside rows or all outside rows. Hence it has at least a · min(b, L − b) plaquettes
+   (`card_ge_of_occ`).
+4. *Counting without trees* (`growSum_le`). Let s be the most links a plaquette has (4) and D the
+   most plaquettes a link lies in (2(d+1) = 6 in 4D). If (1 + w K^s)^D ≤ K, then the w-weighted
+   number of plaquette sets growing from a set X of links is at most K^|X|, whatever the volume.
+   The induction removes one link e of X. The plaquettes containing e are chosen freely (at most
+   D of them), their links join X, and the rest grows from the new set. This is the mechanism of
+   the Kotecký–Preiss criterion (Commun. Math. Phys. 103 (1986) 491–498, doi:10.1007/bf01211762),
+   rewritten for this setting.
+5. *Assembly* (`area_law_bound`). Only polymers with at least n = a·min(b, L−b) plaquettes survive.
+   Each contributes at most q^|Γ| times the partition function. Summing with step 4 at K = 2 gives
+   (q/w)^n · 2^|W|.
+
+### Axiom audit (full `lake build`, 18,413 jobs, all succeeded)
+
+```
+'YangMills.grows_step'              depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.growSum_le'              depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.growSum_tail_le'         depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.grows_polymer'           depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.area_law_bound'          depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.evalG_twist'             depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.plaquette_twist'         depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.twCount_rect'            depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.gW_cut_twist'            depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.card_ge_of_occ'          depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.rect_cut'                depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.wilson_rect_area_law'    depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.wilson_rect_area_law_4D' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+No `sorry`, no `admit`, no new axioms.
+
+### Is this the first machine-checked 4D area law?
+
+We do not know yet. We have not found a prior formalisation, but we have not run a systematic
+search. Until we do, we make no priority claim (open question).
+
+### Next: Stage C (mass gap at strong coupling)
+
+`growSum_le` is the counting half of a cluster expansion. The mass gap needs, in addition, the
+decay of correlations between two distant gauge-invariant observables. The same twist and
+factorisation tools give "terms vanish unless one polymer connects both observables". Counting
+such polymers with `growSum_tail_le` should give exponential decay in the distance. The ratio
+with the partition function is the delicate part, because the normalisation does not factor as
+simply as for a single loop.

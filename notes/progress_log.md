@@ -4,6 +4,34 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (evening): Area law in four dimensions (Stage B complete)
+
+**What we did**
+- `Animals.lean`: a volume-independent bound on the number of plaquette sets that grow from a
+  set of links. It uses an induction that removes one link at a time, with no spanning trees. This
+  is the counting tool that cluster expansions need, and Mathlib does not have it.
+- `AreaLawAbstract.lean`: on any lattice, if every small polymer can be cut by a centre twist, the
+  Wilson loop is bounded by (q/w)^n times a perimeter factor.
+- `AreaLaw4D.lean`: the cut for rectangles, the column counting, and the final theorem.
+- OURS AND VERIFIED: for SU(N), N ≥ 2, on (ℤ/L)⁴, an a × b rectangle (a < L, 1 ≤ b < L), and
+  q = 1 − e^(−2|β|) with 192q ≤ 1:
+  |E[tr W]| ≤ N · 4^(a+b) · (192 q)^(a·min(b, L−b)) (`wilson_rect_area_law_4D`). This reproduces
+  the KNOWN strong-coupling area law (Osterwalder and Seiler 1978) for rectangles, with worse
+  constants.
+- Checked a new reference on Crossref: Kotecký and Preiss, Commun. Math. Phys. 103 (1986)
+  491–498, doi:10.1007/bf01211762.
+- Audit: 13 new theorems, all with only the three standard axioms. Full build: 18,413 jobs.
+
+**What we learned**
+- A boundary-row error was caught by Lean. The cut lemma first lacked the condition y′ < L, and
+  then the window wraps around the torus and the claim is false. The proof assistant refused it.
+- The torus has two surfaces bounded by the loop, so the true exponent is a·min(b, L − b), not
+  a·b. That is correct physics, not a defect.
+
+**Next step:** Stage C, the strong-coupling mass gap (decay of correlations), reusing the twist,
+cluster and counting tools. Also: a literature search for earlier formalisations before any claim
+of priority.
+
 ## 2026-12-10 (later): First four-dimensional theorem (strong coupling)
 
 **What we did**

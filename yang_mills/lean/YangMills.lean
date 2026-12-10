@@ -22,4 +22,7 @@ import YangMills.StrongCoupling
 import YangMills.StrongCouplingTorus
 import YangMills.Twist
 import YangMills.Cluster
+import YangMills.Animals
+import YangMills.AreaLawAbstract
+import YangMills.AreaLaw4D
 import YangMills.Audit

@@ -49,6 +49,9 @@ A clean build ends with `Build completed successfully`. Every main theorem is fo
 | `YangMills/StrongCouplingTorus.lean` | Wilson-loop bound on the d-dimensional periodic lattice; the 4D case |
 | `YangMills/Twist.lean` | Centre twists preserve Haar measure; twist vanishing; independence of disjoint link sets |
 | `YangMills/Cluster.lean` | Cluster of a Wilson loop; factorisation of expansion terms; cluster twist vanishing |
+| `YangMills/Animals.lean` | Counting polymers that grow from a set of links, uniformly in the volume (Kotecký–Preiss-type induction) |
+| `YangMills/AreaLawAbstract.lean` | Area-law bound on any lattice from a cut condition |
+| `YangMills/AreaLaw4D.lean` | Rectangular Wilson loops on (ℤ/L)^(d+2): centre cut, column counting, **area law in 4D** |
 | `YangMills/Audit.lean` | `#print axioms` for every main theorem |
 
 Plain-English review of every definition and theorem: `../notes/formalisation_2_5.md` and
