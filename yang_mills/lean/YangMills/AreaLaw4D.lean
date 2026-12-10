@@ -4,10 +4,10 @@ Author: Mutungisa Edgar
 
 # Area law for rectangular Wilson loops on the periodic lattice, any dimension `≥ 2`
 
-Lattice `(ℤ/L)^(d+2)`, gauge group SU(N), `N ≥ 2`. Let `W` be the `a × b` rectangle in the plane
-of directions `0` and `1` (`1 ≤ a, b < L`), and `q = 1 - exp(-2|β|)`. We prove
-`‖E[tr W]‖ ≤ N · 2^{|W|} · (q / w)^{a · min(b, L - b)}` for any `w` with
-`(1 + 16 w)^{2(d+1)} ≤ 2` and `q ≤ w`.
+Lattice `(ℤ/L)^(d+2)`, gauge group SU(N), `N ≥ 2`. Let `W` be an `a × b` rectangle in the plane
+of directions `0` and `1`, with lower corner at any site `x0` (`a < L`, `1 ≤ b < L`), and
+`q = 1 - exp(-2|β|)`. We prove `‖E[tr W]‖ ≤ N · K^{2(a+b)} · (q / w)^{a · min(b, L - b)}` for any
+`K ≥ 1` and `w` with `(1 + w K^3)^{2(d+1)} ≤ K` and `q ≤ w`. In 4D, `K = 3/2`, `w = 1/49`.
 
 The proof (`Animals.lean`, `AreaLawAbstract.lean`) keeps only expansion terms whose polymer
 cannot be "cut" by a centre twist. The cut used here twists, in one column `i` of the rectangle,
@@ -116,35 +116,39 @@ theorem pt_one (u v : ℕ) : (pt (d := d) (L := L) u v) 1 = v := by
 
 /-- The links of the `a × b` rectangle with corners `(0,0)` and `(a,b)` in the `(0,1)` plane,
 in the order they are traversed: bottom, right, top (backwards), left (backwards). -/
-def rectLinks (a b : ℕ) : List (Site (d + 2) L × Fin (d + 2)) :=
-  (List.range a).map (fun i => (pt i 0, 0)) ++ (List.range b).map (fun j => (pt a j, 1)) ++
-    (List.range a).reverse.map (fun i => (pt i b, 0)) ++
-    (List.range b).reverse.map (fun j => (pt 0 j, 1))
+def rectLinks (x0 : Site (d + 2) L) (a b : ℕ) : List (Site (d + 2) L × Fin (d + 2)) :=
+  (List.range a).map (fun i => (x0 + pt i 0, 0)) ++
+    (List.range b).map (fun j => (x0 + pt a j, 1)) ++
+    (List.range a).reverse.map (fun i => (x0 + pt i b, 0)) ++
+    (List.range b).reverse.map (fun j => (x0 + pt 0 j, 1))
 
 /-- The rectangular Wilson loop as a word in the link variables. -/
-def rectWord (a b : ℕ) : List (SU N ⊕ (Site (d + 2) L × Fin (d + 2))) :=
-  (rectLinks a b).map Sum.inr
+def rectWord (x0 : Site (d + 2) L) (a b : ℕ) : List (SU N ⊕ (Site (d + 2) L × Fin (d + 2))) :=
+  (rectLinks x0 a b).map Sum.inr
 
 /-- Orientation: the top and left sides are traversed backwards. -/
-def rectOrient (b : ℕ) (e : Site (d + 2) L × Fin (d + 2)) : Bool :=
-  !(decide ((e.2 = 0 ∧ e.1 1 = (b : ZMod L)) ∨ (e.2 = 1 ∧ e.1 0 = 0)))
+def rectOrient (x0 : Site (d + 2) L) (b : ℕ) (e : Site (d + 2) L × Fin (d + 2)) : Bool :=
+  !(decide ((e.2 = 0 ∧ (e.1 - x0) 1 = (b : ZMod L)) ∨ (e.2 = 1 ∧ (e.1 - x0) 0 = 0)))
 
 theorem varsG_map_inr {E : Type*} (l : List E) : varsG (l.map (Sum.inr : E → SU N ⊕ E)) = l := by
   induction l with
   | nil => rfl
   | cons e l ih => simp [ih]
 
-theorem length_rectLinks (a b : ℕ) : (rectLinks (d := d) (L := L) a b).length = 2 * (a + b) := by
+theorem length_rectLinks (x0 : Site (d + 2) L) (a b : ℕ) : (rectLinks x0 a b).length = 2 * (a + b) := by
   simp [rectLinks]; ring
 
 /-- The cut: direction-0 links in column `i` whose row lies in the window `(y, y']`, at every
 value of the other coordinates. -/
-noncomputable def cutSet (i y y' : ℕ) : Finset (Site (d + 2) L × Fin (d + 2)) := by
+noncomputable def cutSet (x0 : Site (d + 2) L) (i y y' : ℕ) :
+    Finset (Site (d + 2) L × Fin (d + 2)) := by
   classical
-  exact Finset.univ.filter fun e => e.2 = 0 ∧ (e.1 0).val = i ∧ y < (e.1 1).val ∧ (e.1 1).val ≤ y'
+  exact Finset.univ.filter fun e => e.2 = 0 ∧ ((e.1 - x0) 0).val = i ∧
+    y < ((e.1 - x0) 1).val ∧ ((e.1 - x0) 1).val ≤ y'
 
-theorem mem_cutSet {i y y' : ℕ} {e : Site (d + 2) L × Fin (d + 2)} :
-    e ∈ cutSet i y y' ↔ e.2 = 0 ∧ (e.1 0).val = i ∧ y < (e.1 1).val ∧ (e.1 1).val ≤ y' := by
+theorem mem_cutSet {x0 : Site (d + 2) L} {i y y' : ℕ} {e : Site (d + 2) L × Fin (d + 2)} :
+    e ∈ cutSet x0 i y y' ↔ e.2 = 0 ∧ ((e.1 - x0) 0).val = i ∧ y < ((e.1 - x0) 1).val ∧
+      ((e.1 - x0) 1).val ≤ y' := by
   classical
   unfold cutSet; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
@@ -152,61 +156,62 @@ theorem sum_list_range (a : ℕ) (f : ℕ → ℤ) :
     ((List.range a).map f).sum = ∑ i ∈ Finset.range a, f i := rfl
 
 /-- The loop crosses the cut exactly once, backwards (the top link of column `i`). -/
-theorem twCount_rect {a b i y y' : ℕ} (haL : a < L) (hbL : b < L) (hi : i < a) (hy : y < b)
+theorem twCount_rect (x0 : Site (d + 2) L) {a b i y y' : ℕ} (haL : a < L) (hbL : b < L) (hi : i < a) (hy : y < b)
     (hy' : b ≤ y') :
-    twCount (N := N) (cutSet i y y') (rectOrient b) (rectWord (d := d) (L := L) a b) = -1 := by
+    twCount (N := N) (cutSet x0 i y y') (rectOrient x0 b) (rectWord x0 a b) = -1 := by
   classical
   unfold twCount rectWord
   rw [varsG_map_inr]
   simp only [rectLinks, List.map_append, List.map_map, List.sum_append, List.map_reverse,
     List.sum_reverse, sum_list_range]
-  have hbot : ∑ x ∈ Finset.range a, ((fun e => if e ∈ cutSet i y y' then
-      (if rectOrient b e = true then (1 : ℤ) else -1) else 0) ∘
-      fun i => ((pt i 0 : Site (d + 2) L), (0 : Fin (d + 2)))) x = 0 := by
+  have hbot : ∑ x ∈ Finset.range a, ((fun e => if e ∈ cutSet x0 i y y' then
+      (if rectOrient x0 b e = true then (1 : ℤ) else -1) else 0) ∘
+      fun i => (x0 + pt i 0, (0 : Fin (d + 2)))) x = 0 := by
     refine Finset.sum_eq_zero fun x _ => ?_
-    simp [mem_cutSet, pt_one]
-  have hright : ∑ x ∈ Finset.range b, ((fun e => if e ∈ cutSet i y y' then
-      (if rectOrient b e = true then (1 : ℤ) else -1) else 0) ∘
-      fun j => ((pt a j : Site (d + 2) L), (1 : Fin (d + 2)))) x = 0 := by
+    simp [mem_cutSet, pt_one, add_sub_cancel_left]
+  have hright : ∑ x ∈ Finset.range b, ((fun e => if e ∈ cutSet x0 i y y' then
+      (if rectOrient x0 b e = true then (1 : ℤ) else -1) else 0) ∘
+      fun j => (x0 + pt a j, (1 : Fin (d + 2)))) x = 0 := by
     refine Finset.sum_eq_zero fun x _ => ?_
-    simp [mem_cutSet, Ne.symm (Fin.zero_ne_one (n := d))]
-  have hleft : ∑ x ∈ Finset.range b, ((fun e => if e ∈ cutSet i y y' then
-      (if rectOrient b e = true then (1 : ℤ) else -1) else 0) ∘
-      fun j => ((pt 0 j : Site (d + 2) L), (1 : Fin (d + 2)))) x = 0 := by
+    simp [mem_cutSet, Ne.symm (Fin.zero_ne_one (n := d)), add_sub_cancel_left]
+  have hleft : ∑ x ∈ Finset.range b, ((fun e => if e ∈ cutSet x0 i y y' then
+      (if rectOrient x0 b e = true then (1 : ℤ) else -1) else 0) ∘
+      fun j => (x0 + pt 0 j, (1 : Fin (d + 2)))) x = 0 := by
     refine Finset.sum_eq_zero fun x _ => ?_
-    simp [mem_cutSet, Ne.symm (Fin.zero_ne_one (n := d))]
-  have htop : ∑ x ∈ Finset.range a, ((fun e => if e ∈ cutSet i y y' then
-      (if rectOrient b e = true then (1 : ℤ) else -1) else 0) ∘
-      fun i => ((pt i b : Site (d + 2) L), (0 : Fin (d + 2)))) x = -1 := by
-    have hpt : ∀ x ∈ Finset.range a, ((fun e => if e ∈ cutSet i y y' then
-        (if rectOrient b e = true then (1 : ℤ) else -1) else 0) ∘
-        fun i => ((pt i b : Site (d + 2) L), (0 : Fin (d + 2)))) x = if x = i then -1 else 0 := by
+    simp [mem_cutSet, Ne.symm (Fin.zero_ne_one (n := d)), add_sub_cancel_left]
+  have htop : ∑ x ∈ Finset.range a, ((fun e => if e ∈ cutSet x0 i y y' then
+      (if rectOrient x0 b e = true then (1 : ℤ) else -1) else 0) ∘
+      fun i => (x0 + pt i b, (0 : Fin (d + 2)))) x = -1 := by
+    have hpt : ∀ x ∈ Finset.range a, ((fun e => if e ∈ cutSet x0 i y y' then
+        (if rectOrient x0 b e = true then (1 : ℤ) else -1) else 0) ∘
+        fun i => (x0 + pt i b, (0 : Fin (d + 2)))) x = if x = i then -1 else 0 := by
       intro x hx
       have hxL : x < L := lt_trans (Finset.mem_range.mp hx) haL
-      simp only [Function.comp, mem_cutSet, pt_zero, pt_one, ZMod.val_cast_of_lt hxL,
+      simp only [Function.comp, mem_cutSet, add_sub_cancel_left, pt_zero, pt_one, ZMod.val_cast_of_lt hxL,
         ZMod.val_cast_of_lt hbL, rectOrient]
       by_cases hxi : x = i <;> simp [hxi, hy, hy']
     rw [Finset.sum_congr rfl hpt, Finset.sum_ite_eq' (Finset.range a) i, if_pos (Finset.mem_range.mpr hi)]
   rw [hbot, hright, htop, hleft]; norm_num
 
 /-- **The loop under the cut twist** picks up the factor `ω = exp(2πi/N)`. -/
-theorem obs_rect_twist (hN : N ≠ 0) {a b i y y' : ℕ} (haL : a < L) (hbL : b < L) (hi : i < a)
+theorem obs_rect_twist (hN : N ≠ 0) (x0 : Site (d + 2) L) {a b i y y' : ℕ} (haL : a < L) (hbL : b < L) (hi : i < a)
     (hy : y < b) (hy' : b ≤ y') (U : Site (d + 2) L × Fin (d + 2) → SU N) :
-    obs (rectWord a b) (rectOrient b) (twist (centreSU N hN)⁻¹ (cutSet i y y') U) =
-      rootOfUnity N * obs (rectWord a b) (rectOrient b) U := by
+    obs (rectWord x0 a b) (rectOrient x0 b) (twist (centreSU N hN)⁻¹ (cutSet x0 i y y') U) =
+      rootOfUnity N * obs (rectWord x0 a b) (rectOrient x0 b) U := by
   unfold obs
-  rw [evalG_twist _ (fun g => (centreSU_commute hN g).inv_left), twCount_rect haL hbL hi hy hy',
+  rw [evalG_twist _ (fun g => (centreSU_commute hN g).inv_left), twCount_rect x0 haL hbL hi hy hy',
     _root_.zpow_neg_one, inv_inv]
   rw [Submonoid.coe_mul, centreSU_coe, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul,
     smul_eq_mul]
 
 /-- **Only the two boundary rows of the cut change.** A plaquette not of the form `(x, 0, 1)`
 with `x` in column `i` and row `y` or `y'` is unchanged by the cut twist. -/
-theorem gW_cut_twist (hL : 1 < L) (z : SU N) (hz : ∀ g, Commute z g) (β : ℝ) {i y y' : ℕ}
+theorem gW_cut_twist (hL : 1 < L) (z : SU N) (hz : ∀ g, Commute z g) (β : ℝ) (x0 : Site (d + 2) L) {i y y' : ℕ}
     (hy'L : y' < L) (p : PlaqIdx (d + 2) L)
-    (hp : ¬ (p.2.1 = 0 ∧ p.2.2 = 1 ∧ (p.1 0).val = i ∧ ((p.1 1).val = y ∨ (p.1 1).val = y')))
+    (hp : ¬ (p.2.1 = 0 ∧ p.2.2 = 1 ∧ ((p.1 - x0) 0).val = i ∧
+      (((p.1 - x0) 1).val = y ∨ ((p.1 - x0) 1).val = y')))
     (U : Site (d + 2) L × Fin (d + 2) → SU N) :
-    gW β p (twist z (cutSet i y y') U) = gW β p U := by
+    gW β p (twist z (cutSet x0 i y y') U) = gW β p U := by
   haveI : Fact (1 < L) := ⟨hL⟩
   obtain ⟨x, μ, ν⟩ := p
   unfold gW
@@ -214,8 +219,8 @@ theorem gW_cut_twist (hL : 1 < L) (z : SU N) (hz : ∀ g, Commute z g) (β : ℝ
   split_ifs with hμν
   · have hν0 : ν ≠ 0 := by
       intro h; rw [h] at hμν; exact absurd hμν (Fin.not_lt_zero μ)
-    have hstep : ∀ k, (x.step ν) k = x k + (if k = ν then 1 else 0) := by
-      intro k; simp [Site.step, unitVec, Pi.single_apply]
+    have hstep : ∀ k, (x.step ν - x0) k = (x - x0) k + (if k = ν then 1 else 0) := by
+      intro k; simp only [Site.step, unitVec, Pi.sub_apply, Pi.add_apply, Pi.single_apply]; ring
     rw [plaquette_twist z hz _ U x μ ν (by simp [mem_cutSet, hν0]) (by simp [mem_cutSet, hν0])]
     rw [mem_cutSet, mem_cutSet]
     dsimp only
@@ -224,16 +229,16 @@ theorem gW_cut_twist (hL : 1 < L) (z : SU N) (hz : ∀ g, Commute z g) (β : ℝ
     · by_cases hν1 : ν = 1
       · subst hμ0; subst hν1
         rw [if_pos rfl]
-        have hk := ZMod.val_lt (x 1)
-        have hv : (x 1 + 1).val = ((x 1).val + 1) % L := by rw [ZMod.val_add, ZMod.val_one]
+        have hk := ZMod.val_lt ((x - x0) 1)
+        have hv : ((x - x0) 1 + 1).val = (((x - x0) 1).val + 1) % L := by rw [ZMod.val_add, ZMod.val_one]
         rw [hv]
-        by_cases hxi : (x 0).val = i
-        · have hne : (x 1).val ≠ y ∧ (x 1).val ≠ y' := by
+        by_cases hxi : ((x - x0) 0).val = i
+        · have hne : ((x - x0) 1).val ≠ y ∧ ((x - x0) 1).val ≠ y' := by
             constructor <;> intro h <;> exact hp ⟨rfl, rfl, hxi, by tauto⟩
-          rcases Nat.lt_or_ge ((x 1).val + 1) L with hlt | hge
+          rcases Nat.lt_or_ge (((x - x0) 1).val + 1) L with hlt | hge
           · rw [Nat.mod_eq_of_lt hlt]; constructor <;> intro h <;> refine ⟨h.1, h.2.1, ?_, ?_⟩ <;>
               omega
-          · have : (x 1).val + 1 = L := by omega
+          · have : ((x - x0) 1).val + 1 = L := by omega
             rw [this, Nat.mod_self]; constructor <;> intro h <;> refine ⟨h.1, h.2.1, ?_, ?_⟩ <;>
               omega
         · constructor <;> intro h <;> exact absurd h.2.1 hxi
@@ -242,26 +247,26 @@ theorem gW_cut_twist (hL : 1 < L) (z : SU N) (hz : ∀ g, Commute z g) (β : ℝ
   · rfl
 
 /-- `(i, r)` is occupied: some plaquette of `Γ` in the `(0,1)` plane sits in column `i`, row `r`. -/
-def Occ (Γ : Finset (PlaqIdx (d + 2) L)) (i r : ℕ) : Prop :=
-  ∃ p ∈ Γ, p.2.1 = 0 ∧ p.2.2 = 1 ∧ (p.1 0).val = i ∧ (p.1 1).val = r
+def Occ (x0 : Site (d + 2) L) (Γ : Finset (PlaqIdx (d + 2) L)) (i r : ℕ) : Prop :=
+  ∃ p ∈ Γ, p.2.1 = 0 ∧ p.2.2 = 1 ∧ ((p.1 - x0) 0).val = i ∧ ((p.1 - x0) 1).val = r
 
 /-- **Column counting.** If every column `i < a` is occupied in all inside rows or in all outside
 rows, then `Γ` has at least `a · min(b, L - b)` plaquettes. -/
-theorem card_ge_of_occ (Γ : Finset (PlaqIdx (d + 2) L)) {a b : ℕ}
-    (h : ∀ i < a, (∀ r < b, Occ Γ i r) ∨ (∀ r, b ≤ r → r < L → Occ Γ i r)) :
+theorem card_ge_of_occ (x0 : Site (d + 2) L) (Γ : Finset (PlaqIdx (d + 2) L)) {a b : ℕ}
+    (h : ∀ i < a, (∀ r < b, Occ x0 Γ i r) ∨ (∀ r, b ≤ r → r < L → Occ x0 Γ i r)) :
     a * min b (L - b) ≤ Γ.card := by
   classical
   set m := min b (L - b)
-  let φ : PlaqIdx (d + 2) L → ℕ × ℕ := fun p => ((p.1 0).val, (p.1 1).val)
+  let φ : PlaqIdx (d + 2) L → ℕ × ℕ := fun p => (((p.1 - x0) 0).val, ((p.1 - x0) 1).val)
   set S' := (Γ.filter fun p => p.2.1 = 0 ∧ p.2.2 = 1).image φ
   have hS' : S'.card ≤ Γ.card := Finset.card_image_le.trans (Finset.card_filter_le _ _)
-  let r : ℕ → ℕ → ℕ := fun i j => if (∀ r < b, Occ Γ i r) then j else b + j
+  let r : ℕ → ℕ → ℕ := fun i j => if (∀ r < b, Occ x0 Γ i r) then j else b + j
   have hmaps : ∀ ij ∈ Finset.range a ×ˢ Finset.range m, (ij.1, r ij.1 ij.2) ∈ S' := by
     intro ij hij
     obtain ⟨hi, hj⟩ := Finset.mem_product.mp hij
     rw [Finset.mem_range] at hi hj
-    have hocc : Occ Γ ij.1 (r ij.1 ij.2) := by
-      by_cases hin : ∀ r < b, Occ Γ ij.1 r
+    have hocc : Occ x0 Γ ij.1 (r ij.1 ij.2) := by
+      by_cases hin : ∀ r < b, Occ x0 Γ ij.1 r
       · rw [show r ij.1 ij.2 = ij.2 from if_pos hin]
         exact hin _ (lt_of_lt_of_le hj (min_le_left _ _))
       · have hout := (h ij.1 hi).resolve_left hin
@@ -282,32 +287,32 @@ theorem card_ge_of_occ (Γ : Finset (PlaqIdx (d + 2) L)) {a b : ℕ}
 
 /-- **The cut condition** for rectangular loops: every polymer with fewer than
 `a · min(b, L - b)` plaquettes is cut by some centre twist. -/
-theorem rect_cut (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b) (hbL : b < L)
+theorem rect_cut (hN : 2 ≤ N) (β : ℝ) (x0 : Site (d + 2) L) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b) (hbL : b < L)
     (Γ : Finset (PlaqIdx (d + 2) L)) (hΓ : Γ.card < a * min b (L - b)) :
     ∃ (z : SU N) (T : Finset (Site (d + 2) L × Fin (d + 2))) (c : ℂ), c ≠ 1 ∧
-      (∀ U, obs (rectWord a b) (rectOrient b) (twist z T U) =
-        c * obs (rectWord a b) (rectOrient b) U) ∧
+      (∀ U, obs (rectWord x0 a b) (rectOrient x0 b) (twist z T U) =
+        c * obs (rectWord x0 a b) (rectOrient x0 b) U) ∧
       ∀ p ∈ Γ, ∀ U, gW β p (twist z T U) = gW β p U := by
   have hN0 : N ≠ 0 := by omega
-  obtain ⟨i, hi, hin, hout⟩ : ∃ i < a, ¬ (∀ r < b, Occ Γ i r) ∧
-      ¬ (∀ r, b ≤ r → r < L → Occ Γ i r) := by
+  obtain ⟨i, hi, hin, hout⟩ : ∃ i < a, ¬ (∀ r < b, Occ x0 Γ i r) ∧
+      ¬ (∀ r, b ≤ r → r < L → Occ x0 Γ i r) := by
     by_contra hne
-    have : ∀ i < a, (∀ r < b, Occ Γ i r) ∨ (∀ r, b ≤ r → r < L → Occ Γ i r) := by
+    have : ∀ i < a, (∀ r < b, Occ x0 Γ i r) ∨ (∀ r, b ≤ r → r < L → Occ x0 Γ i r) := by
       intro i hi
       by_contra h'
       exact hne ⟨i, hi, not_or.mp h'⟩
-    exact absurd (card_ge_of_occ Γ this) (not_le.mpr hΓ)
-  obtain ⟨y, hyb, hyo⟩ : ∃ y, y < b ∧ ¬ Occ Γ i y := by
+    exact absurd (card_ge_of_occ x0 Γ this) (not_le.mpr hΓ)
+  obtain ⟨y, hyb, hyo⟩ : ∃ y, y < b ∧ ¬ Occ x0 Γ i y := by
     by_contra h'
     exact hin fun r hr => by by_contra h''; exact h' ⟨r, hr, h''⟩
-  obtain ⟨y', hby', hy'L, hy'o⟩ : ∃ y', b ≤ y' ∧ y' < L ∧ ¬ Occ Γ i y' := by
+  obtain ⟨y', hby', hy'L, hy'o⟩ : ∃ y', b ≤ y' ∧ y' < L ∧ ¬ Occ x0 Γ i y' := by
     by_contra h'
     exact hout fun r hr hrL => by by_contra h''; exact h' ⟨r, hr, hrL, h''⟩
   have hy'L' : y' < L := hy'L
-  refine ⟨(centreSU N hN0)⁻¹, cutSet i y y', rootOfUnity N,
+  refine ⟨(centreSU N hN0)⁻¹, cutSet x0 i y y', rootOfUnity N,
     (isPrimitiveRoot_rootOfUnity hN0).ne_one (by omega),
-    obs_rect_twist hN0 haL hbL hi hyb hby', fun p hp U => ?_⟩
-  refine gW_cut_twist (by omega) _ (fun g => (centreSU_commute hN0 g).inv_left) β hy'L p ?_ U
+    obs_rect_twist hN0 x0 haL hbL hi hyb hby', fun p hp U => ?_⟩
+  refine gW_cut_twist (by omega) _ (fun g => (centreSU_commute hN0 g).inv_left) β x0 hy'L p ?_ U
   rintro ⟨h1, h2, h3, h4 | h4⟩
   · exact hyo ⟨p, hp, h1, h2, h3, h4⟩
   · exact hy'o ⟨p, hp, h1, h2, h3, h4⟩
@@ -338,17 +343,17 @@ theorem gW_local' (β : ℝ) (p : PlaqIdx d L) (U V : Site d L × Fin d → SU N
 open Classical in
 /-- **Area law for rectangular Wilson loops at strong coupling, dimension `d + 2`.**
 For SU(N), `N ≥ 2`, the `a × b` rectangle `W` in the `(0,1)` plane of the periodic lattice
-`(ℤ/L)^(d+2)` (`a < L`, `1 ≤ b < L`), and any `w` with `(1 + 16 w)^{2(d+1)} ≤ 2` and
-`q = 1 - exp(-2|β|) ≤ w`:
-`‖E[tr W]‖ ≤ N · 2^{2(a+b)} · (q / w)^{a · min(b, L - b)}`. -/
-theorem wilson_rect_area_law (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b)
-    (hbL : b < L) {w : ℝ} (hw : (1 + 16 * w) ^ (2 * (d + 1)) ≤ 2)
+`(ℤ/L)^(d+2)` with any base point (`a < L`, `1 ≤ b < L`), and any `K ≥ 1`, `w` with
+`(1 + w K^3)^{2(d+1)} ≤ K` and `q = 1 - exp(-2|β|) ≤ w`:
+`‖E[tr W]‖ ≤ N · K^{2(a+b)} · (q / w)^{a · min(b, L - b)}`. -/
+theorem wilson_rect_area_law (hN : 2 ≤ N) (β : ℝ) (x0 : Site (d + 2) L) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b)
+    (hbL : b < L) {K w : ℝ} (hK : 1 ≤ K) (hw : (1 + w * K ^ 3) ^ (2 * (d + 1)) ≤ K)
     (hqw : 1 - Real.exp (-2 * |β|) ≤ w) :
-    ‖∫ V, obs (rectWord a b) (rectOrient b) (fun e => V e.1 e.2)
+    ‖∫ V, obs (rectWord x0 a b) (rectOrient x0 b) (fun e => V e.1 e.2)
         ∂(yangMillsMeasure (d + 2) L N β)‖ ≤
-      N * 2 ^ (2 * (a + b)) * ((1 - Real.exp (-2 * |β|)) / w) ^ (a * min b (L - b)) := by
-  set ℓ := rectWord (N := N) (d := d) (L := L) a b with hℓ
-  set o := rectOrient (d := d) (L := L) b with ho
+      N * K ^ (2 * (a + b)) * ((1 - Real.exp (-2 * |β|)) / w) ^ (a * min b (L - b)) := by
+  set ℓ := rectWord (N := N) x0 a b with hℓ
+  set o := rectOrient x0 b with ho
   set A := (varsG ℓ).toFinset with hA
   set n := a * min b (L - b) with hn
   set q := 1 - Real.exp (-2 * |β|) with hqdef
@@ -392,7 +397,7 @@ theorem wilson_rect_area_law (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L)
   have hG : 0 ≤ Real.exp (2 * |β|) - 1 := by
     linarith [Real.one_le_exp (show 0 ≤ 2 * |β| by positivity)]
   have hbound := area_law_bound ℓ o plaqSupp (gW β) (continuous_gW β) hG (gW_nonneg β)
-    (gW_le β) (gW_local' β) n (fun S hS => rect_cut hN β haL hb1 hbL _ hS)
+    (gW_le β) (gW_local' β) n (fun S hS => rect_cut hN β x0 haL hb1 hbL _ hS)
   have hq : (Real.exp (2 * |β|) - 1) / (1 + (Real.exp (2 * |β|) - 1)) = q := by
     rw [hqdef, add_sub_cancel, sub_div, div_self (Real.exp_pos _).ne', neg_mul, Real.exp_neg,
       one_div]
@@ -404,14 +409,12 @@ theorem wilson_rect_area_law (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L)
       (R.filter fun p => e ∈ plaqSupp p).card ≤ 2 * (d + 1) := fun e R =>
     (Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ R))).trans
       ((card_plaq_containing_le e).trans (by omega))
-  have hKw : (1 + w * (2 : ℝ) ^ 4) ^ (2 * (d + 1)) ≤ 2 := by
-    convert hw using 3; ring
-  have hsum := growSum_tail_le plaqSupp hq0 hqw (K := 2) (by norm_num) card_plaqSupp_le hD hKw
-    A Finset.univ n
+  have hsum := growSum_tail_le plaqSupp hq0 hqw (K := K) (s := 3) hK
+    (fun p => card_plaqSupp_le p) hD hw A Finset.univ n
   have hAc : A.card ≤ 2 * (a + b) := by
     refine (List.toFinset_card_le _).trans (le_of_eq ?_)
     rw [hℓ, rectWord, varsG_map_inr, length_rectLinks]
-  have h2A : (2 : ℝ) ^ A.card ≤ 2 ^ (2 * (a + b)) := pow_le_pow_right₀ (by norm_num) hAc
+  have h2A : K ^ A.card ≤ K ^ (2 * (a + b)) := pow_le_pow_right₀ hK hAc
   have hr0 : 0 ≤ (q / w) ^ n := pow_nonneg (div_nonneg hq0 (hq0.trans hqw)) _
   rw [hnum, hden, norm_div, norm_mul, Complex.norm_real, Complex.norm_real,
     Real.norm_of_nonneg hCpos.le, Real.norm_of_nonneg (mul_pos hCpos hJpos).le,
@@ -419,25 +422,25 @@ theorem wilson_rect_area_law (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L)
   calc ‖∫ U, obs ℓ o U * ((W U : ℝ) : ℂ) ∂μE‖
       ≤ N * (∑ Γ ∈ (Finset.univ : Finset (PlaqIdx (d + 2) L)).powerset with
             Grows plaqSupp A Γ ∧ n ≤ Γ.card, q ^ Γ.card) * ∫ U, W U ∂μE := hbound
-    _ ≤ N * ((q / w) ^ n * 2 ^ (2 * (a + b))) * ∫ U, W U ∂μE := by
+    _ ≤ N * ((q / w) ^ n * K ^ (2 * (a + b))) * ∫ U, W U ∂μE := by
         refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
           (hsum.trans (mul_le_mul_of_nonneg_left h2A hr0)) (Nat.cast_nonneg _)) hJpos.le
     _ = _ := by ring
 
 /-- **Area law in four dimensions.** For SU(N), `N ≥ 2`, on the periodic lattice `(ℤ/L)^4`, the
-`a × b` rectangular Wilson loop (`a < L`, `1 ≤ b < L`) satisfies
-`‖E[tr W]‖ ≤ N · 4^{a+b} · (192 q)^{a · min(b, L - b)}`, `q = 1 - exp(-2|β|)`,
-whenever `192 q ≤ 1`. The bound does not depend on `L` except through `min(b, L - b)`; for
+`a × b` rectangular Wilson loop with any base point (`a < L`, `1 ≤ b < L`) satisfies
+`‖E[tr W]‖ ≤ N · (9/4)^{a+b} · (49 q)^{a · min(b, L - b)}`, `q = 1 - exp(-2|β|)`,
+whenever `49 q ≤ 1`. The bound does not depend on `L` except through `min(b, L - b)`; for
 `L ≥ 2b` the exponent is the area `a b`. -/
-theorem wilson_rect_area_law_4D (hN : 2 ≤ N) (β : ℝ) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b)
-    (hbL : b < L) (hq : 192 * (1 - Real.exp (-2 * |β|)) ≤ 1) :
-    ‖∫ V, obs (rectWord (d := 2) a b) (rectOrient b) (fun e => V e.1 e.2)
+theorem wilson_rect_area_law_4D (hN : 2 ≤ N) (β : ℝ) (x0 : Site 4 L) {a b : ℕ} (haL : a < L) (hb1 : 1 ≤ b)
+    (hbL : b < L) (hq : 49 * (1 - Real.exp (-2 * |β|)) ≤ 1) :
+    ‖∫ V, obs (rectWord (d := 2) x0 a b) (rectOrient x0 b) (fun e => V e.1 e.2)
         ∂(yangMillsMeasure 4 L N β)‖ ≤
-      N * 4 ^ (a + b) * (192 * (1 - Real.exp (-2 * |β|))) ^ (a * min b (L - b)) := by
-  have h := wilson_rect_area_law (d := 2) hN β haL hb1 hbL (w := 1 / 192) (by norm_num)
-    (by linarith)
-  have e1 : (2 : ℝ) ^ (2 * (a + b)) = 4 ^ (a + b) := by rw [pow_mul]; norm_num
-  have e2 : (1 - Real.exp (-2 * |β|)) / (1 / 192) = 192 * (1 - Real.exp (-2 * |β|)) := by
+      N * (9 / 4) ^ (a + b) * (49 * (1 - Real.exp (-2 * |β|))) ^ (a * min b (L - b)) := by
+  have h := wilson_rect_area_law (d := 2) hN β x0 haL hb1 hbL (K := 3 / 2) (w := 1 / 49)
+    (by norm_num) (by norm_num) (by linarith)
+  have e1 : ((3 : ℝ) / 2) ^ (2 * (a + b)) = (9 / 4) ^ (a + b) := by rw [pow_mul]; norm_num
+  have e2 : (1 - Real.exp (-2 * |β|)) / (1 / 49) = 49 * (1 - Real.exp (-2 * |β|)) := by
     field_simp
   rw [e1, e2] at h
   exact h

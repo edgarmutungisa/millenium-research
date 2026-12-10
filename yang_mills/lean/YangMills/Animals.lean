@@ -9,7 +9,7 @@ links `E` through `supp : P → Finset E`. A set of plaquettes `Γ` *grows from*
 if every plaquette of `Γ` touches the cluster of `X` built from `Γ` (`clusterLinks`). Such sets
 are the "polymers" of a strong-coupling expansion.
 
-Main result (`growSum_le`): if every plaquette has at most `s` links, every link lies in at most
+Main result (`growSum_le`): if every plaquette has at most `s + 1` links, every link lies in at most
 `D` plaquettes, and `(1 + w K^s)^D ≤ K` with `K ≥ 1`, then
 `∑_{Γ grows from X} w^{|Γ|} ≤ K^{|X|}`.
 The bound does not depend on the number of plaquettes, so it is uniform in the lattice volume.
@@ -45,6 +45,24 @@ theorem card_linksOf_le (supp : P → Finset E) {s : ℕ} (hs : ∀ p, (supp p).
     _ ≤ ∑ _p ∈ Q, s := sum_le_sum fun p _ => hs p
     _ = s * Q.card := by rw [sum_const, smul_eq_mul, mul_comm]
 
+omit [Fintype E] [Fintype P] [DecidableEq P] in
+/-- Links of plaquettes that all contain `e`, other than `e` itself: at most `s` per plaquette
+when every plaquette has at most `s + 1` links. -/
+theorem card_linksOf_erase_le (supp : P → Finset E) {s : ℕ} (hs : ∀ p, (supp p).card ≤ s + 1)
+    {e : E} (Q : Finset P) (hQ : ∀ p ∈ Q, e ∈ supp p) :
+    ((linksOf supp Q).erase e).card ≤ s * Q.card := by
+  have hsub : (linksOf supp Q).erase e ⊆ Q.biUnion fun p => (supp p).erase e := by
+    intro x hx
+    obtain ⟨hxe, hx⟩ := Finset.mem_erase.mp hx
+    obtain ⟨p, hp, hxp⟩ := Finset.mem_biUnion.mp hx
+    exact Finset.mem_biUnion.mpr ⟨p, hp, Finset.mem_erase.mpr ⟨hxe, hxp⟩⟩
+  calc ((linksOf supp Q).erase e).card ≤ (Q.biUnion fun p => (supp p).erase e).card :=
+        Finset.card_le_card hsub
+    _ ≤ ∑ p ∈ Q, ((supp p).erase e).card := Finset.card_biUnion_le
+    _ ≤ ∑ _p ∈ Q, s := Finset.sum_le_sum fun p hp => by
+        rw [Finset.card_erase_of_mem (hQ p hp)]; have := hs p; omega
+    _ = s * Q.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+
 /-- `Γ` grows from `X`: every plaquette of `Γ` touches the cluster of `X` under `Γ`. -/
 def Grows (supp : P → Finset E) (X : Finset E) (Γ : Finset P) : Prop :=
   ∀ p ∈ Γ, (supp p ∩ clusterLinks supp Γ X).Nonempty
@@ -65,14 +83,14 @@ theorem grows_empty {supp : P → Finset E} {Γ : Finset P} (h : Grows supp ∅ 
 grow from the rest of `X` together with the links of the plaquettes of `Γ` that contain `e`. -/
 theorem grows_step {supp : P → Finset E} {X : Finset E} {Γ : Finset P} {e : E} (he : e ∈ X)
     (h : Grows supp X Γ) :
-    Grows supp (X.erase e ∪ linksOf supp (Γ.filter fun p => e ∈ supp p))
+    Grows supp (X.erase e ∪ (linksOf supp (Γ.filter fun p => e ∈ supp p)).erase e)
       (Γ.filter fun p => e ∉ supp p) := by
   set Q := Γ.filter fun p => e ∈ supp p
   set Γ' := Γ.filter fun p => e ∉ supp p
-  set X' := X.erase e ∪ linksOf supp Q
+  set X' := X.erase e ∪ (linksOf supp Q).erase e
   set C' := clusterLinks supp Γ' X'
   have hC' := clusterLinks_closed supp Γ' X'
-  have hQ : linksOf supp Q ⊆ C' := fun x hx => hC'.1 (Finset.mem_union_right _ hx)
+  have hQ : (linksOf supp Q).erase e ⊆ C' := fun x hx => hC'.1 (Finset.mem_union_right _ hx)
   have hB : ClusterClosed supp Γ X (insert e C') := by
     refine ⟨fun x hx => ?_, fun p hp hne => ?_⟩
     · by_cases hxe : x = e
@@ -82,8 +100,10 @@ theorem grows_step {supp : P → Finset E} {X : Finset E} {Γ : Finset P} {e : E
     · by_cases hpe : e ∈ supp p
       · have hpQ : p ∈ Q := Finset.mem_filter.mpr ⟨hp, hpe⟩
         intro x hx
-        exact Finset.mem_insert_of_mem
-          (hQ (Finset.mem_biUnion.mpr ⟨p, hpQ, hx⟩))
+        by_cases hxe : x = e
+        · rw [hxe]; exact Finset.mem_insert_self _ _
+        · exact Finset.mem_insert_of_mem
+            (hQ (Finset.mem_erase.mpr ⟨hxe, Finset.mem_biUnion.mpr ⟨p, hpQ, hx⟩⟩))
       · have hpΓ' : p ∈ Γ' := Finset.mem_filter.mpr ⟨hp, hpe⟩
         obtain ⟨f, hf⟩ := hne
         obtain ⟨hfp, hfB⟩ := Finset.mem_inter.mp hf
@@ -120,7 +140,8 @@ theorem growSum_le_rec (supp : P → Finset E) {w : ℝ} (hw : 0 ≤ w) {X : Fin
     (R : Finset P) {e : E} (he : e ∈ X) :
     growSum supp w X R ≤
       ∑ Q ∈ (R.filter fun p => e ∈ supp p).powerset,
-        w ^ Q.card * growSum supp w (X.erase e ∪ linksOf supp Q) (R.filter fun p => e ∉ supp p) := by
+        w ^ Q.card * growSum supp w (X.erase e ∪ (linksOf supp Q).erase e)
+          (R.filter fun p => e ∉ supp p) := by
   classical
   unfold growSum
   set S := R.powerset.filter (Grows supp X)
@@ -155,11 +176,11 @@ theorem growSum_le_rec (supp : P → Finset E) {w : ℝ} (hw : 0 ≤ w) {X : Fin
   rw [hΓQ] at this
   exact this
 
-/-- **Uniform cluster bound.** If each plaquette has at most `s` links, each link lies in at most
+/-- **Uniform cluster bound.** If each plaquette has at most `s + 1` links, each link lies in at most
 `D` plaquettes of `R`-type sets (`hD`), and `(1 + w K^s)^D ≤ K` with `K ≥ 1`, then the weighted
 number of plaquette sets growing from `X` is at most `K^{|X|}`. -/
 theorem growSum_le (supp : P → Finset E) {w K : ℝ} {s D : ℕ} (hw : 0 ≤ w) (hK : 1 ≤ K)
-    (hs : ∀ p, (supp p).card ≤ s)
+    (hs : ∀ p, (supp p).card ≤ s + 1)
     (hD : ∀ (e : E) (R : Finset P), (R.filter fun p => e ∈ supp p).card ≤ D)
     (hKw : (1 + w * K ^ s) ^ D ≤ K) (X : Finset E) (R : Finset P) :
     growSum supp w X R ≤ K ^ X.card := by
@@ -177,25 +198,29 @@ theorem growSum_le (supp : P → Finset E) {w K : ℝ} {s D : ℕ} (hw : 0 ≤ w
   have hRR : Re.card + Rn.card = R.card := Finset.card_filter_add_card_filter_not _
   have hK0 : 0 ≤ K := le_trans zero_le_one hK
   have hstep : ∀ Q ∈ Re.powerset,
-      w ^ Q.card * growSum supp w (X.erase e ∪ linksOf supp Q) Rn ≤
+      w ^ Q.card * growSum supp w (X.erase e ∪ (linksOf supp Q).erase e) Rn ≤
         K ^ (X.erase e).card * (w * K ^ s) ^ Q.card := by
     intro Q hQ
     have hQc : Q.card ≤ Re.card := Finset.card_le_card (Finset.mem_powerset.mp hQ)
-    have hX'c : (X.erase e ∪ linksOf supp Q).card ≤ (X.erase e).card + s * Q.card :=
-      (Finset.card_union_le _ _).trans (Nat.add_le_add_left (card_linksOf_le supp hs Q) _)
+    have hQe : ∀ p ∈ Q, e ∈ supp p := fun p hp =>
+      (Finset.mem_filter.mp (Finset.mem_powerset.mp hQ hp)).2
+    have hX'c : (X.erase e ∪ (linksOf supp Q).erase e).card ≤ (X.erase e).card + s * Q.card :=
+      (Finset.card_union_le _ _).trans
+        (Nat.add_le_add_left (card_linksOf_erase_le supp hs Q hQe) _)
     have hsQ : s * Q.card ≤ s * Re.card := Nat.mul_le_mul_left _ hQc
-    have hlt : (X.erase e ∪ linksOf supp Q).card + (s + 1) * Rn.card < n := by
+    have hlt : (X.erase e ∪ (linksOf supp Q).erase e).card + (s + 1) * Rn.card < n := by
       have : (X.erase e).card + s * Q.card + (s + 1) * Rn.card < X.card + (s + 1) * R.card := by
         rw [← hXe, ← hRR]; nlinarith
       omega
     have hrec := ih _ hlt _ _ le_rfl
-    calc w ^ Q.card * growSum supp w (X.erase e ∪ linksOf supp Q) Rn
+    calc w ^ Q.card * growSum supp w (X.erase e ∪ (linksOf supp Q).erase e) Rn
         ≤ w ^ Q.card * K ^ ((X.erase e).card + s * Q.card) :=
           mul_le_mul_of_nonneg_left (hrec.trans (pow_le_pow_right₀ hK hX'c)) (pow_nonneg hw _)
       _ = K ^ (X.erase e).card * (w * K ^ s) ^ Q.card := by
           rw [pow_add, mul_pow, ← pow_mul]; ring
   calc growSum supp w X R
-      ≤ ∑ Q ∈ Re.powerset, w ^ Q.card * growSum supp w (X.erase e ∪ linksOf supp Q) Rn :=
+      ≤ ∑ Q ∈ Re.powerset, w ^ Q.card *
+          growSum supp w (X.erase e ∪ (linksOf supp Q).erase e) Rn :=
         growSum_le_rec supp hw R he
     _ ≤ ∑ Q ∈ Re.powerset, K ^ (X.erase e).card * (w * K ^ s) ^ Q.card := Finset.sum_le_sum hstep
     _ = K ^ (X.erase e).card * (1 + w * K ^ s) ^ Re.card := by
@@ -212,7 +237,7 @@ open Classical in
 /-- **Large clusters are rare.** For `0 ≤ q ≤ w`, the `q`-weighted number of sets growing from
 `X` with at least `n` plaquettes is at most `(q/w)^n K^{|X|}`. -/
 theorem growSum_tail_le (supp : P → Finset E) {q w K : ℝ} {s D : ℕ} (hq : 0 ≤ q) (hqw : q ≤ w)
-    (hK : 1 ≤ K) (hs : ∀ p, (supp p).card ≤ s)
+    (hK : 1 ≤ K) (hs : ∀ p, (supp p).card ≤ s + 1)
     (hD : ∀ (e : E) (R : Finset P), (R.filter fun p => e ∈ supp p).card ≤ D)
     (hKw : (1 + w * K ^ s) ^ D ≤ K) (X : Finset E) (R : Finset P) (n : ℕ) :
     ∑ Γ ∈ R.powerset with Grows supp X Γ ∧ n ≤ Γ.card, q ^ Γ.card ≤ (q / w) ^ n * K ^ X.card := by

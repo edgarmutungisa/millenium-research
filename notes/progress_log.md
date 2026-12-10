@@ -4,6 +4,22 @@ Author: Mutungisa Edgar
 
 Dated entries, newest first: what we did and what we learned.
 
+## 2026-12-10 (late night): Stronger 4D area law; paper updated
+
+**What we did**
+- The 4D area law now holds for rectangles at any position, and the constant improved from 192 to
+  49: |E tr W| ≤ N (9/4)^(a+b) (49q)^(a·min(b, L−b)) when 49q ≤ 1. OURS AND VERIFIED; full build
+  18,413 jobs; audit clean.
+- Updated the paper draft (statements, counting proof, cut geometry, limitations) and rebuilt the
+  PDF.
+
+**What we learned**
+- In the counting induction, the plaquettes removed together with a link all contain that link.
+  That observation alone took a factor of four off the coupling constant.
+
+**Next step:** Edgar's feedback on the draft. Then rectangles in every coordinate plane, and a
+character expansion for a realistic β-range.
+
 ## 2026-12-10 (night): First full paper draft
 
 **What we did**

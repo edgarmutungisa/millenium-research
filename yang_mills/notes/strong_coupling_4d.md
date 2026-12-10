@@ -248,3 +248,25 @@ factorisation tools give "terms vanish unless one polymer connects both observab
 such polymers with `growSum_tail_le` should give exponential decay in the distance. The ratio
 with the partition function is the delicate part, because the normalisation does not factor as
 simply as for a single loop.
+
+## 10. Strengthened 4D area law (2026-12-10, late)
+
+**OURS AND VERIFIED** (`wilson_rect_area_law_4D`, audit clean):
+
+  |E[tr W]| ≤ N · (9/4)^(a+b) · (49 q)^(a · min(b, L − b)),  whenever 49 q ≤ 1,
+
+for every a × b rectangle in the (0,1) plane **with its corner at any site x0** of (ℤ/L)⁴.
+
+Changes from §9:
+1. *Any position.* The loop word, the cut set and the counting now use coordinates relative to
+   x0. No translation-invariance argument was needed. The same proof works directly.
+2. *Better constant (192 → 49).* In the counting induction, the plaquettes removed with link e
+   all contain e. So each brings at most 3 new links, not 4 (`card_linksOf_erase_le`). The
+   condition becomes (1 + w K³)^Δ ≤ K. With K = 3/2 and w = 1/49 it holds in 4D (Δ = 6). The
+   β-range grows from |β| < 0.0026 to |β| < 0.0103.
+3. The general theorem `wilson_rect_area_law` now takes any K ≥ 1 and w with
+   (1 + w K³)^{2(d+1)} ≤ K.
+
+Still not covered: rectangles in other coordinate planes (needs relabelling of directions), and
+non-rectangular loops. The β-range is still far from optimal. The main loss is the crude weight
+e^{2|β|} − 1 in place of a character expansion.

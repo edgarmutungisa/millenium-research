@@ -43,8 +43,9 @@ of a single plaquette, and $|w|<1$ for every real coupling.
 Second, on the periodic lattice $(\Z/L\Z)^D$ in any dimension $D\ge 2$, every Wilson loop that
 uses each link at most once satisfies a perimeter bound at strong coupling.
 Third, in the same setting, rectangular loops obey an area law at strong coupling: in four
-dimensions $|\E\tr W|\le N\,4^{a+b}(192q)^{a\min(b,L-b)}$ with $q=1-e^{-2|\beta|}$, whenever
-$192q\le 1$.
+dimensions $|\E\tr W|\le N\,(9/4)^{a+b}(49q)^{a\min(b,L-b)}$ for every $a\times b$ rectangle in a
+coordinate plane spanned by the first two directions, at any position, with $q=1-e^{-2|\beta|}$,
+whenever $49q\le 1$.
 All three results are known.
 The contribution is a formalisation without gaps or additional axioms, together with a
 proof of the area law written so that each step matches a short formal lemma.
@@ -205,30 +206,30 @@ For every real $\beta$ and every word $W$ in which each link occurs at most once
 \]
 \end{theorem}
 
-For $1\le a<L$ and $1\le b<L$, let $W_{a,b}$ be the rectangle in the plane of directions $0$
-and $1$ with corners $0$ and $ae_0+be_1$. Its word lists, in order, the bottom links
-$(ie_0,0)$ for $0\le i<a$, the right links $(ae_0+je_1,1)$ for $0\le j<b$, then the top and
-left links in reverse order, with orientation $-1$.
+For $1\le a<L$, $1\le b<L$ and a site $x^0\in\Lambda$, let $W_{a,b}$ be the rectangle in the
+plane of directions $0$ and $1$ with corners $x^0$ and $x^0+ae_0+be_1$. Its word lists, in order,
+the bottom links $(x^0+ie_0,0)$ for $0\le i<a$, the right links $(x^0+ae_0+je_1,1)$ for
+$0\le j<b$, then the top and left links in reverse order, with orientation $-1$.
 
 \begin{theorem}[Area law; \lean{wilson\_rect\_area\_law}]\label{thm:area}
-Let $w>0$ satisfy $(1+16w)^{2(D-1)}\le2$ and $q\le w$. Then
+Let $K\ge1$ and $w>0$ satisfy $(1+wK^3)^{2(D-1)}\le K$ and $q\le w$. Then
 \[
-|\E_{\mu_\beta}\tr W_{a,b}|\le N\,2^{2(a+b)}\Bigl(\frac qw\Bigr)^{a\min(b,\,L-b)}.
+|\E_{\mu_\beta}\tr W_{a,b}|\le N\,K^{2(a+b)}\Bigl(\frac qw\Bigr)^{a\min(b,\,L-b)}.
 \]
 \end{theorem}
 
 \begin{corollary}[Four dimensions; \lean{wilson\_rect\_area\_law\_4D}]\label{cor:4d}
-For $D=4$ and $192q\le1$,
-$|\E\tr W_{a,b}|\le N\,4^{a+b}(192q)^{a\min(b,L-b)}$.
+For $D=4$ and $49q\le1$,
+$|\E\tr W_{a,b}|\le N\,(9/4)^{a+b}(49q)^{a\min(b,L-b)}$.
 \end{corollary}
 
 \begin{proof}
-Take $w=1/192$. Then $(1+16/192)^6=(13/12)^6<1.62$.
+Take $K=3/2$ and $w=1/49$. Then $(1+27/392)^6<1.492\le 3/2$.
 \end{proof}
 
 On the torus a rectangle bounds two surfaces, of areas $ab$ and $a(L-b)$, and the bound
 reflects the smaller one. For $L\ge2b$ the exponent is the area $ab$. The perimeter factor
-$4^{a+b}$ does not depend on $L$, so the bound is uniform in the volume.
+$(9/4)^{a+b}$ does not depend on $L$, so the bound is uniform in the volume.
 
 \subsection{The expansion}
 
@@ -315,7 +316,7 @@ cluster of $X$ built from $\Gamma$, defined as above. Say that $\Gamma$ \emph{gr
 if every $p\in\Gamma$ satisfies $\partial p\cap C_\Gamma(X)\ne\emptyset$.
 
 \begin{proposition}[\lean{growSum\_le}]\label{prop:count}
-Suppose $|\partial p|\le s$ for all $p$, and every $e\in E$ lies in at most $\Delta$ sets
+Suppose $|\partial p|\le s+1$ for all $p$, and every $e\in E$ lies in at most $\Delta$ sets
 $\partial p$. Let $w\ge0$ and $K\ge1$ satisfy $(1+wK^s)^\Delta\le K$. Then, for every
 $X\subseteq E$,
 \[
@@ -333,15 +334,17 @@ $|X|+(s+1)|R|$. If $X=\emptyset$ then $\emptyset$ is closed, so only $\Gamma=\em
 from $X$ and the sum is $1$. Otherwise fix $e\in X$ and split
 $\Gamma=Q\sqcup\Gamma'$, where $Q$ consists of the plaquettes of $\Gamma$ that contain $e$.
 
-\emph{Claim.} $\Gamma'$ grows from $X'=(X\setminus\{e\})\cup\bigcup_{p\in Q}\partial p$.
+\emph{Claim.} $\Gamma'$ grows from
+$X'=(X\setminus\{e\})\cup\bigl(\bigcup_{p\in Q}\partial p\setminus\{e\}\bigr)$.
 Let $C'=C_{\Gamma'}(X')$ and $B=C'\cup\{e\}$. Then $B$ contains $X$. It is closed for
-$\Gamma$: a plaquette of $Q$ has its boundary inside $X'\subseteq C'$, and a plaquette of
+$\Gamma$: a plaquette of $Q$ has its boundary inside $X'\cup\{e\}\subseteq B$, and a plaquette of
 $\Gamma'$ meeting $B$ meets $C'$, because it does not contain $e$, so it lies inside $C'$.
 Hence $C_\Gamma(X)\subseteq B$. For $p\in\Gamma'$, a link of $\partial p\cap C_\Gamma(X)$ is not
 $e$, so it lies in $C'$, which proves the claim.
 
 The map $\Gamma\mapsto(Q,\Gamma')$ is injective. Let $R_e$ be the plaquettes of $R$ containing
-$e$, so $|R_e|\le\Delta$. We have $|X'|\le|X|-1+s|Q|$, and the induction measure drops because
+$e$, so $|R_e|\le\Delta$. Every plaquette of $Q$ contains $e$, so it adds at most $s$ new links
+and $|X'|\le|X|-1+s|Q|$; and the induction measure drops because
 $|Q|\le|R_e|$ and $\Gamma'\subseteq R\setminus R_e$. Therefore
 \[
 \sum_{\Gamma}w^{|\Gamma|}\le\sum_{Q\subseteq R_e}w^{|Q|}K^{|X|-1+s|Q|}
@@ -380,10 +383,10 @@ completes the proof.
 
 \subsection{The cut for rectangles}
 
-Coordinates of a site are taken as integers in $[0,L)$. For a column $0\le i<a$ and integers
-$0\le y<b\le y'<L$, let
+For a site $x$ write $\xi=x-x^0$, with entries read as integers in $[0,L)$. For a column
+$0\le i<a$ and integers $0\le y<b\le y'<L$, let
 \[
-T_{i,y,y'}=\{(x,0):\ x_0=i,\ y<x_1\le y'\},
+T_{i,y,y'}=\{(x,0):\ \xi_0=i,\ y<\xi_1\le y'\},
 \]
 with all remaining coordinates free, and twist by $z=\omega^{-1}\mathbf 1$.
 
@@ -393,34 +396,35 @@ traversed with orientation $-1$. Hence the twist multiplies $\tr W_{a,b}$ by $\o
 \end{lemma}
 
 \begin{proof}
-Bottom links have $x_1=0\le y$, the vertical sides are in direction $1$, and the top link
-$(ie_0+be_1,0)$ is in $T$ because $y<b\le y'$. Since $z$ is central, a twisted letter
+Bottom links have $\xi_1=0\le y$, the vertical sides are in direction $1$, and the top link
+$(x^0+ie_0+be_1,0)$ is in $T$ because $y<b\le y'$. Since $z$ is central, a twisted letter
 $U^{-1}$ becomes $U^{-1}z^{-1}$, and the factor $z^{-1}=\omega\mathbf 1$ moves to the front.
 \end{proof}
 
 \begin{lemma}[\lean{plaquette\_twist}, \lean{gW\_cut\_twist}]
-The twist changes $U_p$ only if $p=(x,0,1)$ with $x_0=i$ and $x_1\in\{y,y'\}$.
+The twist changes $U_p$ only if $p=(x,0,1)$ with $\xi_0=i$ and $\xi_1\in\{y,y'\}$.
 \end{lemma}
 
 \begin{proof}
 Only direction-$0$ links are twisted, so a plaquette $(x,\mu,\nu)$ is unchanged if $\mu\ne0$.
 If $\mu=0$, both of its direction-$0$ links are twisted, or neither is, unless $\nu=1$ and
-exactly one of $x_1$, $x_1+1$ lies in $(y,y']$. In the first case the two factors of the
-central $z$ cancel. Exactly one of $x_1$ and $x_1+1$ lies in $(y,y']$ only when $x_1=y$ or
-$x_1=y'$, using $y'<L$ to rule out wrap-around.
+exactly one of $\xi_1$, $\xi_1+1$ lies in $(y,y']$. In the first case the two factors of the
+central $z$ cancel. Exactly one of $\xi_1$ and $\xi_1+1$ (mod $L$) lies in $(y,y']$ only when
+$\xi_1=y$ or $\xi_1=y'$, using $y'<L$ to rule out wrap-around.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:area}]
-Say that $\Gamma$ occupies $(i,r)$ if it contains a plaquette $(x,0,1)$ with $x_0=i$ and
-$x_1=r$. If, for some column $i<a$, some inside row $y<b$ and some outside row $b\le y'<L$ are
+Say that $\Gamma$ occupies $(i,r)$ if it contains a plaquette $(x,0,1)$ with $\xi_0=i$ and
+$\xi_1=r$. If, for some column $i<a$, some inside row $y<b$ and some outside row $b\le y'<L$ are
 both unoccupied, the two lemmas and Lemma~\ref{lem:twist} kill the term. So in a surviving term
 each column $i<a$ is occupied in all $b$ inside rows or in all $L-b$ outside rows. Distinct
 pairs $(i,r)$ come from distinct plaquettes, so $|\Gamma(S)|\ge a\min(b,L-b)$
 (\lean{card\_ge\_of\_occ}). This is the cut condition of Proposition~\ref{prop:abstract} with
 $n=a\min(b,L-b)$ (\lean{rect\_cut}).
 
-Apply Corollary~\ref{cor:tail} with $s=4$, $\Delta=2(D-1)$ and $K=2$. The hypothesis
-$(1+16w)^{2(D-1)}\le2$ is $(1+wK^s)^\Delta\le K$. This gives the factor $(q/w)^n2^{|A|}$, and
+Apply Corollary~\ref{cor:tail} with $s=3$ (a plaquette has four links) and $\Delta=2(D-1)$.
+The hypothesis of Theorem~\ref{thm:area} is then exactly $(1+wK^s)^\Delta\le K$. This gives the
+factor $(q/w)^nK^{|A|}$, and
 $|A|\le 2(a+b)$. Dividing by $\int\prod_p(1+g_p)\,dU>0$ gives the result.
 \end{proof}
 
@@ -481,12 +485,12 @@ kind, where off-by-one errors in the geometry are easy to make and hard to see.
 
 \section{Limitations and outlook}
 
-The four-dimensional coupling range, $|\beta|\lesssim 2.6\times10^{-3}$, is small. We made
-no attempt to match the constants in the literature. The loss comes from crude choices: $K=2$,
-the count of four links per plaquette in Proposition~\ref{prop:count}, and the expansion
-parameter $e^{2|\beta|}-1$ in place of a character expansion. Only rectangles in one coordinate plane with a corner at the origin are
-covered. Translation covariance is routine but has not been formalised. The natural next steps
-are a sharper counting argument, general loops with a minimal spanning surface, and the
+The four-dimensional coupling range, $|\beta|<1.03\times10^{-2}$ (from $49q<1$), is small. We
+have not tried to match the constants in the literature. The main loss is the expansion
+parameter $e^{2|\beta|}-1$, used in place of a character expansion. The rectangles may sit
+anywhere on the lattice, but they lie in the plane of the first two coordinate directions. Other
+planes follow by relabelling the coordinates, but this is not formalised. The natural next
+steps are a character expansion, general loops with a minimal spanning surface, and the
 infinite-volume limit at strong coupling. Weak coupling and the continuum limit remain out of
 reach of these methods. They are the content of the open Millennium problem.
 
