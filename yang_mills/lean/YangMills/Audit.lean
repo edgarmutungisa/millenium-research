@@ -16,6 +16,7 @@ import YangMills.Word
 import YangMills.Joint
 import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
+import YangMills.SubLoop
 
 #print axioms YangMills.plaquette_gaugeTransform
 #print axioms YangMills.wilsonAction_gaugeTransform
@@ -63,3 +64,7 @@ import YangMills.AreaLawSU
 #print axioms YangMills.norm_trace_SU_le
 #print axioms YangMills.norm_plaqMean_SU_lt_one
 #print axioms YangMills.area_law_SU
+#print axioms YangMills.measurePreserving_twist
+#print axioms YangMills.ym2_map_skewAt
+#print axioms YangMills.integral_trace_wilsonSub
+#print axioms YangMills.area_law_SU_sub

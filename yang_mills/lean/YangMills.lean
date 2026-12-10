@@ -17,4 +17,5 @@ import YangMills.Loop
 import YangMills.Curry
 import YangMills.NonAbelian2D
 import YangMills.AreaLawSU
+import YangMills.SubLoop
 import YangMills.Audit
